@@ -1,0 +1,4 @@
+# 原始语料（可用 make fetch 重建，不入库）
+data/source/
+# 一次性探针脚本与中间产物
+.scratch/
