@@ -1,0 +1,76 @@
+# 方舟人物列传 · Lives of Terra
+
+为《明日方舟》中受到重点刻画的人物编写可逐句查证的列传：从固定版本的原始语料提取事实，再组织事件、时间线和关系，最终生成静态阅读网站。
+
+项目坚持 **可溯源、可人工校正、碎片化＋汇总**。固定版本语料已恢复，剧情 txt 的行级记录和三份档案/语音 JSON 的字段地址已全量导入并验收；人物解析、紧凑转换、语义抽取和站点仍待后续阶段。
+
+## 从哪里开始
+
+| 目的 | 入口 |
+|---|---|
+| 了解全部文档 | [文档索引](docs/README.md) |
+| 让 AI 接手工作 | [AI 协作约定](AGENTS.md) |
+| 查看已确认的设计与约束 | [设计方案](docs/design.md) |
+| 查看实际进度和下一步 | [项目进度](docs/progress.md) |
+| 了解计划、实现、验证和交接方式 | [开发流程](docs/development.md) |
+
+## 开发方式
+
+采用轻量的文档驱动 AI 开发：**读取上下文 → 明确任务与验收 → 实现 → 验证与复查 → 更新进度和交接**。非简单任务在仓库里保存计划，重要决策记录原因，跨会话靠文档恢复上下文。
+
+技术方向为 Python＋SQLite 的离线流水线，以及 Astro＋少量 React 岛的静态站点，按数据层自下而上实施，每阶段先样本再全量。
+
+原始语料固定为 `Kengxxiao/ArknightsGameData` 的提交 `7e560050b03c34661db1d322d008733072352b2a`，取数与验收见 [语料恢复记录](docs/plans/completed/2026-11-30-source-recovery.md)。
+
+## 当前可用命令
+
+在仓库根目录运行，使用 Python 标准库与 Git，无第三方依赖。源校验命令不会下载或修改源文件；原始数据须先按任务计划获取。
+
+```bash
+# 本地测试，不联网；源缺失时跳过三项真实样本测试
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=pipeline python3 -m unittest discover -s tests -v
+
+# 固定源完整校验，通过后新建元数据；已有输出会拒绝覆盖
+PYTHONPATH=pipeline python3 -m lot.source --source data/source/ArknightsGameData --output data/source/fetch_meta.json
+
+# 再次只校验，不写元数据
+PYTHONPATH=pipeline python3 -m lot.source --source data/source/ArknightsGameData
+```
+
+原文导入先用小样本验证，再扩展到全部剧情 txt：
+
+```bash
+# 样本导入；--path 可重复指定
+PYTHONPATH=pipeline python3 -m lot.raw ingest --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3 --path zh_CN/gamedata/story/obt/main/level_main_00-01_beg.txt
+
+# 样本验收后全量导入；包含辅助 info 文本，原文层不作语义筛选
+PYTHONPATH=pipeline python3 -m lot.raw ingest --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3 --all
+
+# 查询主线样本原始第 9–10 行；file-id 也会在导入结果中返回
+PYTHONPATH=pipeline python3 -m lot.raw lines --db data/records/raw.sqlite3 --file-id file_5862befaced1cbded6ce0d092f77f5a9789467ccdbcd61b535a40ccf735ec7c9 --start 9 --end 10
+
+# 只读全量验收：逐文件字节、所有行区间及显示名索引，另查数据库完整性
+PYTHONPATH=pipeline python3 -m lot.audit_raw --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3
+```
+
+原文库保存源版本、文件原始字节、物理行区间及原始显示名出现位置；记录仅追加，重复导入复用稳定 ID。文件逐个原子提交，批次失败会保留此前已提交文件并报告位置。显示名只表示原文标签，不构成人物身份判断。原始源、取数元数据和本地数据库遵守忽略规则，不进入本项目 Git 跟踪。
+
+档案与语音使用同一原文库，以固定文件版本＋JSON Pointer 定位值：
+
+```bash
+# 小样本索引，仅追加所选精确 Pointer；--path 与 --pointer 均可重复
+PYTHONPATH=pipeline python3 -m lot.structured ingest --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3 --path zh_CN/gamedata/excel/handbook_info_table.json --pointer /handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockParam
+
+# 样本验收后补齐三表全部值节点（含根、容器、标题、空值和条件）
+PYTHONPATH=pipeline python3 -m lot.structured ingest --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3 --all
+
+# 从库存字节查询 PATCH 条件及原始上下文；file-id 由导入结果返回
+PYTHONPATH=pipeline python3 -m lot.structured field --db data/records/raw.sqlite3 --file-id file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374 --pointer /handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockParam --context-lines 2
+
+# 只读全量核对三表：源字节、字段全覆盖/值/类型/区间、物理行及数据库完整性
+PYTHONPATH=pipeline python3 -m lot.audit_structured --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3
+```
+
+字段查询返回原始字面值、解码值、JSON 类型、字节与行位置、父 Pointer 及相邻原始行，查询不依赖源 checkout。解析索引绑定 `json-pointer-v1`；样本索引与完整索引分开报告，重复导入可幂等补齐。旧新表的措辞、标题及条件分别保留，不由源 ID 合并人物。Pointer 的空串表示根，`~0`/`~1` 表示 `~`/`/`。
+
+规模、样本、测试与限制见 [剧情原文验收](docs/plans/completed/2026-11-30-raw-records.md) 及 [档案/语音字段验收](docs/plans/completed/2026-11-30-structured-records.md)。
