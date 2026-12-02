@@ -11,9 +11,13 @@
 | [语料恢复记录](plans/completed/2026-11-30-source-recovery.md) | 已完成的固定源恢复与校验依据 | 保留实际验证记录 |
 | [原文记录验收](plans/completed/2026-11-30-raw-records.md) | 剧情 txt 的版本、行号、显示名索引与全量核对记录 | 保留实际验证记录 |
 | [结构化原文验收](plans/completed/2026-11-30-structured-records.md) | 档案/语音字段地址、源结构体检、样本及全量核对记录 | 保留实际验证记录 |
+| [阅读稿小样本](plans/completed/2026-12-02-compact-samples.md) | 三段剧情与六个字段容器的转换、对照报告、问题修正和验收 | 保留实际验证记录 |
+| [人工校正验收](plans/completed/2026-12-02-human-corrections.md) | 小样本校正账本、编辑器、重建、撤回、冲突与依赖验收 | 保留实际验证记录 |
+| [人工校正使用说明](human-corrections.md) | 离线编辑、导出、正式入库、重建、历史和状态查询 | 操作或实现边界改变时 |
 | [本轮流程整理记录](plans/completed/2026-11-30-document-workflow.md) | 已完成任务的验收与交接示例 | 保留实际验证记录 |
 | [文档驱动开发决策](decisions/0001-document-driven-development.md) | 开发方式的选择及原因 | 决策被替代时关联新记录 |
 | [结构化原文地址决策](decisions/0002-json-source-addresses.md) | JSON Pointer、字节区间及解析版本的约定 | 决策被替代时关联新记录 |
+| [人工校正账本决策](decisions/0003-human-correction-ledger.md) | 独立账本、适用性、修订与整组依赖登记的约定 | 决策被替代时关联新记录 |
 | [历史交接存档](archive/handoff-2026-11-30.md) | 原始讨论脉络、历史取数和体检信息 | 仅修正链接或明确的存档错误 |
 
 ## 目录约定

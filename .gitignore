@@ -2,6 +2,8 @@
 data/source/
 # 本地原文记录数据库（由固定源与元数据重建）
 data/records/
+# 版本化阅读稿、来源映射与本地对照报告
+data/derived/
 # 一次性探针脚本与中间产物
 .scratch/
 # Python 运行缓存

@@ -2,7 +2,7 @@
 
 为《明日方舟》中受到重点刻画的人物编写可逐句查证的列传：从固定版本的原始语料提取事实，再组织事件、时间线和关系，最终生成静态阅读网站。
 
-项目坚持 **可溯源、可人工校正、碎片化＋汇总**。固定版本语料已恢复，剧情 txt 的行级记录和三份档案/语音 JSON 的字段地址已全量导入并验收；人物解析、紧凑转换、语义抽取和站点仍待后续阶段。
+项目坚持 **可溯源、可人工校正、碎片化＋汇总**。固定版本语料、剧情行级记录和三份档案/语音 JSON 的字段地址已全量验收；紧凑阅读稿及人工校正闭环已完成三段剧情与六个结构化容器的小样本验证。全量紧凑转换、人物解析、语义抽取和站点仍待后续阶段。
 
 ## 从哪里开始
 
@@ -27,7 +27,7 @@
 在仓库根目录运行，使用 Python 标准库与 Git，无第三方依赖。源校验命令不会下载或修改源文件；原始数据须先按任务计划获取。
 
 ```bash
-# 本地测试，不联网；源缺失时跳过三项真实样本测试
+# 本地测试，不联网；源缺失跳过真实语料样本，缺少 Node 跳过编辑器 JS 行为测试
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=pipeline python3 -m unittest discover -s tests -v
 
 # 固定源完整校验，通过后新建元数据；已有输出会拒绝覆盖
@@ -74,3 +74,30 @@ PYTHONPATH=pipeline python3 -m lot.audit_structured --source data/source/Arknigh
 字段查询返回原始字面值、解码值、JSON 类型、字节与行位置、父 Pointer 及相邻原始行，查询不依赖源 checkout。解析索引绑定 `json-pointer-v1`；样本索引与完整索引分开报告，重复导入可幂等补齐。旧新表的措辞、标题及条件分别保留，不由源 ID 合并人物。Pointer 的空串表示根，`~0`/`~1` 表示 `~`/`/`。
 
 规模、样本、测试与限制见 [剧情原文验收](docs/plans/completed/2026-11-30-raw-records.md) 及 [档案/语音字段验收](docs/plans/completed/2026-11-30-structured-records.md)。
+
+确定性阅读稿目前只转换固定小样本，从已经导入的原文库只读生成：
+
+```bash
+# 新输出目录须不存在；生成 samples.json、reading.md、comparison.html
+PYTHONPATH=pipeline python3 -m lot.compact_samples --db data/records/raw.sqlite3 --output data/derived/compact-samples-new
+```
+
+HTML 左侧显示阅读内容，右侧展开原文、规则和位置；勾选可显示默认隐藏的折叠演出。JSON 保存完整片段与来源映射，Markdown 提供带原始行号的阅读稿。档案和语音保留完整父容器，并分别显示正文、条件/源标识、原始标题及其他元数据；旧新措辞独立呈现。产物存放于忽略的 `data/derived/`，可由原文库重建。
+
+转换版本为 `compact-sample-v1`，同时绑定代码 SHA256。未知或不支持的指令保留原文并告警；资源 ID、原始显示名和 Predicate 引用均不解释成人物身份、地点事实或已执行分支。本轮只验证小样本的阅读效果、完整覆盖与回查，不作为全量转换或语义抽取验收。结果与边界见 [阅读稿小样本记录](docs/plans/completed/2026-12-02-compact-samples.md)。
+
+人工校正使用独立追加账本，生成可编辑工作页、保留历史的对照报告与依赖清单：
+
+```bash
+# 初次生成或重建；两个新输出目录都必须不存在
+PYTHONPATH=pipeline python3 -m lot.correction_report --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --output data/derived/correction-workbench-new
+
+# 浏览器导出包后，填入实际下载路径，校验并正式入库
+PYTHONPATH=pipeline python3 -m lot.corrections import --db data/records/corrections.sqlite3 --input /absolute/path/to/corrections.json
+PYTHONPATH=pipeline python3 -m lot.correction_report --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --output data/derived/corrected-reading-new
+
+# 查看过期报告与受影响范围；备份校正时使用 export --output 新文件
+PYTHONPATH=pipeline python3 -m lot.corrections status --db data/records/corrections.sqlite3
+```
+
+编辑器支持原文/自动结果对照、注记、历史、撤回、冲突处理及校正包和工作页下载。正式保存流程是“编辑并导出 → Python 导入 SQLite → 重建”；浏览器草稿不会直接写入账本。当前只验收上述固定样本，条件源值不可改写，尚未登记的新基准变化和完整范围消失不能自动感知。操作及限制见 [使用说明](docs/human-corrections.md) 和 [校正验收记录](docs/plans/completed/2026-12-02-human-corrections.md)。
