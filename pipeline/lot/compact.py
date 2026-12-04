@@ -2,8 +2,8 @@
 
 This sample rule set is not a story engine: resource IDs stay literal, names do
 not resolve identities, and Predicate references do not establish branch scope.
-Each physical line is a segment, including folded playback commands. Only the
-name prefix is removed from dialogue; the body is never parsed or reformatted.
+Each physical line is a segment, including folded playback commands. Dialogue
+bodies and supported quoted subtitle text are never parsed or reformatted.
 Unknown tags, malformed syntax and unsupported tag escapes remain visible.
 """
 
@@ -15,6 +15,7 @@ import re
 from .raw import _line_spans
 
 
+# Keep the development contract stable; code SHA256 identifies rule revisions.
 VERSION = "compact-sample-v1"
 
 _IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
@@ -28,6 +29,7 @@ _NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)")
 _CUES = {
     "background": ("背景资源", ("image",)),
     "character": ("立绘资源", ("name", "name2", "focus")),
+    "charslot": ("立绘槽位资源", ("slot", "name", "focus", "duration")),
     "image": ("图像资源", ("image",)),
     "playmusic": ("音乐资源", ("intro", "key")),
     "stopmusic": ("停止音乐", ()),
@@ -41,6 +43,7 @@ _CUES = {
 _CUE_ATTRIBUTES = {
     "background": {"image", "x", "y", "xscale", "yscale", "fadetime", "screenadapt", "block"},
     "character": {"name", "name2", "focus", "fadetime", "block"},
+    "charslot": {"slot", "name", "focus", "duration"},
     "image": {"image", "x", "y", "xscale", "yscale", "fadetime", "screenadapt", "block"},
     "playmusic": {"intro", "key", "volume", "crossfade", "delay"},
     "stopmusic": {"fadetime"},
@@ -55,6 +58,10 @@ _CUE_ATTRIBUTES = {
 _FOLD_LABELS = {
     "delay": "等待", "dialog": "对话界面", "header": "播放标题设置",
     "blocker": "遮罩设置",
+}
+_SUBTITLE_ATTRIBUTES = {
+    "text", "x", "y", "alignment", "size", "delay", "width", "multi",
+    "duration", "hidelog", "block", "fadetime", "afrom", "ato",
 }
 
 
@@ -223,6 +230,17 @@ def _convert_line(content: str) -> tuple[str, str, str, dict[str, str], str | No
             raise _TagError("Predicate 必须且仅含 references，附加参数语义未解释")
         text = f"〔条件原始引用：{values['references']}；作用域未解释〕"
         return "condition", text, "condition.raw-references", tag.attributes, None
+    if tag.command == "subtitle":
+        extra = values.keys() - _SUBTITLE_ATTRIBUTES
+        if extra:
+            raise _TagError(f"subtitle 存在未解释参数：{', '.join(sorted(extra))}")
+        if "text" in values:
+            if "text" not in tag.quoted:
+                raise _TagError("Subtitle 的 text 必须使用引号")
+            if values["text"]:
+                return "text", values["text"], "text.subtitle-literal", tag.attributes, None
+            return "cue", "〔字幕指令：空文本〕", "cue.subtitle-empty-text", tag.attributes, None
+        return "cue", "〔字幕指令：无正文〕", "cue.subtitle-no-text", tag.attributes, None
     if tag.command in _CUES:
         extra = values.keys() - _CUE_ATTRIBUTES[tag.command]
         if extra:

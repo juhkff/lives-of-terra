@@ -1,0 +1,1821 @@
+{
+  "schema_version": "compact-corpus-gold-v1",
+  "commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "provenance": {
+    "method": "先读 compact.py/当前计划确定保守契约；用原始前缀正则只定位候选；随后以 read 工具逐段读固定源原文，再人工指定预期。未调用 convert_story，未复写/生成全量转换。程序只填充来源、已读原文字节及手工指定的断言。",
+    "candidate_sha256": "faa579ce7c6138067ea304cabad787319ad4309345330bc038fc0fe0fb0f18e2",
+    "note": "人工先读固定原文指定预期；此文件仅精简证据冗余，未从转换结果生成预期。否定推论为人工验收边界，结构测试不代表语义准确率。",
+    "versioned_expectations": "story-04:642 和 story-06:296/298 的当前 cue/text 精确预期依据重新阅读的原文字面及独立 playback_gold 冻结边界；原 unknown 预期按旧 compact.py SHA256 b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39 保留用于历史回放。开发期转换标识保持 compact-sample-v1，不以版本号选择实现。其他断言不变，未放宽文本或属性匹配。"
+  },
+  "cases": [
+    {
+      "id": "story-01",
+      "title": "多个 Decision 与交错/组合引用，原始编号不能重排",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "multiple_decisions",
+        "nonconsecutive_values",
+        "reference_reset_or_join",
+        "negation",
+        "unsigned_text"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 15,
+          "line_end": 59
+        },
+        {
+          "type": "segment_equals",
+          "line": 15,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "什么是自由？;我自由了！",
+              "values": "1;2"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 21,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "1;2"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 24,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "没有比这更棒的事了！;责任、宿命、欲望、联系……",
+              "values": "1;2"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 28,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "我要在这里建立我的王国！;不，我反悔了，我更喜欢痛苦。",
+              "values": "3;4"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 41,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "2"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 45,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "你说得对，我该休息了。;不，有人在等我。",
+              "values": "5;6"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 56,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "3;4;5;6"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 23,
+          "expected": {
+            "kind": "text",
+            "text": "你不拥有任何东西，任何东西也不拥有你。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 27,
+          "expected": {
+            "kind": "text",
+            "text": "或者，你只是单纯因为冲击而陷入了昏迷状态，在跟臆想中的自己进行一场毫无意义的对话。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 44,
+          "expected": {
+            "kind": "text",
+            "text": "有些事情已经无法挽回，而有的事情无需你来承担。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 52,
+          "expected": {
+            "kind": "text",
+            "text": "但你有没有想过，没有你他们也能够前进，你并不对他们负责。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 53,
+          "expected": {
+            "kind": "text",
+            "text": "你的责任、你的宿命、你的欲望、你与他们的联系，一切只是你的妄想？"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 59,
+          "expected": {
+            "kind": "text",
+            "text": "阿米娅？不，不是，这个声音比阿米娅更加成熟。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 58,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "？？？",
+            "text": "  ……士，博士！"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能断言互斥选项均已发生。",
+        "不能将 references=2 解释为只关联最近 Decision 或已证明的分支作用域。",
+        "不能将未知存在或臆想中的对话写成客观事实。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act12d0/level_act12d0_01_beg.txt",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "sha256": "adbf2134531cb0709c16fee1b0e9f9d30c5bf4d26939b7111916b97a248580a6",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 15,
+        "line_end": 59,
+        "byte_start": 553,
+        "byte_end": 3836,
+        "excerpt_sha256": "d9e47537d07185b5eff670a75cc6629aef86232e8a95538f37f37aec9d026302"
+      }
+    },
+    {
+      "id": "story-02",
+      "title": "Predicate 无 references，不能静默赋空引用或猜测重置",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "predicate_missing_references",
+        "reference_reset_or_join",
+        "negation"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 20,
+          "line_end": 44
+        },
+        {
+          "type": "segment_equals",
+          "line": 20,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "正面碾压过去就好！;……大概，他们也没法阻拦……;敌人想组织反击也需要时间。",
+              "values": "1;2;3"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 21,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "1"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 27,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "2"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 34,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "3"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 41,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Predicate]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 29,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "杜宾",
+            "text": "   他们并没有构筑防御工事。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 43,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "临光",
+            "text": "   不错。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能将裸 Predicate 解释成已确定的控制流重置、无条件执行或空引用值。",
+        "不能丢掉杜宾关于没有构筑工事的否定。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/main/level_main_01-03_beg.txt",
+        "file_id": "file_fa457fa0abad41dd01accb7d1f051510e1f420ffcbb3728f8162b9b1d9c119be",
+        "sha256": "117307ab4fddacca7acbf159a35fcd4e67df830b64f31f8a58eba00deda01b89",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 20,
+        "line_end": 44,
+        "byte_start": 1132,
+        "byte_end": 2629,
+        "excerpt_sha256": "026292f25dcce618fc41ce817c348d89cd9e3fdb490edb486737d452d6956056"
+      }
+    },
+    {
+      "id": "story-03",
+      "title": "一条选项文本配三个原始 values",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "option_value_cardinality_mismatch"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 195,
+          "line_end": 203
+        },
+        {
+          "type": "segment_equals",
+          "line": 198,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "正常的还是……",
+              "values": "1;2;3"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 199,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "1"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 201,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "煌",
+            "text": "  当然是最快的啦！"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 202,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "煌",
+            "text": "  别那个表情嘛。扛着你跳上跳下，这也不是第一次了。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能补造另外两项选项文本。",
+        "不能把 values 改为 1 来修复表面不齐。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/main/level_main_06-02_beg.txt",
+        "file_id": "file_cca58001bee0040ed1fbbaf19833c5e3715de395117de3d5114a9be23b6c30c6",
+        "sha256": "c88c603de88448fb94f3fdd6aaad8848276c6c56965b7c07d089ea10d0308fe5",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 195,
+        "line_end": 203,
+        "byte_start": 9583,
+        "byte_end": 10159,
+        "excerpt_sha256": "1e955f66d6825e92774ef49c47a2778ee76386e837fd50ddcae12e3f582f3569"
+      }
+    },
+    {
+      "id": "story-04",
+      "title": "相邻两次单项 Decision 与未支持音效 channel",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "multiple_decisions",
+        "option_value_cardinality_mismatch",
+        "unknown_playback_parameter",
+        "resource_not_identity"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 633,
+          "line_end": 657
+        },
+        {
+          "type": "segment_equals",
+          "line": 633,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 637,
+          "expected": {
+            "kind": "unknown",
+            "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 642,
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#1$1\", focus=\"l\")]",
+              "rule": "unknown.preserve-line"
+            }
+          },
+          "expected": {
+            "kind": "cue",
+            "text": "〔立绘槽位资源：slot=l，name=avg_npc_896_1#1$1，focus=l〕",
+            "attributes": {"slot": "l", "name": "avg_npc_896_1#1$1", "focus": "l"},
+            "rule": "cue.charslot"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 652,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 640,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "情况不明，不要追。",
+              "values": "1;2;3"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 641,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "1"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 646,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "我没事。",
+              "values": "1;2;3"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 647,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "1"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 643,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "塞雷娅",
+            "text": "博士，你有没有受伤？"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 653,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "凯尔希",
+            "text": "资料全部被毁了。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 656,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "塞雷娅",
+            "text": "这个据点，知道的人并不多。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能将 charslot 资源名解释成人物名或发言身份。",
+        "不能静默忽略 channel 并表示已完整解释该演出。",
+        "不能将“情况不明，不要追。”读成已发生追击。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act25side/level_act25side_02_beg.txt",
+        "file_id": "file_35eb2c0fc5f4dc8cab6da7e34f23762309ff6bff8dd0b59f1c13aecb79ad35b3",
+        "sha256": "9ecff1cdb1b701b31a28891221d51ab819b32faf4b0c1a3a38aca48e5662f71a",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 633,
+        "line_end": 657,
+        "byte_start": 38574,
+        "byte_end": 39781,
+        "excerpt_sha256": "090bf398eab9fcbea4cce30377c34cfe0f677d76fb40a57a7bb2f10dfd2dd7b2"
+      }
+    },
+    {
+      "id": "story-05",
+      "title": "已知 Character 指令的未知 enter/enter2 参数",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "unknown_playback_parameter",
+        "resource_not_identity"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 373,
+          "line_end": 382
+        },
+        {
+          "type": "segment_equals",
+          "line": 382,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Character(name=\"avg_npc_194\",enter=\"left\",name2=\"avg_npc_194\",enter2=\"right\", fadetime=1.5,block=true)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 374,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "林雨霞",
+            "text": "把你们的武器都掏出来吧，我赶时间。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 377,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "赌场老板",
+            "text": "啧，小的们，上！"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能把 avg_npc_194 作为人物姓名。",
+        "不能从两个立绘资源出现推出两位具体人物到场。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act12side/level_act12side_01_beg.txt",
+        "file_id": "file_6a65753c3c2e9e53685d90382841f9a388fd2cbf3712d848fe07c73fc538a109",
+        "sha256": "b31b0c7546874cd94010fec1f067541f710b33160f233295f533c2064014c667",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 373,
+        "line_end": 382,
+        "byte_start": 19029,
+        "byte_end": 19472,
+        "excerpt_sha256": "28d306b0825f86bbe84701b5e8c3ff40015e6450fea534a49c73fd84c9adedca"
+      }
+    },
+    {
+      "id": "story-06",
+      "title": "Subtitle 信件正文与字面反斜线 n",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "embedded_command_text",
+        "attribute_escape",
+        "negation"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 295,
+          "line_end": 300
+        },
+        {
+          "type": "segment_equals",
+          "line": 295,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Subtitle(text=\"展信佳。\\n恩希亚，听说你回到了谢拉格，姐姐很开心。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 296,
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Subtitle(text=\"虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]",
+              "rule": "unknown.preserve-line"
+            }
+          },
+          "expected": {
+            "kind": "text",
+            "text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。",
+            "attributes": {"text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。", "x": "300", "y": "370", "alignment": "left", "size": "24", "delay": "0.04", "width": "700"},
+            "rule": "text.subtitle-literal"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 297,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Subtitle(text=\"听说这一次，帮你治疗矿石病的人也随你一起来了谢拉格，有机会的话，姐姐真想当面向他们道谢。\\n他们拯救了我的妹妹，理应获得来自耶拉冈德的祝福。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 298,
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Subtitle(text=\"要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]",
+              "rule": "unknown.preserve-line"
+            }
+          },
+          "expected": {
+            "kind": "text",
+            "text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……",
+            "attributes": {"text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……", "x": "300", "y": "370", "alignment": "left", "size": "24", "delay": "0.04", "width": "700"},
+            "rule": "text.subtitle-literal"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 299,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Subtitle(text=\"好吧，我想，你一定嫌姐姐啰嗦了，姐姐就不唠叨了。\\n祝你这一次回家玩得开心，恩希亚。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 300,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Subtitle(text=\"姐姐会在耶拉冈德面前为你祈福的。\\n另：要是你也能给姐姐写回信就更好了。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]",
+            "rule": "unknown.preserve-line"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能把 Subtitle 当成无内容演出删除。",
+        "不能推定实际说话署名；信件中的“姐姐”不是已解析 person_id。",
+        "不能丢失“不能下山”“不准爬山”等否定。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act14side/level_act14side_02_beg.txt",
+        "file_id": "file_0b4fb5324c5810b26ce9b361fdda3b36860c9b028fc84d697b0fc79575cc31ef",
+        "sha256": "54585bb375e3f0b7ab2edaf12b322b2e502808ef96b807c549372634178d6087",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 295,
+        "line_end": 300,
+        "byte_start": 15267,
+        "byte_end": 16550,
+        "excerpt_sha256": "d07a8803cb3c70973fedaf3e0e24d23f133dda5afe221037c03370a409511179"
+      }
+    },
+    {
+      "id": "story-07",
+      "title": "对白正文包含原样富文本标记，Tips 只是显示名",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "inline_body_markup",
+        "non_person_display_label"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 58,
+          "line_end": 60
+        },
+        {
+          "type": "segment_equals",
+          "line": 60,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "Tips",
+            "text": "现在，可以前往<color=#ee4321>多索雷斯防卫精品</color>了解与标志物有关的各种信息了！"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能把 Tips 判为真实人物。",
+        "不能把教程进入商店提示直接当成故事发生地点或事件。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act12side/level_act12side_tr01_end.txt",
+        "file_id": "file_b3069463646cff1e37025e60d90ea5310e3a6a4554ef8e52de87b02f84069979",
+        "sha256": "b50811323dc9f655feb3f208b003cd395f9fccebdfa58391d7d501655dfe3f28",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 58,
+        "line_end": 60,
+        "byte_start": 2923,
+        "byte_end": 3103,
+        "excerpt_sha256": "9d24888a67f41396e70272f4a81bdef1ace4e2bb773d79804a185e090c8ebb56"
+      }
+    },
+    {
+      "id": "story-08",
+      "title": "Header 后有章节正文，整行不可折叠",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "command_followed_by_text"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "type": "segment_equals",
+          "line": 1,
+          "expected": {
+            "kind": "unknown",
+            "text": "[HEADER(key=\"title_test\", is_skippable=true, fit_mode=\"BLACK_MASK\")] 第一关（前）",
+            "rule": "unknown.preserve-line"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能只显示折叠标题设置而丢失“第一关（前）”。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/a001/level_a001_01_beg.txt",
+        "file_id": "file_e3de8b9a70da6b5c9bf52365e6abe940a770fffdc5523254a230d8aa031a46a5",
+        "sha256": "32ea4c07a57dab56a5ac29f5c3bd2e89fe5099ee08c676a3e69daec69e2f2443",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 1,
+        "line_end": 1,
+        "byte_start": 0,
+        "byte_end": 88,
+        "excerpt_sha256": "d354e8d55c2db012797908b3058a2e60344c7e1dee98f0b1551fe76962ed901a"
+      }
+    },
+    {
+      "id": "story-09",
+      "title": "空署名天气/位置文字",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "empty_speaker",
+        "literal_backslash"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 126,
+          "line_end": 130
+        },
+        {
+          "type": "segment_equals",
+          "line": 128,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "",
+            "text": "   晴 \\ 能见度 14公里 "
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 129,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "",
+            "text": "   某村庄内"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能把天气位置归属于相邻发言者。",
+        "不能将空字符串署名替换为“？？？”或姓名。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/a001/level_a001_01_beg.txt",
+        "file_id": "file_e3de8b9a70da6b5c9bf52365e6abe940a770fffdc5523254a230d8aa031a46a5",
+        "sha256": "32ea4c07a57dab56a5ac29f5c3bd2e89fe5099ee08c676a3e69daec69e2f2443",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 126,
+        "line_end": 130,
+        "byte_start": 5422,
+        "byte_end": 5600,
+        "excerpt_sha256": "fe38b0d885508376bafb734c8c262c064b1240996f659eab3de6d648ead47229"
+      }
+    },
+    {
+      "id": "story-10",
+      "title": "资源 ID 与未知署名并存，不能用立绘消歧",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "unknown_speaker",
+        "resource_not_identity"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 25,
+          "line_end": 29
+        },
+        {
+          "type": "segment_equals",
+          "line": 25,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "name": "char_009_12fce_1",
+              "fadetime": "1",
+              "block": "true"
+            }
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 27,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "？？？",
+            "text": "！"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 29,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "萨卡兹佣兵",
+            "text": "*萨卡兹粗口*，快找个掩体蹲下，炮火来了！"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能仅据资源 char_009_12fce_1 将第27行 speaker 改为十二F或萨弗拉。",
+        "资源 ID 不是 person_id。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/memory/story_12fce_1_1.txt",
+        "file_id": "file_92b16ef5e1dfe3451c6e2680e5706893309e269faef13c610ad351d86d25a336",
+        "sha256": "3ce4ad1b9a0f3d2d0150896d20c9266ddf02d8f571c523045d7bcc56345ba68d",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 25,
+        "line_end": 29,
+        "byte_start": 973,
+        "byte_end": 1186,
+        "excerpt_sha256": "3927e947544baacfced360749ed5ee2ad46b4963692f5a62af50de9a72c4e936"
+      }
+    },
+    {
+      "id": "story-11",
+      "title": "无署名叙述中的否定与未知署名边界",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "unsigned_text",
+        "unknown_speaker",
+        "negation"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 6,
+          "line_end": 10
+        },
+        {
+          "type": "segment_equals",
+          "line": 6,
+          "expected": {
+            "kind": "text",
+            "text": "你不应当跟着我。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 7,
+          "expected": {
+            "kind": "text",
+            "text": "在我前去的地方有永不停息的战火。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 8,
+          "expected": {
+            "kind": "text",
+            "text": "你只是累赘而已，没必要自寻死路。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 9,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "？？？",
+            "text": "我……"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 10,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "？？？",
+            "text": "…… "
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能为6–8行补造说话人。",
+        "不能把“不应当跟着我”转为已跟随的客观事件。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/memory/story_12fce_1_1.txt",
+        "file_id": "file_92b16ef5e1dfe3451c6e2680e5706893309e269faef13c610ad351d86d25a336",
+        "sha256": "3ce4ad1b9a0f3d2d0150896d20c9266ddf02d8f571c523045d7bcc56345ba68d",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 6,
+        "line_end": 10,
+        "byte_start": 161,
+        "byte_end": 338,
+        "excerpt_sha256": "8621f177f1e51bdd2f8c5317c6896db353ada9bba1d0e60d6fffe714e484cd22"
+      }
+    },
+    {
+      "id": "story-12",
+      "title": "已知 Delay 后的多余闭括号",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "malformed_command_tail"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 70,
+          "line_end": 78
+        },
+        {
+          "type": "segment_equals",
+          "line": 73,
+          "expected": {
+            "kind": "unknown",
+            "text": "[delay(time=2)]]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 77,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "夜烟",
+            "text": "呵呵~"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 78,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "夜烟",
+            "text": "想要抓住猫猫的话，得再聪明一点才行哦~"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能静默删去最后一个 ] 并当作正常等待。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act10mini/level_act10mini_st02.txt",
+        "file_id": "file_99c67aec0b7b88dae52c9fb1710e83497785f159ff999ba41a265481bbe9d4ab",
+        "sha256": "1f7d019357c3280637408205b54ae9c321ce65d680b7c7f1d4c4faca3f74f8dc",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 70,
+        "line_end": 78,
+        "byte_start": 3105,
+        "byte_end": 3385,
+        "excerpt_sha256": "d80229f32f1deea5961f119fa10427f2e8245870205b8fd5e787588847454f76"
+      }
+    },
+    {
+      "id": "story-13",
+      "title": "Sticker 中的信件、富文本与清除指令并存",
+      "source_type": "story_or_related_text",
+      "coverage": [
+        "embedded_command_text",
+        "unknown_command",
+        "inline_body_markup",
+        "unsigned_text",
+        "negation"
+      ],
+      "assertions": [
+        {
+          "type": "source_roundtrip",
+          "line_start": 10,
+          "line_end": 24
+        },
+        {
+          "type": "segment_equals",
+          "line": 10,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Sticker(id=\"st1\", text=\"<i>亲爱的K先生：</i>\", x=200,y=170, alignment=\"left\", size=24, delay=0.04, width=700)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 12,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Sticker(id=\"st2\", text=\"<i>祝您一切顺利。我在凌晨的曼斯菲尔德监狱里给您写信。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 13,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Sticker(id=\"st3\", text=\"<i>这里的情况同我潜入时相比，没有多大变化。</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 14,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Sticker(id=\"st2\")]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 16,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Sticker(id=\"st4\", text=\"<i>狱警们耀武扬威、无所事事，犯人们把过剩的精力发泄在打架斗殴之中。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 17,
+          "expected": {
+            "kind": "unknown",
+            "text": "[Sticker(id=\"st5\", text=\"<i>至于我，犯人和狱警们待我很——</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 20,
+          "expected": {
+            "kind": "unknown",
+            "text": "[stickerclear]",
+            "rule": "unknown.preserve-line"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 23,
+          "expected": {
+            "kind": "text",
+            "text": "杰斯顿对着“很”字沉思了片刻，从枕头套里翻出一封泛黄的信，信封上的寄信人是“K先生”，收信人是他自己。"
+          }
+        },
+        {
+          "type": "segment_equals",
+          "line": 24,
+          "expected": {
+            "kind": "text",
+            "text": "借着囚室外面的微光，他低声念着上面的话。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能把所有 Sticker 当成无内容折叠。",
+        "不能删除“没有多大变化”的否定。",
+        "不能仅据 char_.../avg_... 资源认定写信人身份。"
+      ],
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act11mini/level_act11mini_st06.txt",
+        "file_id": "file_d93db1639fbc7f6a036008ebc0bd24c402999dea67090d7cffdcf1f8ff56dc95",
+        "sha256": "a756b00e28234cacd3c45967ca5ee5f59c7a592f8c8582ae60210e62a38d67f5",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "line_start": 10,
+        "line_end": 24,
+        "byte_start": 349,
+        "byte_end": 1550,
+        "excerpt_sha256": "b2ec26455233a5a9bf30a482e8b93621877e09e92ab56adcf0169acebc82e8ee"
+      }
+    },
+    {
+      "id": "structured-01",
+      "title": "PATCH 档案及 true 解锁标记不等于故事时间或已实际解锁",
+      "source_type": "indexed_json",
+      "coverage": [
+        "patch_condition",
+        "metadata_not_story_time",
+        "source_ids_not_person_ids"
+      ],
+      "assertions": [
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockType",
+          "expected": "PATCH",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockParam",
+          "expected": "char_1001_amiya2",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/showType",
+          "expected": "DIRECT",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/showParam",
+          "expected": "",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockString",
+          "expected": "？？？？？",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/patchIdList",
+          "expected": [
+            "char_002_amiya",
+            "char_1001_amiya2"
+          ],
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/storyTitle",
+          "expected": "升变档案一",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/unLockorNot",
+          "expected": true,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_text_contains",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/storyText",
+          "expected_substring": "——Logos",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        }
+      ],
+      "must_not_infer": [
+        "不能把 char_1001_amiya2 当人物姓名、person_id 或事件主体。",
+        "unLockorNot=true 不是玩家已实际解锁的证据。",
+        "不能由 PATCH 或实装版本推出奎隆故事发生时间。"
+      ],
+      "sources": [
+        {
+          "field_id": "field_c958e2737397019504f948eeda350a6bec5701cc13a5c8b71d79dc7efb2e3ca2",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4",
+          "parser_version": "json-pointer-v1",
+          "json_type": "object",
+          "byte_start": 561745,
+          "byte_end": 563834,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11352,
+          "line_end": 11369
+        },
+        {
+          "field_id": "field_5f5f5fe550fafa2a1d7a9fde31dbe30295a3cde021c863592cd35429bebaa0d7",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockType",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 563435,
+          "byte_end": 563442,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11356,
+          "line_end": 11356
+        },
+        {
+          "field_id": "field_1894e6e06c77b00f602c7ba8f03ed656b420d6871d17b24559fdf0280073b91f",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockParam",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 563473,
+          "byte_end": 563491,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11357,
+          "line_end": 11357
+        },
+        {
+          "field_id": "field_0801577ec0a66b130809b29a35b5391ce7b9fe4f98a9ed3ff6a34e1b120804c0",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/showType",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 563519,
+          "byte_end": 563527,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11358,
+          "line_end": 11358
+        },
+        {
+          "field_id": "field_56d8f41dfc10e83c1dd87d3d4851d0a430c5952b34ba987be2d383afd652f00c",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/showParam",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 563556,
+          "byte_end": 563558,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11359,
+          "line_end": 11359
+        },
+        {
+          "field_id": "field_064bd2d1927c1b0f1dd5a8a4117e1231322334fe9adb28e6226b053a349bfd63",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/unLockString",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 563590,
+          "byte_end": 563607,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11360,
+          "line_end": 11360
+        },
+        {
+          "field_id": "field_6f9d181d442321fafbbc980d592627e88b3cc928baf13ba8d2e501737d7d82ea",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/stories/0/patchIdList",
+          "parser_version": "json-pointer-v1",
+          "json_type": "array",
+          "byte_start": 563638,
+          "byte_end": 563724,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11361,
+          "line_end": 11364
+        },
+        {
+          "field_id": "field_3091605025d92a49745d9772e752adbca2527561ca89d2315934e3af248601fd",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/storyTitle",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 563776,
+          "byte_end": 563793,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11367,
+          "line_end": 11367
+        },
+        {
+          "field_id": "field_49677769aac6eed389e2cc42c884662d57b2a4b6890d029a40ebb4a4d352c937",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_002_amiya/storyTextAudio/4/unLockorNot",
+          "parser_version": "json-pointer-v1",
+          "json_type": "boolean",
+          "byte_start": 563820,
+          "byte_end": 563824,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 11368,
+          "line_end": 11368
+        }
+      ]
+    },
+    {
+      "id": "structured-02",
+      "title": "DIRECT 解锁与 STAGE 显示是两套独立条件",
+      "source_type": "indexed_json",
+      "coverage": [
+        "display_vs_unlock_condition",
+        "metadata_not_story_time",
+        "null_not_empty"
+      ],
+      "assertions": [
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/unLockType",
+          "expected": "DIRECT",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/unLockParam",
+          "expected": "",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/showType",
+          "expected": "STAGE",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/showParam",
+          "expected": "st_15-03",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/patchIdList",
+          "expected": null,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        },
+        {
+          "type": "json_text_contains",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "json_pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/storyText",
+          "expected_substring": "在一万年前，源石还未扩散的时候",
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e"
+        }
+      ],
+      "must_not_infer": [
+        "不能把 st_15-03 当作故事发生日期、已通关事实或正文事件地点。",
+        "不能从 DIRECT 自动推断所有显示条件已满足。",
+        "不能将 null 改写为 [] 或空字符串。"
+      ],
+      "sources": [
+        {
+          "field_id": "field_a968a91540ce9bd82673f98e710ff970eccd253b883543fa39b510f1dfbd9c7c",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_003_kalts/storyTextAudio/8",
+          "parser_version": "json-pointer-v1",
+          "json_type": "object",
+          "byte_start": 1887933,
+          "byte_end": 1890687,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 32912,
+          "line_end": 32926
+        },
+        {
+          "field_id": "field_0ee50d92739d7b8c83febd212f4b16e92d643a220f7875b7d3e6a792674c0a90",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/unLockType",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 1890393,
+          "byte_end": 1890401,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 32916,
+          "line_end": 32916
+        },
+        {
+          "field_id": "field_ab8cc9685e49f19d81154674536c298a38358600f428b2a68ad0ff1e4f887229",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/unLockParam",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 1890432,
+          "byte_end": 1890434,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 32917,
+          "line_end": 32917
+        },
+        {
+          "field_id": "field_506f3960eb97945b3a3a78f0c623a7a556063ea8e28bcae79c54e5093a9d59be",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/showType",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 1890462,
+          "byte_end": 1890469,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 32918,
+          "line_end": 32918
+        },
+        {
+          "field_id": "field_1631200f9542b584978b24de8ff694e13a85e1dd63fab6f8e5d1ec5ea08fd031",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/showParam",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 1890498,
+          "byte_end": 1890508,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 32919,
+          "line_end": 32919
+        },
+        {
+          "field_id": "field_3fe2b486c46588ccaa7cd86782d5124024c20be383be63c1ac84fc3166a7cc33",
+          "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+          "pointer": "/handbookDict/char_003_kalts/storyTextAudio/8/stories/0/patchIdList",
+          "parser_version": "json-pointer-v1",
+          "json_type": "null",
+          "byte_start": 1890573,
+          "byte_end": 1890577,
+          "path": "zh_CN/gamedata/excel/handbook_info_table.json",
+          "sha256": "30d91bc928704603f8b4b244708eff70943bb926285952ff6b45edba12cacc7e",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 32921,
+          "line_end": 32921
+        }
+      ]
+    },
+    {
+      "id": "structured-03",
+      "title": "同源语音 ID 的旧新措辞必须分开保留（三 JSON 均覆盖）",
+      "source_type": "indexed_json",
+      "coverage": [
+        "old_new_voice_wording",
+        "metadata_not_story_time"
+      ],
+      "assertions": [
+        {
+          "type": "json_value_equals",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "json_pointer": "/char_102_texas/infoTextAudio/0",
+          "expected": {
+            "infoList": [
+              {
+                "infoText": "接下来我的工作是保证你的安全。",
+                "audioName": "CN_001"
+              }
+            ],
+            "unLockorNot": true,
+            "unLockType": 0,
+            "unLockParam": "",
+            "unLockLevel": 0,
+            "unLockLevelAdditive": 0,
+            "unLockString": ""
+          },
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "json_pointer": "/char_102_texas/infoTextAudio/0/infoList/0/infoText",
+          "expected": "接下来我的工作是保证你的安全。",
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "json_pointer": "/char_102_texas/infoTextAudio/0/unLockType",
+          "expected": 0,
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "json_pointer": "/char_102_texas/infoTextAudio/0/unLockLevel",
+          "expected": 0,
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "json_pointer": "/charWords/char_102_texas_CN_001",
+          "expected": {
+            "charWordId": "char_102_texas_CN_001",
+            "wordKey": "char_102_texas",
+            "charId": "char_102_texas",
+            "voiceId": "CN_001",
+            "voiceText": "我接下来的任务是保护博士你的安全。",
+            "voiceTitle": "任命助理",
+            "voiceIndex": 1,
+            "voiceType": "ONLY_TEXT",
+            "unlockType": "DIRECT",
+            "unlockParam": [],
+            "lockDescription": "",
+            "placeType": "HOME_PLACE",
+            "voiceAsset": "char_102_texas/CN_001"
+          },
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "json_pointer": "/charWords/char_102_texas_CN_001/voiceText",
+          "expected": "我接下来的任务是保护博士你的安全。",
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "json_pointer": "/charWords/char_102_texas_CN_001/unlockType",
+          "expected": "DIRECT",
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "json_pointer": "/charWords/char_102_texas_CN_001/unlockParam",
+          "expected": [],
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b"
+        }
+      ],
+      "must_not_infer": [
+        "不能用一条新措辞覆盖旧原文或默认新表更权威。",
+        "不能将静态解锁元数据等同玩家状态、剧情时间。"
+      ],
+      "sources": [
+        {
+          "field_id": "field_67d61c0a5dd69c645e225a3a756c6b5241fb8d6095c625a02555cf5ccc650f53",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "pointer": "/char_102_texas/infoTextAudio/0",
+          "parser_version": "json-pointer-v1",
+          "json_type": "object",
+          "byte_start": 145,
+          "byte_end": 499,
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 7,
+          "line_end": 20
+        },
+        {
+          "field_id": "field_0bfb52eda1680d54c5e69dc8d4fc601e63207ffbbb0941881d714a3ce3563ad9",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "pointer": "/char_102_texas/infoTextAudio/0/infoList/0/infoText",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 208,
+          "byte_end": 255,
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 10,
+          "line_end": 10
+        },
+        {
+          "field_id": "field_90ed2a5bf1d364094219e948a0146ff0dd6c2f10caa73c5b8d6cff05da961284",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "pointer": "/char_102_texas/infoTextAudio/0/unLockType",
+          "parser_version": "json-pointer-v1",
+          "json_type": "number",
+          "byte_start": 370,
+          "byte_end": 371,
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 15,
+          "line_end": 15
+        },
+        {
+          "field_id": "field_939e941845dc3e0abd8c28a72b077e980292ba6fbc604b5ab1810a421316e724",
+          "file_id": "file_be8af264d848d24f36fde0a270dfe725aeea7fee7cd990c4434eb8330ade5dcc",
+          "pointer": "/char_102_texas/infoTextAudio/0/unLockLevel",
+          "parser_version": "json-pointer-v1",
+          "json_type": "number",
+          "byte_start": 425,
+          "byte_end": 426,
+          "path": "zh_CN/gamedata/excel/handbook_table.json",
+          "sha256": "fad1f19055c833a48aec4b13eb885da3870bb200c308d27ea2752725d0cfbf18",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 17,
+          "line_end": 17
+        },
+        {
+          "field_id": "field_9c14564495460b50b6bd91a4732e7a9b384dc3266d27c290d9e02ab93bb62276",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "pointer": "/charWords/char_102_texas_CN_001",
+          "parser_version": "json-pointer-v1",
+          "json_type": "object",
+          "byte_start": 48,
+          "byte_end": 522,
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 3,
+          "line_end": 17
+        },
+        {
+          "field_id": "field_762d710bd40f264fb2901701a1a00e2bc103c5e3f14d951a4b48ec4c08ce2283",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "pointer": "/charWords/char_102_texas_CN_001/voiceText",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 210,
+          "byte_end": 263,
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 8,
+          "line_end": 8
+        },
+        {
+          "field_id": "field_48413520be9be1b76cb6f4bdaca15635459ffe3f68bab466e09d2ab97c18ff0c",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "pointer": "/charWords/char_102_texas_CN_001/unlockType",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 376,
+          "byte_end": 384,
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 12,
+          "line_end": 12
+        },
+        {
+          "field_id": "field_4870c1342834c9a0cea82bbb5dcedf4aabf98867b70984d478db4437bd60de12",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "pointer": "/charWords/char_102_texas_CN_001/unlockParam",
+          "parser_version": "json-pointer-v1",
+          "json_type": "array",
+          "byte_start": 407,
+          "byte_end": 409,
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 13,
+          "line_end": 13
+        }
+      ]
+    },
+    {
+      "id": "structured-04",
+      "title": "charExtraWords 额外分支正文与 JSON 换行/否定",
+      "source_type": "indexed_json",
+      "coverage": [
+        "extra_branch",
+        "json_string_escape",
+        "negation"
+      ],
+      "assertions": [
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "json_pointer": "/charExtraWords/char_1052_kalts2_EX_CN_303",
+          "expected": {
+            "wordKey": "char_1052_kalts2",
+            "charId": "char_1052_kalts2",
+            "voiceId": "EX_CN_303",
+            "voiceText": "你会感到无助迷茫，因为没有人可以与你永远同行，\n也没有人能够理解你的孤独。"
+          },
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b"
+        },
+        {
+          "type": "json_value_equals",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "json_pointer": "/charExtraWords/char_1052_kalts2_EX_CN_303/voiceText",
+          "expected": "你会感到无助迷茫，因为没有人可以与你永远同行，\n也没有人能够理解你的孤独。",
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b"
+        }
+      ],
+      "must_not_infer": [
+        "不能只遍历 charWords 而漏掉额外分支。",
+        "不能把 char_1052_kalts2 源键直接当作独立人物身份。",
+        "不能丢弃否定或将 JSON 换行当成新证据物理行。"
+      ],
+      "sources": [
+        {
+          "field_id": "field_63c393ec9c325e2f82f9cff9f3e113abc65686d61485b0378c480cfccfc49842",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "pointer": "/charExtraWords/char_1052_kalts2_EX_CN_303",
+          "parser_version": "json-pointer-v1",
+          "json_type": "object",
+          "byte_start": 10938091,
+          "byte_end": 10938333,
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 304082,
+          "line_end": 304087
+        },
+        {
+          "field_id": "field_5087e7b565bdfcce9ebb624b4cac5a8f2ca4eebb6c2eaf0e9cfcd68cd9ea06bd",
+          "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+          "pointer": "/charExtraWords/char_1052_kalts2_EX_CN_303/voiceText",
+          "parser_version": "json-pointer-v1",
+          "json_type": "string",
+          "byte_start": 10938215,
+          "byte_end": 10938327,
+          "path": "zh_CN/gamedata/excel/charword_table.json",
+          "sha256": "b665dc2f1b768e3fa8322ac75a898b9264ddfcf38517b8ba77735ef1b888f40b",
+          "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+          "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "data_version": "Stream://torappu-data/v079/rel79.0",
+          "line_start": 304086,
+          "line_end": 304086
+        }
+      ]
+    }
+  ]
+}

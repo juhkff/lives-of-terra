@@ -6,6 +6,7 @@ from copy import deepcopy
 import hashlib
 import io
 import json
+import multiprocessing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -14,7 +15,8 @@ from unittest.mock import patch
 
 import lot.corrections as corrections_module
 from lot.corrections import (
-    CorrectionValidationError, export_bundle, import_bundle, main,
+    CorrectionError, CorrectionValidationError, StaleNodeError, append_record,
+    export_bundle, import_bundle, main,
     register_report, register_reports, report_status, resolve,
 )
 
@@ -43,6 +45,22 @@ def record(record_id="first", *, at=None, supersedes=(), changes=None, action="r
 
 def bundle(*records):
     return {"schema_version": 1, "records": list(records)}
+
+
+def append_in_process(db, incoming, ready, start, results):
+    """Use independent interpreters/connections, not a shared Python lock."""
+    ready.put(incoming["record_id"])
+    if not start.wait(timeout=10):
+        results.put(("error", "fixture start timeout"))
+        return
+    try:
+        result = append_record(db, incoming, expected_heads=["first"])
+    except StaleNodeError:
+        results.put(("stale", incoming["record_id"]))
+    except Exception as exc:
+        results.put(("error", repr(exc)))
+    else:
+        results.put(("inserted", result["record_ids"][0]))
 
 
 class CorrectionTests(unittest.TestCase):
@@ -329,6 +347,167 @@ class CorrectionTests(unittest.TestCase):
         self.assertEqual(sorted(results), ["inserted", "rejected"])
         self.assertEqual(len(self.entry()["history"]), 3)
 
+    def test_append_record_saves_revises_withdraws_and_restores_across_connections(self):
+        first = record()
+        self.assertEqual(append_record(self.db, first, expected_heads=()), {
+            "inserted": 1, "unchanged": 0, "total": 1, "record_ids": ["first"]})
+        second = record("second", supersedes=["first"], changes={"text": "new text"})
+        append_record(self.db, second, expected_heads=("first",))
+        self.assertEqual(self.entry()["changes"], second["changes"])
+        withdrawal = record("withdraw", action="retract", supersedes=["second"], changes={})
+        append_record(self.db, withdrawal, expected_heads=["second"])
+        self.assertEqual(self.entry()["status"], "withdrawn")
+        self.assertEqual(self.entry()["changes"], {})
+        restored = record("restored", supersedes=["withdraw"], changes=first["changes"])
+        append_record(self.db, restored, expected_heads=["withdraw"])
+        self.assertEqual(self.entry()["changes"], first["changes"])
+        self.assertEqual(self.entry()["heads"], ["restored"])
+        self.assertEqual(len(self.entry()["history"]), 4)
+
+    def test_append_record_stale_node_rejected_without_changing_records_or_reports(self):
+        self.load(record())
+        register_report(self.db, "prior", [target()])
+        expected = self.entry()["heads"]
+        append_record(self.db, record("second", supersedes=expected), expected_heads=expected)
+        before, counts = export_bundle(self.db), self.counts()
+        with self.assertRaises(StaleNodeError) as caught:
+            append_record(self.db, record("stale", supersedes=expected), expected_heads=expected)
+        self.assertIsInstance(caught.exception, CorrectionError)
+        self.assertIsInstance(CorrectionValidationError(), CorrectionError)
+        self.assertEqual(export_bundle(self.db), before)
+        self.assertEqual(self.counts(), counts)
+        self.assertEqual(self.entry()["heads"], ["second"])
+
+    def test_append_record_other_nodes_in_same_scope_do_not_invalidate_snapshot(self):
+        self.load(record())
+        expected = self.entry()["heads"]
+        other = target("another-node")
+        append_record(self.db, record("other-first", at=other), expected_heads=[])
+        append_record(self.db, record("other-second", at=other, supersedes=["other-first"]),
+                      expected_heads=["other-first"])
+        append_record(self.db, record("second", supersedes=expected), expected_heads=expected)
+        self.assertEqual(self.entry()["heads"], ["second"])
+        self.assertEqual(self.entry(other)["heads"], ["other-second"])
+
+    def test_append_record_must_inherit_all_current_heads_with_set_semantics(self):
+        self.load(record("left"), record("right"))
+        for parents, expected in (([], ["left", "right"]), (["left"], ["left", "right"]),
+                                  (["left", "right"], ["left"]), (["left"], ["left"])):
+            with self.subTest(parents=parents, expected=expected), self.assertRaises(CorrectionError):
+                append_record(self.db, record("invalid", supersedes=parents), expected_heads=expected)
+        self.assertEqual(self.entry()["heads"], ["left", "right"])
+        merged = record("merged", supersedes=["left", "right"])
+        append_record(self.db, merged, expected_heads=("right", "left"))
+        self.assertEqual(self.entry()["heads"], ["merged"])
+
+    def test_append_record_replay_cannot_claim_success_after_heads_have_changed(self):
+        first = record()
+        append_record(self.db, first, expected_heads=[])
+        before = export_bundle(self.db)
+        with self.assertRaises(StaleNodeError):
+            append_record(self.db, deepcopy(first), expected_heads=[])
+        self.assertEqual(export_bundle(self.db), before)
+        # Supplying the new heads cannot disguise the old record's parent set.
+        with self.assertRaises(CorrectionValidationError):
+            append_record(self.db, first, expected_heads=["first"])
+        second = record("second", supersedes=["first"])
+        append_record(self.db, second, expected_heads=["first"])
+        with self.assertRaises(StaleNodeError):
+            append_record(self.db, first, expected_heads=[])
+        with self.assertRaises(StaleNodeError):
+            append_record(self.db, second, expected_heads=["first"])
+        changed = record("second", supersedes=["first"], changes={"text": "different"})
+        with self.assertRaises(CorrectionValidationError):
+            append_record(self.db, changed, expected_heads=["first"])
+        # Legacy bundle replay remains independently idempotent.
+        self.assertEqual(self.load(first, second)["unchanged"], 2)
+        self.assertEqual(self.entry()["heads"], ["second"])
+
+    def test_append_record_rejects_bad_heads_records_and_graphs_before_creating_ledger(self):
+        for expected in (None, "first", b"first", {"first": True}, {"first"}, [None], [""], ["x", "x"]):
+            with self.subTest(expected=expected), self.assertRaises(CorrectionValidationError):
+                append_record(self.db, record(), expected_heads=expected)
+        invalid = record()
+        del invalid["reason"]
+        for incoming, expected in ((invalid, []), (record(supersedes=["missing"]), ["missing"]),
+                                   (record(supersedes=["first"]), ["first"])):
+            with self.subTest(incoming=incoming), self.assertRaises(CorrectionValidationError):
+                append_record(self.db, incoming, expected_heads=expected)
+        self.assertFalse(self.db.exists())
+        append_record(self.db, record(), expected_heads=[])
+        self.assertEqual(self.entry()["heads"], ["first"])
+
+    def test_append_record_validates_missing_cross_node_cross_scope_and_invalid_existing_graphs(self):
+        self.load(record())
+        before = export_bundle(self.db)
+        for incoming in (record("bad", supersedes=["missing"]),
+                         record("bad", at=target("other"), supersedes=["first"]),
+                         record("bad", at=target(scope="other"), supersedes=["first"]),
+                         record("bad", supersedes=["bad"])):
+            with self.subTest(incoming=incoming), self.assertRaises(CorrectionValidationError):
+                append_record(self.db, incoming, expected_heads=incoming["supersedes"])
+            self.assertEqual(export_bundle(self.db), before)
+        with closing(sqlite3.connect(self.db)) as connection:
+            connection.execute("INSERT INTO correction VALUES ('corrupt', 'x', 'story-1', '{}')")
+            connection.commit()
+        with self.assertRaises(CorrectionValidationError):
+            append_record(self.db, record("valid", supersedes=["first"]), expected_heads=["first"])
+        self.assertEqual(self.counts()["correction"], 2)
+
+    def test_append_record_storage_exception_after_insert_rolls_back(self):
+        self.load(record())
+        register_report(self.db, "unchanged-report", [target()])
+        before, counts = export_bundle(self.db), self.counts()
+        real_connect = sqlite3.connect
+
+        class InterruptedConnection(sqlite3.Connection):
+            def execute(self, sql, parameters=()):
+                result = super().execute(sql, parameters)
+                if sql.startswith("INSERT INTO correction"):
+                    raise sqlite3.OperationalError("fixture failure after append")
+                return result
+
+        def interrupted_connect(*args, **kwargs):
+            return real_connect(*args, factory=InterruptedConnection, **kwargs)
+
+        with patch.object(corrections_module.sqlite3, "connect", side_effect=interrupted_connect):
+            with self.assertRaisesRegex(CorrectionValidationError, "fixture failure after append"):
+                append_record(self.db, record("rolled-back", supersedes=["first"]),
+                              expected_heads=["first"])
+        self.assertEqual(export_bundle(self.db), before)
+        self.assertEqual(self.counts(), counts)
+        self.assertEqual(self.statuses()["unchanged-report"]["status"], "current")
+
+    def test_append_record_concurrent_processes_allow_only_one_save_for_same_heads(self):
+        self.load(record())
+        context = multiprocessing.get_context("spawn")
+        ready, results = context.Queue(), context.Queue()
+        start = context.Event()
+        processes = [context.Process(target=append_in_process, args=(
+            self.db, record(name, supersedes=["first"]), ready, start, results))
+            for name in ("process-left", "process-right")]
+        try:
+            for process in processes:
+                process.start()
+            self.assertEqual({ready.get(timeout=10) for _ in processes},
+                             {"process-left", "process-right"})
+            start.set()
+            outcomes = [results.get(timeout=10) for _ in processes]
+            for process in processes:
+                process.join(timeout=10)
+                self.assertEqual(process.exitcode, 0)
+            self.assertEqual(sorted(state for state, _ in outcomes), ["inserted", "stale"])
+            winner = next(name for state, name in outcomes if state == "inserted")
+            self.assertEqual(self.entry()["heads"], [winner])
+            self.assertEqual(len(self.entry()["history"]), 2)
+        finally:
+            for process in processes:
+                if process.is_alive():
+                    process.terminate()
+                    process.join(timeout=10)
+            ready.close()
+            results.close()
+
     def test_every_ledger_table_blocks_update_delete_and_replace_with_default_pragmas(self):
         self.load(record())
         register_report(self.db, "report-1", [target()])
@@ -353,6 +532,7 @@ class CorrectionTests(unittest.TestCase):
             self.db.write_bytes(content)
             for operation in (lambda: export_bundle(self.db), lambda: resolve(self.db, [target()]),
                               lambda: report_status(self.db), lambda: self.load(record()),
+                              lambda: append_record(self.db, record(), expected_heads=[]),
                               lambda: register_report(self.db, "r", [target()])):
                 with self.subTest(content=content), self.assertRaises(CorrectionValidationError):
                     operation()
@@ -369,6 +549,8 @@ class CorrectionTests(unittest.TestCase):
             connection.execute("DROP TRIGGER correction_no_delete")
         with self.assertRaises(CorrectionValidationError):
             export_bundle(clean)
+        with self.assertRaises(CorrectionValidationError):
+            append_record(clean, record("guarded", supersedes=["first"]), expected_heads=["first"])
 
     def test_resolve_rejects_duplicate_targets_and_does_not_hide_invalid_ledger(self):
         for targets in ([target(), target()], "not targets", {"target": target()}):

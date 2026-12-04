@@ -324,5 +324,92 @@ class CompactSamplesTests(SourceMappingAssertions, unittest.TestCase):
         self.assertEqual(result["stats"]["unknown_lines"], 0)
 
 
+class PlaybackRuleTests(unittest.TestCase):
+    def test_charslot_keeps_all_four_literal_attributes_and_never_sets_speaker(self):
+        raw = ('[Charslot(Slot="L",Name="AVG_resource#1 $1 ",Focus="l,r",Duration=0)]\n'
+               '[name="戍卫队成员A"]不是同一个人。\n'
+               '[charslot]\n'
+               '[charslot(slot="R",name="AVG_resource#1 $1 ")]\n'
+               '[name="戍卫队成员B"]也不能按资源合并。\n').encode()
+        report = convert_story(raw)
+        first = report["segments"][0]
+        self.assertEqual(first["attributes"], {"Slot": "L", "Name": "AVG_resource#1 $1 ",
+                                               "Focus": "l,r", "Duration": "0"})
+        for index in (0, 2, 3):
+            segment = report["segments"][index]
+            self.assertEqual(segment["kind"], "cue")
+            self.assertNotIn("speaker", segment)
+            self.assertTrue(all(value in segment["text"] for value in segment["attributes"].values()))
+        self.assertEqual(report["segments"][1]["speaker"], "戍卫队成员A")
+        self.assertEqual(report["segments"][4]["speaker"], "戍卫队成员B")
+        self.assertEqual("".join(s["raw_text"] for s in report["segments"]).encode(), raw)
+
+    def test_charslot_empty_resource_and_focus_preserve_values_without_reset_inference(self):
+        for line in ('[charslot]', '[charslot(name="",focus="")]',
+                     '[charslot(slot="middle",focus="none")]', '[charslot(focus=false)]'):
+            with self.subTest(line=line):
+                segment = convert_story(line.encode())["segments"][0]
+                self.assertEqual(segment["kind"], "cue")
+                self.assertNotIn("speaker", segment)
+                for forbidden in ("清空", "关闭", "清除", "退场"):
+                    self.assertNotIn(forbidden, segment["text"])
+        empty = convert_story(b'[charslot(name="",focus="")]')["segments"][0]
+        self.assertEqual(empty["attributes"], {"name": "", "focus": ""})
+
+    def test_charslot_unfamiliar_actions_positions_typos_or_broken_syntax_remain_unknown(self):
+        cases = ('[charslot(slot="m",name="resource",action="appear")]',
+                 '[charslot(slot="m",posTo="1,2")]', '[charslot(foucs="m")]',
+                 '[charslot(duraiton=1)]', '[charslot(focus="all",Focus="m")]',
+                 '[charslot(slot="m",name="resource",)]',
+                 '[charslot(slot="m",name="resource")]已改', r'[charslot(name="r\n")]',
+                 '[charslot(slot="m")][name="甲"]正文')
+        for line in cases:
+            with self.subTest(line=line):
+                report = convert_story((line + '\n').encode())
+                self.assertEqual(report["segments"][0]["kind"], "unknown")
+                self.assertEqual(report["segments"][0]["text"], line)
+                self.assertEqual(len(report["warnings"]), 1)
+
+    def test_subtitle_keeps_literal_body_without_speaker_or_branch_execution(self):
+        body = '  <i>不是事实，也不能确定</i>，[方括号] &amp; ♪  '
+        raw = ('[Predicate(references="1;2")]\r\n'
+               f'[SuBtItLe(TeXt="{body}",hidelog=true,duration=0,multi=true)]\r\n'
+               '[name="？？？"]不知道。\r\n').encode()
+        report = convert_story(raw)
+        subtitle = report["segments"][1]
+        self.assertEqual(subtitle["kind"], "text")
+        self.assertEqual(subtitle["text"], body)
+        self.assertEqual(subtitle["attributes"]["TeXt"], body)
+        self.assertEqual(subtitle["attributes"]["hidelog"], "true")
+        self.assertNotIn("speaker", subtitle)
+        self.assertEqual(report["segments"][0]["kind"], "condition")
+        self.assertEqual(report["segments"][2]["speaker"], "？？？")
+        self.assertEqual("".join(s["raw_text"] for s in report["segments"]).encode(), raw)
+
+    def test_subtitle_empty_and_missing_text_never_invent_body_or_clearing(self):
+        cases = ('[Subtitle]', '[subtitle(text="")]', '[Subtitle(fadetime=1)]',
+                 '[Subtitle(afrom=1,ato=0,duration=2)]')
+        for line in cases:
+            with self.subTest(line=line):
+                segment = convert_story((line + '\n').encode())["segments"][0]
+                self.assertEqual(segment["kind"], "cue")
+                self.assertNotIn("清除", segment["text"])
+                self.assertNotIn("关闭", segment["text"])
+                self.assertEqual(segment["raw_text"], line + '\n')
+        empty = convert_story(b'[Subtitle(text="")]')["segments"][0]
+        self.assertEqual(empty["attributes"], {"text": ""})
+
+    def test_subtitle_unsupported_forms_keep_complete_visible_source(self):
+        cases = (r'[Subtitle(text="一\n二")]', '[Subtitle(text="正文",Future="story")]',
+                 '[Subtitle(text="正文",x=1,X=2)]', '[Subtitle(text="正文")]尾文',
+                 '[Subtitle(text="缺尾引号)]', '[Subtitle(text=unquoted)]')
+        for line in cases:
+            with self.subTest(line=line):
+                report = convert_story((line + '\n').encode())
+                self.assertEqual(report["segments"][0]["kind"], "unknown")
+                self.assertEqual(report["segments"][0]["text"], line)
+                self.assertEqual(len(report["warnings"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

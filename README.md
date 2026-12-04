@@ -2,7 +2,7 @@
 
 为《明日方舟》中受到重点刻画的人物编写可逐句查证的列传：从固定版本的原始语料提取事实，再组织事件、时间线和关系，最终生成静态阅读网站。
 
-项目坚持 **可溯源、可人工校正、碎片化＋汇总**。固定版本语料、剧情行级记录和三份档案/语音 JSON 的字段地址已全量验收；紧凑阅读稿及人工校正闭环已完成三段剧情与六个结构化容器的小样本验证。全量紧凑转换、人物解析、语义抽取和站点仍待后续阶段。
+项目坚持 **可溯源、可人工校正、碎片化＋汇总**。固定版本语料、剧情行级记录和三份档案/语音 JSON 的字段地址已全量验收；阅读稿及人工校正闭环已完成三段剧情与六个结构化容器的小样本验证。全量剧情的自动体检、导出与审计工具已实现，实际验收状态见 [项目进度](docs/progress.md)；人物解析、语义抽取和站点仍待后续阶段。
 
 ## 从哪里开始
 
@@ -43,7 +43,7 @@ PYTHONPATH=pipeline python3 -m lot.source --source data/source/ArknightsGameData
 # 样本导入；--path 可重复指定
 PYTHONPATH=pipeline python3 -m lot.raw ingest --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3 --path zh_CN/gamedata/story/obt/main/level_main_00-01_beg.txt
 
-# 样本验收后全量导入；包含辅助 info 文本，原文层不作语义筛选
+# 样本验收后全量导入；保留所有 txt，包含辅助分析报告，原文层不作语义筛选
 PYTHONPATH=pipeline python3 -m lot.raw ingest --source data/source/ArknightsGameData --metadata data/source/fetch_meta.json --db data/records/raw.sqlite3 --all
 
 # 查询主线样本原始第 9–10 行；file-id 也会在导入结果中返回
@@ -75,7 +75,7 @@ PYTHONPATH=pipeline python3 -m lot.audit_structured --source data/source/Arknigh
 
 规模、样本、测试与限制见 [剧情原文验收](docs/plans/completed/2026-11-30-raw-records.md) 及 [档案/语音字段验收](docs/plans/completed/2026-11-30-structured-records.md)。
 
-确定性阅读稿目前只转换固定小样本，从已经导入的原文库只读生成：
+固定样本的确定性阅读稿，从已经导入的原文库只读生成：
 
 ```bash
 # 新输出目录须不存在；生成 samples.json、reading.md、comparison.html
@@ -84,9 +84,27 @@ PYTHONPATH=pipeline python3 -m lot.compact_samples --db data/records/raw.sqlite3
 
 HTML 左侧显示阅读内容，右侧展开原文、规则和位置；勾选可显示默认隐藏的折叠演出。JSON 保存完整片段与来源映射，Markdown 提供带原始行号的阅读稿。档案和语音保留完整父容器，并分别显示正文、条件/源标识、原始标题及其他元数据；旧新措辞独立呈现。产物存放于忽略的 `data/derived/`，可由原文库重建。
 
-转换版本为 `compact-sample-v1`，同时绑定代码 SHA256。未知或不支持的指令保留原文并告警；资源 ID、原始显示名和 Predicate 引用均不解释成人物身份、地点事实或已执行分支。本轮只验证小样本的阅读效果、完整覆盖与回查，不作为全量转换或语义抽取验收。结果与边界见 [阅读稿小样本记录](docs/plans/completed/2026-12-02-compact-samples.md)。
+开发期转换标识保持 `compact-sample-v1`，具体规则实现绑定代码 SHA256；支持四键 `charslot` 资源提示及完整非转义字幕正文。未知或不支持的指令保留原文并告警；资源 ID、原始显示名和 Predicate 引用均不解释成人物身份、地点事实或已执行分支。该入口用于固定小样本，初版验收保留在 [阅读稿小样本记录](docs/plans/completed/2026-12-02-compact-samples.md)，扩展规则与全量重验见 [演出语法验收](docs/plans/completed/2026-12-04-playback-rules.md)。语义抽取另行验收。
 
-人工校正使用独立追加账本，生成可编辑工作页、保留历史的对照报告与依赖清单：
+全量剧情自动输入另有只读入口，输出目录须不存在：
+
+```bash
+PYTHONPATH=pipeline python3 -m lot.compact_corpus scan --db data/records/raw.sqlite3 --output data/derived/corpus-scan-new
+PYTHONPATH=pipeline python3 -m lot.compact_corpus export --db data/records/raw.sqlite3 --output data/derived/corpus-export-new
+PYTHONPATH=pipeline python3 -m lot.compact_corpus audit --db data/records/raw.sqlite3 --output data/derived/corpus-export-new
+```
+
+省略 `--path` 时须覆盖库存全部 5,893 份 txt。产物包含逐文件/未知语法/分支标记清单、带原始位置的逐篇 JSON 及最后发布的完成清单。两份辅助分析报告单独标记；未知语法原样保留，自动底稿未叠加展示校正，未执行分支，不表示已审核事实或可直接进行可靠语义抽取。质量边界、难例与完整命令见 [剧情转换说明](docs/corpus-reading.md)。
+
+人工校正的正常入口是深色对话节点页：按篇章平铺阅读，点选一段后展开修改、原文与历史；生效人工校正用提示色标出，恢复原文后取消。启动本机编辑服务后，打开命令输出的地址：
+
+```bash
+PYTHONPATH=pipeline python3 -m lot.node_editor --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --port 8765
+```
+
+保存直接追加到独立账本，用户不需要导出 JSON 或执行导入；恢复原文也保留历史。当前页面用于已有固定小样本，不是公开站点。未来前端沿用节点交互及 API。操作说明见 [人工校正使用说明](docs/human-corrections.md)。
+
+维护人员仍可生成离线工作页、对照报告、依赖清单以及备份包：
 
 ```bash
 # 初次生成或重建；两个新输出目录都必须不存在
@@ -100,4 +118,4 @@ PYTHONPATH=pipeline python3 -m lot.correction_report --db data/records/raw.sqlit
 PYTHONPATH=pipeline python3 -m lot.corrections status --db data/records/corrections.sqlite3
 ```
 
-编辑器支持原文/自动结果对照、注记、历史、撤回、冲突处理及校正包和工作页下载。正式保存流程是“编辑并导出 → Python 导入 SQLite → 重建”；浏览器草稿不会直接写入账本。当前只验收上述固定样本，条件源值不可改写，尚未登记的新基准变化和完整范围消失不能自动感知。操作及限制见 [使用说明](docs/human-corrections.md) 和 [校正验收记录](docs/plans/completed/2026-12-02-human-corrections.md)。
+这些离线包命令用于备份、迁移与诊断，不是日常编辑的必要步骤。当前条件源值不可改写，尚未登记的新基准变化和完整范围消失不能自动感知。底层闭环的历史证据见 [校正验收记录](docs/plans/completed/2026-12-02-human-corrections.md)，直接保存另见 [节点编辑验收](docs/plans/completed/2026-12-04-node-editor.md)。

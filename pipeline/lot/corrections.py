@@ -28,8 +28,16 @@ MAX_SAFE_INTEGER = 9007199254740991  # Exact JSON round trips through browser ed
 BASELINE_NOTICE = "状态仅依据各范围最近登记的基准；尚未登记的新源或规则变化无法自动感知。"
 
 
-class CorrectionValidationError(ValueError):
+class CorrectionError(ValueError):
+    """A rejected correction or failed ledger operation."""
+
+
+class CorrectionValidationError(CorrectionError):
     """Invalid correction, revision graph, report registration or ledger."""
+
+
+class StaleNodeError(CorrectionError):
+    """The edited node's current heads differ from the expected snapshot."""
 
 
 _TABLES = {
@@ -348,6 +356,51 @@ def import_bundle(db: str | Path, bundle: dict) -> dict:
                 record_id, record["target"]["target_id"], record["target"]["scope_id"], _json(record)))
         return {"inserted": len(added), "unchanged": len(incoming) - len(added),
                 "total": len(combined), "record_ids": sorted(incoming)}
+
+
+def append_record(db: str | Path, record: dict, *, expected_heads: Sequence[str]) -> dict:
+    """Append one node revision only if its exact head set is still current.
+
+    ``supersedes`` must contain exactly ``expected_heads`` (order is irrelevant).
+    The check and append share a BEGIN IMMEDIATE transaction, including against
+    other processes. Other nodes in the same scope do not affect the check.
+
+    Unlike bundle import, replaying a successful save with its original heads
+    raises StaleNodeError: those heads have already changed, even when the record
+    ID and content are identical. A stale retry must never claim a current save.
+    """
+    _validate_record(record)
+    record = json.loads(_json(record))
+    if not isinstance(expected_heads, Sequence) or isinstance(expected_heads, (str, bytes, dict)):
+        raise CorrectionValidationError("expected_heads: 必须为记录 ID 序列")
+    expected = [_text(item, "expected_heads", nonempty=True) for item in expected_heads]
+    if len(set(expected)) != len(expected):
+        raise CorrectionValidationError("expected_heads: 不允许重复引用")
+    if set(record["supersedes"]) != set(expected):
+        raise CorrectionValidationError("supersedes: 必须恰好继承 expected_heads 的全部记录")
+    record_id = record["record_id"]
+    incoming = {record_id: record}
+    if not Path(db).exists():
+        # Match import_bundle: a rejected initial graph must not leave an empty
+        # SQLite file that subsequent calls would mistake for a ledger.
+        _validate_graph(incoming)
+    with _connection(db, write=True) as connection:
+        stored = _load_records(connection)
+        if record_id in stored and _json(stored[record_id]) != _json(record):
+            raise CorrectionValidationError(f"重复 record_id 内容不同: {record_id}")
+        combined = {**stored, **incoming}
+        _validate_graph(combined)
+        target = record["target"]
+        current = {head for head in _heads(stored).get(target["target_id"], [])
+                   if stored[head]["target"]["scope_id"] == target["scope_id"]}
+        if current != set(expected):
+            raise StaleNodeError("此节点已被修改；请重新读取当前内容后再保存")
+        added = record_id not in stored
+        if added:
+            connection.execute("INSERT INTO correction VALUES (?, ?, ?, ?)", (
+                record_id, target["target_id"], target["scope_id"], _json(record)))
+        return {"inserted": int(added), "unchanged": int(not added),
+                "total": len(combined), "record_ids": [record_id]}
 
 
 def export_bundle(db: str | Path) -> dict:

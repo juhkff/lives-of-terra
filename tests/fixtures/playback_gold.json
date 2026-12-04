@@ -1,0 +1,1202 @@
+{
+  "version": "playback-gold-v1",
+  "commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "candidate_sha256": {
+    "subtitle": "808ea9656cbca409fb1c0c4cf8f8c74db6f7ecc180f667100f08ffdc195ec1bd",
+    "charslot": "75c16e9146a2ffba2395c0f34a21bb18d2560d720961adc377c6142e0a7d3d91"
+  },
+  "provenance": "预期先于规则修改从固定原文字节独立冻结；精简仅移除重复原文与统计。kind按已批准契约具体化；不以转换输出生成或调整预期。",
+  "must_not_infer": [
+    "不执行分支或解释Predicate作用域",
+    "不从演出资源或邻行推断人物身份/署名",
+    "空字幕/裸标签不杜撰关闭、清空等操作含义",
+    "富文本和转义不解码、不执行；原文逐字可回溯"
+  ],
+  "cases": [
+    {
+      "id": "subtitle.richtext_multi_and_bare",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act52side/level_act52side_08_end.txt",
+        "file_id": "file_d433b2656015908a2cd258ca83e069ec47d4046ab233fce9d7b889d7c699f4bd",
+        "sha256": "937c5948b5f5dbd5f8220beefa80b8dc542540e90589be36842e16fcb8fd1f23",
+        "line_start": 244,
+        "line_end": 245,
+        "byte_start": 16739,
+        "byte_end": 16883,
+        "raw_text": "[Subtitle(text=\"<i>“我们的伊比利亚”</i>\",multi = true, x=300, y=350, alignment=\"center\", size=24, delay=0.04, width=700)]\n[subtitle]\n"
+      },
+      "assertions": [
+        {
+          "line": 244,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "<i>“我们的伊比利亚”</i>",
+              "multi": "true",
+              "x": "300",
+              "y": "350",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "<i>“我们的伊比利亚”</i>"
+          }
+        },
+        {
+          "line": 245,
+          "expected": {
+            "kind": "cue",
+            "attributes": {}
+          }
+        }
+      ],
+      "must_not_infer": "保留斜体标签、弯引号、multi及位置/时间参数；裸标签不署名，不把multi解释为并行故事事实。",
+      "path": "zh_CN/gamedata/story/activities/act52side/level_act52side_08_end.txt"
+    },
+    {
+      "id": "subtitle.empty_text",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/memory/story_breeze_1_1.txt",
+        "file_id": "file_e638875b7acea0ec581cda9f9f35cf1c6904df6cbd720a00005df55c839da3d8",
+        "sha256": "3c39b93f7ae3ec4e426ecfdcb73d194766568109cee279b5a02a30da451c6d58",
+        "line_start": 629,
+        "line_end": 630,
+        "byte_start": 40789,
+        "byte_end": 41012,
+        "raw_text": "[Subtitle(text=\"如果……我希望终有一天能看到尽头。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n"
+      },
+      "assertions": [
+        {
+          "line": 629,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "如果……我希望终有一天能看到尽头。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "如果……我希望终有一天能看到尽头。"
+          }
+        },
+        {
+          "line": 630,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "text": "",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            }
+          }
+        }
+      ],
+      "must_not_infer": "空text是原始存在的空值；不补正文、不回退成代码正文；前一行的末尾句号完整保留。",
+      "path": "zh_CN/gamedata/story/obt/memory/story_breeze_1_1.txt"
+    },
+    {
+      "id": "subtitle.literal_backslash_n",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act14side/level_act14side_02_beg.txt",
+        "file_id": "file_0b4fb5324c5810b26ce9b361fdda3b36860c9b028fc84d697b0fc79575cc31ef",
+        "sha256": "54585bb375e3f0b7ab2edaf12b322b2e502808ef96b807c549372634178d6087",
+        "line_start": 295,
+        "line_end": 300,
+        "byte_start": 15267,
+        "byte_end": 16550,
+        "raw_text": "[Subtitle(text=\"展信佳。\\n恩希亚，听说你回到了谢拉格，姐姐很开心。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"听说这一次，帮你治疗矿石病的人也随你一起来了谢拉格，有机会的话，姐姐真想当面向他们道谢。\\n他们拯救了我的妹妹，理应获得来自耶拉冈德的祝福。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"好吧，我想，你一定嫌姐姐啰嗦了，姐姐就不唠叨了。\\n祝你这一次回家玩得开心，恩希亚。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"姐姐会在耶拉冈德面前为你祈福的。\\n另：要是你也能给姐姐写回信就更好了。\", x=300, y=370, alignment=\"left\", size=24, delay=0.04, width=700)]\n"
+      },
+      "assertions": [
+        {
+          "line": 295,
+          "expected": {
+            "kind": "unknown"
+          }
+        },
+        {
+          "line": 296,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。",
+              "x": "300",
+              "y": "370",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。"
+          }
+        },
+        {
+          "line": 297,
+          "expected": {
+            "kind": "unknown"
+          }
+        },
+        {
+          "line": 298,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……",
+              "x": "300",
+              "y": "370",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……"
+          }
+        },
+        {
+          "line": 299,
+          "expected": {
+            "kind": "unknown"
+          }
+        },
+        {
+          "line": 300,
+          "expected": {
+            "kind": "unknown"
+          }
+        }
+      ],
+      "must_not_infer": "反斜杠+n保持原样unknown；不根据显示猜测换行解码，不能丢失信件称谓与全文。",
+      "path": "zh_CN/gamedata/story/activities/act14side/level_act14side_02_beg.txt"
+    },
+    {
+      "id": "subtitle.literal_backslash_rn",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/memory/story_prove_2_1.txt",
+        "file_id": "file_1fe8fbcec2d9d62c1f7494d91cde1e7c649276e15b41fb3bced58dc850787e2d",
+        "sha256": "07dc429908da57bf9892f1e6d0e6adc90a4889ace36a168a5da6087de148118d",
+        "line_start": 768,
+        "line_end": 770,
+        "byte_start": 46079,
+        "byte_end": 46932,
+        "raw_text": "[Subtitle(text=\"您好。\\r\\n\\r\\n我是塔尔，之前那个您救助过的小镇的法官。我在这里怀着激动的心情写下这封信，并盼望它能快些送到您的手上。\", x=300, y=270, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"维伦和他的同伙，在我们的努力下，已经被宣判了死刑。在写下这封信的第二天早上，他们就会在重建好的镇中心那里，被执行死刑。他们申请的那笔钱款，我们也用到了灾后的重建工作中，一切都在逐渐变好。\", x=300, y=270, alignment=\"left\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"另，镇民们让我向您问好。十分感谢您给我们提供的帮助，我们希望您和罗德岛都得到庇佑，一切平安。\\r\\n\\r\\n塔尔\", x=300, y=270, alignment=\"left\", size=24, delay=0.04, width=700)]\n"
+      },
+      "assertions": [
+        {
+          "line": 768,
+          "expected": {
+            "kind": "unknown"
+          }
+        },
+        {
+          "line": 769,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "维伦和他的同伙，在我们的努力下，已经被宣判了死刑。在写下这封信的第二天早上，他们就会在重建好的镇中心那里，被执行死刑。他们申请的那笔钱款，我们也用到了灾后的重建工作中，一切都在逐渐变好。",
+              "x": "300",
+              "y": "270",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "维伦和他的同伙，在我们的努力下，已经被宣判了死刑。在写下这封信的第二天早上，他们就会在重建好的镇中心那里，被执行死刑。他们申请的那笔钱款，我们也用到了灾后的重建工作中，一切都在逐渐变好。"
+          }
+        },
+        {
+          "line": 770,
+          "expected": {
+            "kind": "unknown"
+          }
+        }
+      ],
+      "must_not_infer": "反斜杠+r和+n均为字面序列，不是物理行结束符；继续unknown。",
+      "path": "zh_CN/gamedata/story/obt/memory/story_prove_2_1.txt"
+    },
+    {
+      "id": "subtitle.duplicate_position_attributes",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act21side/level_act21side_02_beg.txt",
+        "file_id": "file_16f4b0f4ad02fb28d3a54e02162441b25883d7b3f5598daedb03857d13209a74",
+        "sha256": "25fae16d38d120d62fd43eb0ee2c3687f6723ba416d51af260579d17754ff0a4",
+        "line_start": 308,
+        "line_end": 309,
+        "byte_start": 17488,
+        "byte_end": 17722,
+        "raw_text": "[Subtitle(text=\"“让开。\", x=300, y=370, alignment=\"center\", x=200, y=300,size=24, delay=0.04, width=700)]\n[Subtitle(text=\"别妨碍我回家。”\", x=300, y=370, alignment=\"center\",x=200, y=300, size=24, delay=0.04, width=700)]\n"
+      },
+      "assertions": [
+        {
+          "line": 308,
+          "expected": {
+            "kind": "unknown"
+          }
+        },
+        {
+          "line": 309,
+          "expected": {
+            "kind": "unknown"
+          }
+        }
+      ],
+      "must_not_infer": "x/y重复，不能自行选择first或last；即便可读正文清楚也保持unknown，重复属性和全部原文可见。",
+      "path": "zh_CN/gamedata/story/activities/act21side/level_act21side_02_beg.txt"
+    },
+    {
+      "id": "subtitle.fadetime_without_text",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act24side/level_act24side_st01.txt",
+        "file_id": "file_97efef3c8f74ce41ad8f1f70057ece5c7319a11a75fc25f2d8c4e7f0798c7d0b",
+        "sha256": "9bc96dd1dbbfc8a8ec69bd4236f8f9b056a939800b92112c0af723989ad37197",
+        "line_start": 10,
+        "line_end": 15,
+        "byte_start": 347,
+        "byte_end": 733,
+        "raw_text": "[Subtitle(text=\"活下去。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[subtitle(fadetime=2)]\n[delay(time=2)]\n[Subtitle(text=\"怎样都好，活下去。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"无论如何，活下去。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[subtitle(fadetime=2)]\n"
+      },
+      "assertions": [
+        {
+          "line": 10,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "活下去。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "活下去。"
+          }
+        },
+        {
+          "line": 11,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "fadetime": "2"
+            }
+          }
+        },
+        {
+          "line": 13,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "怎样都好，活下去。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "怎样都好，活下去。"
+          }
+        },
+        {
+          "line": 14,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "无论如何，活下去。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "无论如何，活下去。"
+          }
+        },
+        {
+          "line": 15,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "fadetime": "2"
+            }
+          }
+        }
+      ],
+      "must_not_infer": "text承载正文；fadetime单独一行没有新正文，保留时间值与顺序，不补写说话人或剧情事件。",
+      "path": "zh_CN/gamedata/story/activities/act24side/level_act24side_st01.txt"
+    },
+    {
+      "id": "subtitle.alpha_tween_without_text",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act49side/level_act49side_01_beg.txt",
+        "file_id": "file_082dfde58c2eb0f1ef1043791c1678de71f122ab8ad70eda50b108b8fb2898ac",
+        "sha256": "ee9445f7fb8d7a5b8efd5380d610d67ee9e420aa24006b23dc933a1db08f3f66",
+        "line_start": 10,
+        "line_end": 13,
+        "byte_start": 354,
+        "byte_end": 548,
+        "raw_text": "[Subtitle(text=\"“晖洁……你的名字是陈晖洁。”\", x=530, y=310, alignment=\"left\", size=24, delay=0.04,  width=700)]\n[Subtitle(afrom=1,ato=0,duration=2)]\n[delay(time=1)]\n[Subtitle]\n"
+      },
+      "assertions": [
+        {
+          "line": 10,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "“晖洁……你的名字是陈晖洁。”",
+              "x": "530",
+              "y": "310",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "“晖洁……你的名字是陈晖洁。”"
+          }
+        },
+        {
+          "line": 11,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "afrom": "1",
+              "ato": "0",
+              "duration": "2"
+            }
+          }
+        },
+        {
+          "line": 13,
+          "expected": {
+            "kind": "cue",
+            "attributes": {}
+          }
+        }
+      ],
+      "must_not_infer": "afrom/ato/duration行是无新正文演出参数；保留其全部值，不能把相邻回忆字幕推断成特定人物身份。",
+      "path": "zh_CN/gamedata/story/activities/act49side/level_act49side_01_beg.txt"
+    },
+    {
+      "id": "subtitle.subtitle_after_condition",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act25side/level_act25side_st03.txt",
+        "file_id": "file_dc0cc327ab82dcdb933a06940a18abb74c91515d7284c552b810b39ad1f3d8c8",
+        "sha256": "5fb8b74e92295d3516d8928dfb784e932167522bf24fcec298999c54c35e9df8",
+        "line_start": 1566,
+        "line_end": 1575,
+        "byte_start": 92847,
+        "byte_end": 93859,
+        "raw_text": "[Decision(options=\"“孤独”是一种力量，缪尔赛思。\", values=\"1\")]\n[Predicate(references=\"1\")]\n[Blocker(a=0.6, r=0, g=0, b=0, fadetime=1.5, block=true)]\n[Subtitle(text=\"哪怕是像机器那样的人，也会被这种情绪淹没。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"你会悲伤 ，你会怀念，你会不安。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"而在更为漫长的时间里，这一切可能并不会好转。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"但它确实是一种力量。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"生命在消逝前经历的一切，都会有意义留存。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[Subtitle(text=\"我记得你说过，你不喜欢被追着问问题。\", x=300, y=370, alignment=\"center\", size=24, delay=0.04, width=700)]\n[subtitle]\n"
+      },
+      "assertions": [
+        {
+          "line": 1566,
+          "expected": {
+            "kind": "choice",
+            "attributes": {
+              "options": "“孤独”是一种力量，缪尔赛思。",
+              "values": "1"
+            }
+          }
+        },
+        {
+          "line": 1567,
+          "expected": {
+            "kind": "condition",
+            "attributes": {
+              "references": "1"
+            }
+          }
+        },
+        {
+          "line": 1569,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "哪怕是像机器那样的人，也会被这种情绪淹没。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "哪怕是像机器那样的人，也会被这种情绪淹没。"
+          }
+        },
+        {
+          "line": 1570,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "你会悲伤 ，你会怀念，你会不安。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "你会悲伤 ，你会怀念，你会不安。"
+          }
+        },
+        {
+          "line": 1571,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "而在更为漫长的时间里，这一切可能并不会好转。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "而在更为漫长的时间里，这一切可能并不会好转。"
+          }
+        },
+        {
+          "line": 1572,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "但它确实是一种力量。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "但它确实是一种力量。"
+          }
+        },
+        {
+          "line": 1573,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "生命在消逝前经历的一切，都会有意义留存。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "生命在消逝前经历的一切，都会有意义留存。"
+          }
+        },
+        {
+          "line": 1574,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "我记得你说过，你不喜欢被追着问问题。",
+              "x": "300",
+              "y": "370",
+              "alignment": "center",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
+            "text": "我记得你说过，你不喜欢被追着问问题。"
+          }
+        },
+        {
+          "line": 1575,
+          "expected": {
+            "kind": "cue",
+            "attributes": {}
+          }
+        }
+      ],
+      "must_not_infer": "Decision/Predicate的选项、引用与顺序完整保留；保留字幕中“悲伤 ”原有空格，不执行分支、也不推断说话者。",
+      "path": "zh_CN/gamedata/story/activities/act25side/level_act25side_st03.txt"
+    },
+    {
+      "id": "subtitle.hidelog_duration_zero",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act54side/level_act54side_02_beg.txt",
+        "file_id": "file_4ebff125bd7d9d32712ffbafbad8b176ab41a30c583c5efff8a8076a98d80e78",
+        "sha256": "42ea78154917c118e06dbca5806768cc54fb076a851d84b67e35ad07a3d173a7",
+        "line_start": 57,
+        "line_end": 58,
+        "byte_start": 3105,
+        "byte_end": 3280,
+        "raw_text": "[Subtitle(text=\"“……救救我，我不能孤单面对此生♪”\", x=400, y=230, alignment=\"center\",hidelog=true, size=26, delay=0.04, width=700,duration=0)]\n[Subtitle]\n"
+      },
+      "assertions": [
+        {
+          "line": 57,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "“……救救我，我不能孤单面对此生♪”",
+              "x": "400",
+              "y": "230",
+              "alignment": "center",
+              "hidelog": "true",
+              "size": "26",
+              "delay": "0.04",
+              "width": "700",
+              "duration": "0"
+            },
+            "text": "“……救救我，我不能孤单面对此生♪”"
+          }
+        },
+        {
+          "line": 58,
+          "expected": {
+            "kind": "cue",
+            "attributes": {}
+          }
+        }
+      ],
+      "must_not_infer": "hidelog=true不授权删除歌词正文；duration=0不是正文为空；保留音乐符号、引号和全部属性。",
+      "path": "zh_CN/gamedata/story/activities/act54side/level_act54side_02_beg.txt"
+    },
+    {
+      "id": "subtitle.block_boolean",
+      "command": "subtitle",
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/main/level_main_13-14_beg.txt",
+        "file_id": "file_2bca8c486e0365fdc30c0bdac6346d385f8d546858597f9a85fc3c2398787aa8",
+        "sha256": "7ba0d57122fe77b49a7c0760e959f15ff7820cfbc28bd17d6b4bd5dd7e6036f5",
+        "line_start": 477,
+        "line_end": 477,
+        "byte_start": 29730,
+        "byte_end": 29911,
+        "raw_text": "[Subtitle(text=\"“药物和同情无法真正地帮助感染者，但是团结与力量可以。”\", x=300,y=270,  alignment=\"left\", size=24, delay=0.04, width=700,block = true)]\n"
+      },
+      "assertions": [
+        {
+          "line": 477,
+          "expected": {
+            "kind": "text",
+            "attributes": {
+              "text": "“药物和同情无法真正地帮助感染者，但是团结与力量可以。”",
+              "x": "300",
+              "y": "270",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700",
+              "block": "true"
+            },
+            "text": "“药物和同情无法真正地帮助感染者，但是团结与力量可以。”"
+          }
+        }
+      ],
+      "must_not_infer": "block=true保留为演出属性，不解释成叙事阻塞或事实；正文照录。",
+      "path": "zh_CN/gamedata/story/obt/main/level_main_13-14_beg.txt"
+    },
+    {
+      "id": "charslot-01",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act14mini/level_act14mini_st01.txt",
+      "title": "资源cue、裸指令和后续署名均保留",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act14mini/level_act14mini_st01.txt",
+        "file_id": "file_2af57ef46aa6c1737d53841f748d41fa06c7d56c9a450b529285e5fd8e1a67c6",
+        "sha256": "4d395369ae703ad927cf26ed32f8505e635a8a0880918eaf7b3965c680fdae91",
+        "line_start": 46,
+        "line_end": 65,
+        "byte_start": 1977,
+        "byte_end": 2962,
+        "raw_text": "[charslot(slot=\"m\",name=\"avg_npc_820_1#6$1\",posfrom=\"300,0\",posto=\"0,0\",afrom=0,ato=1,duration=1,isblock=true)]\n[Delay(time=1)]\n[name=\"慌张的少年\"]呼——呼——\n[charslot(slot=\"m\",name=\"avg_npc_820_1#11$1\",focus=\"m\")]\n[name=\"慌张的少年\"]前面……是悬崖……\n[Dialog]\n[PlaySound(key=\"$d_avg_vallyrck\", volume=1)]\n[Delay(time=1.5)]\n[charslot(slot=\"m\",name=\"avg_npc_820_1#11$1\",focus=\"m\")]\n[name=\"慌张的少年\"]该死，该死！这下是真的跑不掉了……\n[charslot(slot=\"m\",name=\"avg_npc_820_1#6$1\",focus=\"m\")]\n[name=\"慌张的少年\"]别慌，不能慌……就算打不过，这一路上的陷阱也该够她喝一壶的。\n[name=\"慌张的少年\"]等一会逮住她，非得狠狠教训她一顿，居然敢小瞧我……\n[Dialog]\n[charslot]\n[PlaySound(key=\"$d_gen_walk_n\",volume=0.6)]\n[charslot(slot=\"m\",name=\"avg_npc_787_1#6$1\",duration=1)]\n[Delay(time=1.5)]\n[name=\"仇白\"]终于跑累了？\n[charslot(slot=\"m\",name=\"avg_npc_820_1#5$1\",focus=\"m\")]\n"
+      },
+      "assertions": [
+        {
+          "line": 48,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "慌张的少年",
+            "text": "呼——呼——"
+          }
+        },
+        {
+          "line": 49,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "avg_npc_820_1#11$1",
+              "focus": "m"
+            }
+          }
+        },
+        {
+          "line": 50,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "慌张的少年",
+            "text": "前面……是悬崖……"
+          }
+        },
+        {
+          "line": 60,
+          "expected": {
+            "kind": "cue",
+            "attributes": {}
+          }
+        },
+        {
+          "line": 62,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "avg_npc_787_1#6$1",
+              "duration": "1"
+            }
+          }
+        },
+        {
+          "line": 64,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "仇白",
+            "text": "终于跑累了？"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "[charslot]不提供退出人物名单或说话者重置语义",
+        "资源avg_npc_820_1不能直接成为人物ID，资源变更不能推出实际出场事件"
+      ]
+    },
+    {
+      "id": "charslot-02",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act23side/level_act23side_07_end.txt",
+      "title": "命令名大小写与裸无属性形式",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act23side/level_act23side_07_end.txt",
+        "file_id": "file_60bb6c61232fb35e55cd50ebbccd407cb80633da4b7abdbf6b9a316118efbc11",
+        "sha256": "c71b6099fd65c04da39b02ddb953f835bac09a763645e0a0829661001f88ad97",
+        "line_start": 73,
+        "line_end": 85,
+        "byte_start": 3565,
+        "byte_end": 4193,
+        "raw_text": "[charslot(slot = \"m\", name = \"avg_4080_lin_1#12$1\",duration = 0.5)]\n[delay(time=1)]\n[name=\"林雨霞\"]陈警司也会感叹遇到对手了？\n[charslot(slot = \"m\", name = \"avg_npc_790_1#6$1\")]\n[name=\"陈\"]她的源石技艺，赤霄斩不开。\n[name=\"陈\"]如果这真的算是源石技艺的话……\n[Charslot]\n[Dialog]\n[PlaySound(key=\"$d_avg_ftrub\", volume=1)]\n[charslot(slot = \"m\", name = \"avg_243_waaifu_1#1$1\",posfrom = \"150,0\", posto = \"0,0\",duration = 0.5)]\n[delay(time=1)]\n[charslot(slot = \"m\", name = \"avg_243_waaifu_1#5$1\")]\n[name=\"槐琥\"]她好像也根本不会什么武功招式，但出刀实在快得离谱。\n"
+      },
+      "assertions": [
+        {
+          "line": 77,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "陈",
+            "text": "她的源石技艺，赤霄斩不开。"
+          }
+        },
+        {
+          "line": 78,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "陈",
+            "text": "如果这真的算是源石技艺的话……"
+          }
+        },
+        {
+          "line": 79,
+          "expected": {
+            "kind": "cue",
+            "attributes": {}
+          }
+        },
+        {
+          "line": 85,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "槐琥",
+            "text": "她好像也根本不会什么武功招式，但出刀实在快得离谱。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "裸Charslot没有证据可解释为角色陈退出或槐琥进入",
+        "条件式“如果”不能删成肯定事实"
+      ]
+    },
+    {
+      "id": "charslot-03",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act16mini/level_act16mini_st01.txt",
+      "title": "name空字符串不等于空署名或删正文",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act16mini/level_act16mini_st01.txt",
+        "file_id": "file_7d7942168cd613c9e52c28ef1b54477607e3797daf76cff208dc244c6d91c12c",
+        "sha256": "47b48c3bf16058bcd5edcccd04608b156766ec1c78904fdb0ebf6f4abf81f460",
+        "line_start": 545,
+        "line_end": 556,
+        "byte_start": 35764,
+        "byte_end": 36626,
+        "raw_text": "[charslot]\n[playsound(key=\"$d_gen_walk_n\")]\n[charslot(slot=\"m\",name=\"avg_npc_002\",duration=1.5)]\n[delay(time=2)]\n[charslot(slot = \"m\", name = \"\", focus=\"m\")]\n[name=\"小查理\"]行了行了，你们就闭上嘴在一旁好好看着吧，我会教你们如何投出完美的一球。\n[charslot(slot = \"m\", name = \"avg_npc_002\", focus=\"m\")]\n[name=\"小查理\"]与其担心我，不如用你们缺乏想象力的生锈脑袋想一想，今晚的“阿兰娜欢送会”该如何重新布置……\n[charslot(slot = \"m\", name = \"avg_npc_002\", focus=\"m\")]\n[name=\"小查理\"]首先，名字就先改成“欢迎阿兰娜正式加入锈渣子镇载具厂大家庭的迎新会”吧。\n[charslot(slot = \"m\", name = \"avg_npc_1186_1#1$1\", focus=\"m\")]\n[name=\"工人“发动机”\"]真的？接下来这一球要是不能一发全倒，恐怕就再也不会有下一球了。\n"
+      },
+      "assertions": [
+        {
+          "line": 549,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "",
+              "focus": "m"
+            }
+          }
+        },
+        {
+          "line": 550,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "小查理",
+            "text": "行了行了，你们就闭上嘴在一旁好好看着吧，我会教你们如何投出完美的一球。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "name空字符串不能变成未知说话者标签，也不覆盖小查理的显式署名"
+      ]
+    },
+    {
+      "id": "charslot-04",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act23side/level_act23side_03_beg.txt",
+      "title": "focus逗号字符串是原始属性值",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act23side/level_act23side_03_beg.txt",
+        "file_id": "file_eae0bda49f86f7e812534216845e8910df98338c58f6ed328732f78887fd6f77",
+        "sha256": "50810a04e641a078e25bd00536c3a145099a677fbd0ab5b6c59cc49278383b8c",
+        "line_start": 124,
+        "line_end": 140,
+        "byte_start": 7283,
+        "byte_end": 8312,
+        "raw_text": "[charslot(slot = \"right\", name = \"avg_npc_797_1#1$1\")]\n[charslot(slot = \"left\", posfrom = \"0,0\", posto = \"-100,0\",duration = 0)]\n[backgroundTween(xFrom=30, yFrom=0, xTo=-30, yTo=0, xScaleFrom=1.3, yScaleFrom=1.3, xScaleTo=1.3, yScaleTo=1.3, duration=20, block=false)]\n[curtain(direction = 0,fillfrom = 0,fillto = 0.2,fadetime=0.1,block=true)]\n[curtain(direction = 4,fillfrom = 0,fillto = 0.2,fadetime=0.1,block=true)]\n[Blocker(a=0, r=0, g=0, b=0, fadetime=1.5, block=true)]\n[Dialog]\n[charslot(slot = \"m\", name = \"avg_npc_794_1#1$1\",focus=\"l,r\",duration=0.3)]\n[charslot(slot = \"m\",posfrom = \"0,0\", posto = \"250,0\",duration = 0)]\n[Delay(time=0.5)]\n[charslot(slot = \"m\",  afrom = 1, ato = 0.3,focus=\"l,r\",posfrom = \"250,0\", posto = \"300,0\",duration = 0.2)]\n[Delay(time=0.2)]\n[charslot(slot = \"m\",posfrom = \"300,0\", posto = \"-150\",duration = 0.2)]\n[Delay(time=0.2)]\n[charslot(slot = \"m\",  afrom = 0.3, ato = 0,focus=\"l,r\",duration = 0.3)]\n[Delay(time=0.3)]\n[charslot(slot = \"m\",name = \"avg_npc_794_1#1$1\",focus=\"l,r\",duration =0.5)]\n"
+      },
+      "assertions": [
+        {
+          "line": 131,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "avg_npc_794_1#1$1",
+              "focus": "l,r",
+              "duration": "0.3"
+            }
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能据focus=\"l,r\"推出两个人共同说话或人物列表",
+        "left/right/m和l/r等值不在此阶段归一为执行槽位"
+      ]
+    },
+    {
+      "id": "charslot-05",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/obt/main/level_main_14-02_beg.txt",
+      "title": "duration引号形式保留数值文本与原始字面",
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/main/level_main_14-02_beg.txt",
+        "file_id": "file_96bc59dfb794e1a33fd12cd1848f028a3e7f313328a13e8f73ffdde4a8b72538",
+        "sha256": "4b54956a623d046febc60d99c6d870a1700f0f907d9c36ab0147ce59270c1942",
+        "line_start": 59,
+        "line_end": 70,
+        "byte_start": 3109,
+        "byte_end": 3865,
+        "raw_text": "货车跌跌撞撞地停了下来，从上面走下来几个熟面孔。\n[Dialog]\n[PlaySound(key=\"$d_avg_cardoorc\")]\n[charslot(slot=\"m\", name = \"avg_npc_1338_1#1$1\",duration=\"1.5\")]\n[charslot(slot=\"l\",name=\"avg_npc_054\",posfrom=\"-200,0\",posto=\"-200,0\",duration=\"1.5\")]\n[charslot(slot=\"r\",name=\"avg_npc_932_1#1$1\",posfrom=\"200,0\",posto=\"200,0\",duration=\"1.5\")]\n[Delay(time=2)]\n[charslot(slot=\"r\",name=\"avg_npc_932_1#1$1\",posfrom=\"200,0\",posto=\"200,0\",focus=\"r\")]\n[name=\"“老财”\"]女妖老爷……还有，“魔王”大人。\n[charslot(slot=\"l\",name=\"avg_npc_054\",posfrom=\"-200,0\",posto=\"-200,0\",focus=\"l\")]\n[name=\"“矿工”\"]我就让你别开这条路！这下彻底跑不掉了吧！\n[charslot(slot=\"m\", name = \"avg_npc_1338_1#1$1\",focus=\"m\")]\n"
+      },
+      "assertions": [
+        {
+          "line": 62,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "avg_npc_1338_1#1$1",
+              "duration": "1.5"
+            }
+          }
+        },
+        {
+          "line": 67,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "“老财”",
+            "text": "女妖老爷……还有，“魔王”大人。"
+          }
+        },
+        {
+          "line": 69,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "“矿工”",
+            "text": "我就让你别开这条路！这下彻底跑不掉了吧！"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "duration是播放参数，不能成为故事时间或事件持续时长",
+        "邻接资源ID不能替代明确署名“老财”“矿工”"
+      ]
+    },
+    {
+      "id": "charslot-06",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/obt/memory/story_quercu_1_1.txt",
+      "title": "属性名Duration大小写，值不擅改",
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/memory/story_quercu_1_1.txt",
+        "file_id": "file_ed78cedcf7e777f364a60131c6457ffc5b9909ebc9969775f476eecad9885e40",
+        "sha256": "9c16a57e398e00d585cc49473c34105f9168a260dddc1430812c202fbe85ba4a",
+        "line_start": 501,
+        "line_end": 508,
+        "byte_start": 22719,
+        "byte_end": 23004,
+        "raw_text": "[Dialog]\n[Delay(time=1.5)]\n[charslot(slot=\"m\",name=\"avg_492_quercu_1#2$1\",Duration=1,focus=\"m\")]\n[Blocker(a=0, r=0, g=0, b=0, fadetime=1.5, block=true)]\n[CameraEffect(effect=\"Grayscale\", fadetime=1.5, amount=0, block=true)]\n[Delay(time=1.5)]\n[name=\"夏栎\"]愿生命长存。\n[Dialog]\n"
+      },
+      "assertions": [
+        {
+          "line": 503,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "avg_492_quercu_1#2$1",
+              "focus": "m",
+              "Duration": "1"
+            }
+          }
+        },
+        {
+          "line": 507,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "夏栎",
+            "text": "愿生命长存。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "Duration可作为大小写匹配到duration，但raw key拼写必须可回放",
+        "愿生命长存是角色话语，不能改成无视角的事件断言"
+      ]
+    },
+    {
+      "id": "charslot-07",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act42side/level_act42side_06_beg.txt",
+      "title": "资源ID尾随空格且同资源对应不同署名",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act42side/level_act42side_06_beg.txt",
+        "file_id": "file_126f00d699d2b1687e8f167420807ecae73308c31475143f232e6b38f29cec0b",
+        "sha256": "67370b0474e191118334a3cc9d22551a672c53e498c7f5d0dafbbbf1b345b92d",
+        "line_start": 212,
+        "line_end": 233,
+        "byte_start": 13204,
+        "byte_end": 14219,
+        "raw_text": "[charslot(slot=\"l\",name=\"avg_npc_371_1#1$1 \",duration=0.5)]\n[charslot(slot=\"r\",name=\"avg_npc_371_1#1$1\",duration=0.5)]\n[delay(time=0.7)]\n[charslot(slot=\"l\",name=\"avg_npc_371_1#1$1 \",focus=\"l\")]\n[name=\"戍卫队成员A\"]爆炸声来自楼下，怎、怎么回事？\n[name=\"戍卫队成员A\"]恐袭？\n[charslot(slot=\"r\",name=\"avg_npc_371_1#1$1 \",focus=\"r\")]\n[name=\"戍卫队成员B\"]之前在城里搞恐袭的那个嫌犯，不是正在楼上接受审问吗？还有什么人敢对第七厅的办公楼发动恐袭？\n[Dialog]\n[charslot]\n[name=\"？？？\"]自律告解车，编号“ELCARO-001”，已就位！\n[Dialog]\n[PlaySound(key=\"$d_avg_hvycarbrake\", volume=1)]\n[charslot(slot=\"m\",name=\"avg_4188_confes_1#2$1\",duration=0.5)]\n[delay(time=1)]\n[Dialog]\n[charslot]\n[charslot(slot=\"l\",name=\"avg_npc_371_1#1$1 \",focus=\"l\")]\n[charslot(slot=\"r\",name=\"avg_npc_371_1#1$1 \",focus=\"l\")]\n[name=\"戍卫队成员A\"]……\n[charslot(slot=\"r\",name=\"avg_npc_371_1#1$1 \",focus=\"r\")]\n[name=\"戍卫队成员B\"]告、告解车？\n"
+      },
+      "assertions": [
+        {
+          "line": 215,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "l",
+              "name": "avg_npc_371_1#1$1 ",
+              "focus": "l"
+            }
+          }
+        },
+        {
+          "line": 216,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "戍卫队成员A",
+            "text": "爆炸声来自楼下，怎、怎么回事？"
+          }
+        },
+        {
+          "line": 218,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "r",
+              "name": "avg_npc_371_1#1$1 ",
+              "focus": "r"
+            }
+          }
+        },
+        {
+          "line": 219,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "戍卫队成员B",
+            "text": "之前在城里搞恐袭的那个嫌犯，不是正在楼上接受审问吗？还有什么人敢对第七厅的办公楼发动恐袭？"
+          }
+        },
+        {
+          "line": 222,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "？？？",
+            "text": "自律告解车，编号“ELCARO-001”，已就位！"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "相同资源名不能推出戍卫队成员A和戍卫队成员B是同一个人物",
+        "引号内尾随空格不得strip",
+        "不能用前一个resource cue给？？？补人物身份"
+      ]
+    },
+    {
+      "id": "charslot-08",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act15mini/level_act15mini_st02.txt",
+      "title": "尚未支持的位置、isCopy、动作参数整行保留",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act15mini/level_act15mini_st02.txt",
+        "file_id": "file_beca81abb96e15fa6548fd3c02e42893b7e9f2ba51f17c406ddb5921ebdf0ca2",
+        "sha256": "b05b0d821509b40cf731e6f472a54dd4040c9c92b1037b5833df357f872a7dbb",
+        "line_start": 123,
+        "line_end": 140,
+        "byte_start": 6988,
+        "byte_end": 8040,
+        "raw_text": "[name=\"科考科主任？\"]麦哲伦。\n[charslot(slot = \"m\", name = \"avg_248_mgllan_1#9$1\")]\n[name=\"麦哲伦\"]（啊！真的是！太好了，找到你们了！我就知道你们没事！）\n[name=\"麦哲伦\"]……\n[charslot(slot = \"m\", name = \"avg_248_mgllan_1#1$1\")]\n[name=\"麦哲伦\"]（奇怪，怎么……发不出声音？）\n[dialog]\n[PlaySound(key=\"$d_gen_heartbeat\", volume=1, loop=true, channel=\"d\")]\n[charslot(slot = \"m\", name = \"avg_248_mgllan_1#5$1\")]\n[charslot(slot = \"l\", name = \"avg_248_mgllan_1#5$1\", posfrom=\"0,0\", posto=\"200,0\", duration=0,isCopy=true)]\n[charslot(slot = \"l\", name = \"avg_248_mgllan_1#5$1\", afrom=0.8, ato=0, duration=1,isCopy=true)]\n[charslot(slot = \"l\", action=\"zoom\", poszoom = \"0.5,0.5\", scale=1.05,duration= 1)]\n[StopSound(channel=\"d\", fadetime=1)]\n[delay(time=1)]\n[name=\"麦哲伦\"]（呼，呼……心跳得好快……我，在发抖？为什么？）\n[dialog]\n[charslot(slot = \"m\", name = \"avg_248_mgllan_1#6$1\")]\n[name=\"麦哲伦\"]（不行不行不行，我得叫住主任，把他们接回去！）\n"
+      },
+      "assertions": [
+        {
+          "line": 128,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "麦哲伦",
+            "text": "（奇怪，怎么……发不出声音？）"
+          }
+        },
+        {
+          "line": 132,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot = \"l\", name = \"avg_248_mgllan_1#5$1\", posfrom=\"0,0\", posto=\"200,0\", duration=0,isCopy=true)]"
+          }
+        },
+        {
+          "line": 134,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot = \"l\", action=\"zoom\", poszoom = \"0.5,0.5\", scale=1.05,duration= 1)]"
+          }
+        },
+        {
+          "line": 137,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "麦哲伦",
+            "text": "（呼，呼……心跳得好快……我，在发抖？为什么？）"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不能把isCopy=true推成同一人物的分身事实",
+        "不能因zoom动作推断人物或叙事空间改变",
+        "不能丢弃未支持参数只保留slot/name/duration而假装完整支持"
+      ]
+    },
+    {
+      "id": "charslot-09",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act27side/level_act27side_07_beg.txt",
+      "title": "未支持ocus原拼写不自动更正",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act27side/level_act27side_07_beg.txt",
+        "file_id": "file_5723bb77dc869f704ff6307877bddc69f0c47d5a5168a7b8a7f9a7c32c372b5e",
+        "sha256": "fc99d804e6df00ba1b5e28354ad2646f27cc567d2163202df27da655c7b25dd3",
+        "line_start": 654,
+        "line_end": 667,
+        "byte_start": 37615,
+        "byte_end": 38442,
+        "raw_text": "[charslot(slot=\"l\",name=\"avg_npc_1013_1#1$1\",posfrom=\"-50,130\",posto=\"-50,130\",afrom=1,ato=1,duration=0,focus=\"all\")]\n[charslot(slot=\"m\",name=\"avg_npc_1003_1#11$1\",focus=\"all\")]\n[Delay(time=0.2)]\n[PlaySound(key=\"$d_avg_throwstone\",volume=0.8)]\n[PlaySound(key=\"$d_avg_sheeprun\", volume=0.4,delay=0.5)]\n[charslot(slot = \"l\", action=\"jump\",posfrom=\"0,0\",posto=\"-100,-70\",power=5,focus=\"l\" ,times=1,duration=1,isblock=false)]\n[charslot(slot=\"l\",afrom=1,ato=0,ocus=\"l\" ,duration=0.5)]\n[Delay(time=1)]\n小羊轻巧地从锡兰的怀中跃下，一溜烟消失在了烟雾中。\n[charslot(slot=\"m\",name=\"avg_npc_1003_1#11$1\",focus=\"m\")]\n[name=\"锡兰\"]艾雅法拉……那是什么？\n[charslot(slot=\"m\",name=\"avg_180_amgoat_1#8$1\",focus=\"m\")]\n[name=\"阿黛尔\"]你也看到了，是不是？\n[name=\"阿黛尔\"]……是告别吧。\n"
+      },
+      "assertions": [
+        {
+          "line": 660,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot=\"l\",afrom=1,ato=0,ocus=\"l\" ,duration=0.5)]"
+          }
+        },
+        {
+          "line": 662,
+          "expected": {
+            "kind": "text",
+            "text": "小羊轻巧地从锡兰的怀中跃下，一溜烟消失在了烟雾中。"
+          }
+        },
+        {
+          "line": 664,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "锡兰",
+            "text": "艾雅法拉……那是什么？"
+          }
+        },
+        {
+          "line": 667,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "阿黛尔",
+            "text": "……是告别吧。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不可把ocus自动修成focus",
+        "“是告别吧”保留不确定语气",
+        "不能凭slot=l把小羊叙述的动作归给某个资源ID"
+      ]
+    },
+    {
+      "id": "charslot-10",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act49side/level_act49side_03_beg.txt",
+      "title": "仅四键范围内出现冲突focus重复，不选赢家",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act49side/level_act49side_03_beg.txt",
+        "file_id": "file_810886ad03a94f7242ab7789a93d68a5199243f30e73002a7eea996efa01bd8b",
+        "sha256": "d2c32a7f42e10c7db7c2fbfe932361e754d6c8309b0bbf49cdfd6a9a064b28f9",
+        "line_start": 409,
+        "line_end": 423,
+        "byte_start": 23115,
+        "byte_end": 23806,
+        "raw_text": "[delay(time=1)]\n[charslot]\n[charslot(slot = \"m\", name = \"avg_1050_chen3_1#11$2\")]\n[name=\"陈\"]——！  \n[dialog]\n[charslot]\n[stopmusic(fadetime=2)]\n[charslot(slot = \"m\", name = \"avg_npc_2128_1#1$1\",focus=\"all\",focus=\"m\")]\n[charslot(slot = \"l\", name = \"avg_npc_2135_1#1$1\",posfrom=\"-100,0\",posto=\"-100,0\",focus=\"m\", isblock=false)]\n[charslot(slot = \"r\", name = \"avg_npc_2135_1#1$1\",posfrom=\"100,0\",posto=\"100,0\",focus=\"m\",duration=1)]\n[delay(time=0.2)]\n[PlaySound(key=\"$d_avg_chixiaosword\")]\n[Effect(name=\"$e_chixiao_01\",x =0, y =50, rox =-0.5, roy = 0, roz = 0.5, layer = 1)]\n[charslot(slot = \"m\", name = \"avg_npc_2128_1#4$1\",focus=\"all\")]\n[PlaySound(key=\"$d_avg_fog_blowaway\", volume=1)]\n"
+      },
+      "assertions": [
+        {
+          "line": 416,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot = \"m\", name = \"avg_npc_2128_1#1$1\",focus=\"all\",focus=\"m\")]"
+          }
+        },
+        {
+          "line": 422,
+          "expected": {
+            "kind": "cue",
+            "attributes": {
+              "slot": "m",
+              "name": "avg_npc_2128_1#4$1",
+              "focus": "all"
+            }
+          }
+        }
+      ],
+      "must_not_infer": [
+        "focus=\"all\"与focus=\"m\"相冲突，不能dict覆盖、合并或选择某个值",
+        "不能把资源avg_npc_2128_1解析为人物姓名或统一身份"
+      ]
+    },
+    {
+      "id": "charslot-11",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/obt/main/level_main_12-17_end.txt",
+      "title": "非空尾随中文不可因cue折叠消失",
+      "source": {
+        "path": "zh_CN/gamedata/story/obt/main/level_main_12-17_end.txt",
+        "file_id": "file_cbdb33816865713a39bc213945051f596da972fc87417e53fdf5448e3f2a9cda",
+        "sha256": "01beb63f0a4fd4ce22c1e412e0b335bd2f5c5207e573a19914f56b67478a7bdb",
+        "line_start": 167,
+        "line_end": 176,
+        "byte_start": 9915,
+        "byte_end": 10623,
+        "raw_text": "[charslot(slot=\"r\",name=\"avg_4087_ines_1#1$1\",focus=\"r\")]\n[name=\"伊内丝\"]是不是萨卡兹，有那么重要吗？\n[charslot(slot=\"r\",name=\"avg_4087_ines_1#1$1\",focus=\"r\")]\n[name=\"伊内丝\"]如果所有人都觉得你是个萨卡兹，那么你最好的选择就是磨掉角，真的假装成一个萨卡兹。\n[charslot(slot=\"r\",name=\"avg_4087_ines_1#1$1\",focus=\"r\")]已改\n[name=\"伊内丝\"]因为你只会作为一个萨卡兹生活。\n[charslot(slot=\"r\",name=\"avg_4087_ines_1#1$1\",focus=\"r\")]\n[name=\"伊内丝\"]在活下去面前，自己的感觉没那么重要。\n[charslot(slot=\"l\",name=\"avg_4071_peper_1#11$1\",focus=\"l\")]\n[name=\"明椒\"]所以，你参与了这一场属于萨卡兹的战争？\n"
+      },
+      "assertions": [
+        {
+          "line": 171,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot=\"r\",name=\"avg_4087_ines_1#1$1\",focus=\"r\")]已改"
+          }
+        },
+        {
+          "line": 172,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "伊内丝",
+            "text": "因为你只会作为一个萨卡兹生活。"
+          }
+        },
+        {
+          "line": 174,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "伊内丝",
+            "text": "在活下去面前，自己的感觉没那么重要。"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "尾随“已改”不能自动判为可丢弃编辑注",
+        "不能把尾随“已改”自动署名伊内丝或并入前后对白"
+      ]
+    },
+    {
+      "id": "charslot-12",
+      "command": "charslot",
+      "path": "zh_CN/gamedata/story/activities/act52side/level_act52side_08_beg.txt",
+      "title": "仅四键范围内的末尾逗号分隔异常",
+      "source": {
+        "path": "zh_CN/gamedata/story/activities/act52side/level_act52side_08_beg.txt",
+        "file_id": "file_5eec0576f2317a9f2ad20069c284d9344f509a1de9ed48400297aa087a517955",
+        "sha256": "2554936f6692a3ce64b28169b2591e3890fa37e65cabaf08b41686a7677d6290",
+        "line_start": 74,
+        "line_end": 87,
+        "byte_start": 3980,
+        "byte_end": 4675,
+        "raw_text": "[Background(image=\"74_g8_shipatelier\",screenadapt=\"coverall\")]\n[Delay(time=2)]\n[PlaySound(key=\"$burningloop1\",volume=0, channel=\"f\", loop=true)]\n[SoundVolume(volume=0.6, channel=\"f\",fadetime=1)]\n[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]\n[Delay(time=1)]\n[charslot(slot = \"r\", name = \"avg_npc_2276_1#1$1\", )]\n[name=\"惩戒军士兵\"]咳咳，爆炸声是从中控室传来的！我去——\n[Dialog]\n[charslot(slot = \"r\", name = \"avg_npc_2276_1#1$1\",afrom=1,ato=1,posfrom=\"0,0\",posto=\"-120,0\",duration=1)]\n[Delay(time=0.6)]\n[PlaySound(key=\"$d_avg_clothmovement\", volume=1)]\n[charslot(slot = \"l\", name = \"avg_4009_irene_1#4$1\",posfrom=\"0,0\",posto=\"-20,0\",duration=0.5)]\n[Delay(time=1)]\n"
+      },
+      "assertions": [
+        {
+          "line": 80,
+          "expected": {
+            "kind": "unknown",
+            "text": "[charslot(slot = \"r\", name = \"avg_npc_2276_1#1$1\", )]"
+          }
+        },
+        {
+          "line": 81,
+          "expected": {
+            "kind": "dialogue",
+            "speaker": "惩戒军士兵",
+            "text": "咳咳，爆炸声是从中控室传来的！我去——"
+          }
+        }
+      ],
+      "must_not_infer": [
+        "不可擅自删去末尾逗号修复语法",
+        "资源avg_npc_2276_1不能成为惩戒军士兵的真实姓名"
+      ]
+    }
+  ]
+}

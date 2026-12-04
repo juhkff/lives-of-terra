@@ -1,53 +1,57 @@
-# 阅读稿人工校正使用说明
+# 文本节点校正使用说明
 
-本轮支持三段剧情和六个档案/语音容器的小样本。可修订阅读文字与展示署名、调整允许的演出展示分类、添加注记和待核标记；条件及元数据源值只读。原文、旧报告、原始身份标签始终保留，展示修改不等于人物归一或已审核事实。
+目前以三段剧情、六个档案/语音容器验证交互。正常页面只展示可阅读的内容节点；修改只影响展示，不改固定原文、条件源值或人物身份，也不自动成为已审核事实。
 
-## 编辑与正式保存
+## 日常使用
 
-在仓库根目录生成工作页，输出目录必须尚不存在：
-
-```bash
-PYTHONPATH=pipeline python3 -m lot.correction_report --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --output data/derived/correction-workbench-new
-```
-
-用浏览器打开生成的 `editor.html`。按样本或搜索选择目标，核对自动结果、原文和地址，填写修改人、理由及文字/分类/注记，再点“加入校正包”。有冲突或版本失配时，需复核并显式确认；不会直接套用旧修订。
-
-点“导出完整校正包”，确认下载文件已经落盘。浏览器当前输入、已加入的草稿与正式 SQLite 记录是三个不同状态；加入草稿或下载均不表示已经入库。也可“下载可重载工作页”，断网重开后继续编辑。
-
-把下载文件放到准备导入的位置，再执行：
+维护者在仓库根目录启动一次本机服务，浏览器打开输出地址：
 
 ```bash
-# 将 --input 改成实际下载路径；同一完整包重复导入幂等
-PYTHONPATH=pipeline python3 -m lot.corrections import --db data/records/corrections.sqlite3 --input /absolute/path/to/corrections.json
-
-# 重建到另一个新目录；重启 Python 进程后也会从账本恢复修订
-PYTHONPATH=pipeline python3 -m lot.correction_report --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --output data/derived/corrected-reading-new
-
-# 列出各登记报告是否需更新，以及受影响 scope
-PYTHONPATH=pipeline python3 -m lot.corrections status --db data/records/corrections.sqlite3
-
-# 备份全部校正历史；输出文件必须尚不存在
-PYTHONPATH=pipeline python3 -m lot.corrections export --db data/records/corrections.sqlite3 --output data/derived/corrections-backup-new.json
+PYTHONPATH=pipeline python3 -m lot.node_editor --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --port 8765
 ```
 
-新报告包含 `editor.html`、`comparison.html`、`reading.md`、`samples.json`、`corrections.json`、`dependencies.json`。对照页显示自动结果、人工修订和原文；未知行的源告警仍保留。输出存在不证明登记成功，须以命令成功及账本状态为准。失败可能留下未登记文件，重试时使用新目录。
+1. 在篇章导航选择内容，深色页面按对话平铺正文；搜索只筛选当前篇章。
+2. 点击一段对话展开详情，选择“修改”，在原位置编辑后点“保存”。键盘也可展开；只有服务确认写入后才显示“已保存”，刷新或重启后仍保留。
+3. 展开后可核对原文和修改历史；源脚本进一步按需查看，不用理解目标编号或版本字段。日常阅读时不常驻显示这些内容和编辑按钮。
+4. 当前生效的人工校正以暖色和“已校正”标记提示。点“恢复原文”后取消高亮，旧记录仍保留；只有历史或尚未应用的不同修订不标成已校正。
+5. 编辑人可在“编辑设置”填写一次，不必每段重填；说明可选。正常操作不需要导出文件、导入包或运行重建命令。
 
-## 修订、撤回与历史恢复
+空行不单列为正文节点；演出、控制信息以及条件/元数据默认隐藏，勾选“显示场景信息”才显示。当前沿用已验收的对白/叙述片段和档案/语音正文块，尚未做新的语义分段。条件及元数据只读。
 
-- 新修订承接本目标全部当前末端，修改相对自动结果完整表达；未再次填写的旧覆盖不会被继承。
-- “撤回当前人工覆盖／恢复自动”产生新撤回记录；导出、正式导入并重建后生效，旧记录仍可查看。
-- “恢复指定历史内容”只把旧内容载入编辑区；回查当前原文、填写理由后加入新修订，不直接迁移旧版本。
-- 两份独立修改未互相承接时为显式冲突。编辑器需确认全部分支后再生成承接全部末端的新决定；文件顺序和时间戳不会挑选胜者。
-- 规则/源基准不符的记录保留待核。`review=needs_review` 是人工注记的复核标记，和“因版本失配而未应用”分别展示，不表示编辑过就已经采信。
+## 保存失败或出现不同修改
 
-## 本机验收示例
+失败时输入留在编辑区，不会显示保存成功。不要先关闭页面，保留输入后重试。
 
-忽略的 `data/derived/human-corrections-2026-12-02/` 保存改前、四项演示修订后、撤回署名后的报告，另有导入包、撤回包、状态快照和 `verification.json`。演示账本为 `data/records/corrections-demo-2026-12-02.sqlite3`，与正式工作账本分开；示例内容明确标注验收用途，不是项目采信结论。
+如果这段文字已在其他页面改动，页面展示最新内容供比较。可以明确采用最新内容，或核对后保留自己的修改再保存；不会静默覆盖。源/规则变化或已有不同修改时也需要先复核，系统自动处理背后的记录关系。
 
-演示对活动第 32 行加待核展示、改主线第 9 行展示署名、给 PATCH 档案与新语音条件加注记；随后撤回署名修订。重新启动 CLI 及导入另一账本后重建一致，原文库 SHA256 未变。
+同一篇章的其他节点变化不使当前节点过期。对同一节点的并发核对和追加在一个 SQLite 写事务完成；客户端不能自行指定来源、版本或修订图。
 
 ## 当前边界
 
-编辑器无联网依赖、无后台自动保存；浏览器下载与重新打开尚未经过真实浏览器自动化验收。已验证嵌入 JS 的实际 Node 操作、DOM 事件替身和 JS 包到 SQLite 的往返。
+服务仅绑定 `127.0.0.1`，用于本机内部编辑；公开网站仍按 Astro 静态站建设。公网编辑的账户、权限和部署尚未实现，不应将当前服务转发为公网编辑后台。服务启动时固定本轮源/规则基准，更新处理代码或导入新源后需重启并重新核对旧修订。
 
-依赖追踪仅覆盖已经登记的样本和最近基准；尚未登记的新源/规则变化不会自动发现，整个 scope 全部消失尚无完整失效登记。人物、断言和列传等上层校正随对应阶段建设。记录协议与取舍见 [决策 0003](decisions/0003-human-correction-ledger.md)，本轮证据见 [验收记录](plans/completed/2026-12-02-human-corrections.md)。
+节点保存立即进入账本并反映在在线节点页；已经导出的历史报告保留原样，其依赖状态可查询并另行重建。依赖追踪仍只覆盖已登记样本及最近基准，不能自动发现未登记的新源/规则，完整范围消失尚无完整失效登记。人物、断言、事件和列传节点随对应阶段接入同一交互。
+
+直接保存闭环见 [节点编辑任务](plans/completed/2026-12-04-node-editor.md)，当前视觉和展开交互见 [深色对话任务](plans/completed/2026-12-04-dialogue-theme.md)。旧离线页的下载/重新打开验收边界保留在前序记录，不等于当前节点页的浏览器验收结果。
+
+## 维护操作与旧离线工具
+
+下列操作用于备份、迁移、对照报告及诊断，不是普通用户的保存步骤。导出文件和报告目录必须尚不存在：
+
+```bash
+# 备份全部校正历史
+PYTHONPATH=pipeline python3 -m lot.corrections export --db data/records/corrections.sqlite3 --output data/derived/corrections-backup-new.json
+
+# 导入完整备份；同一包重复导入幂等
+PYTHONPATH=pipeline python3 -m lot.corrections import --db data/records/corrections.sqlite3 --input /absolute/path/to/corrections.json
+
+# 重建并整组登记对照报告
+PYTHONPATH=pipeline python3 -m lot.correction_report --db data/records/raw.sqlite3 --ledger data/records/corrections.sqlite3 --output data/derived/corrected-reading-new
+
+# 查看过期报告及受影响范围
+PYTHONPATH=pipeline python3 -m lot.corrections status --db data/records/corrections.sqlite3
+```
+
+报告含 `editor.html`、`comparison.html`、`reading.md`、`samples.json`、`corrections.json`、`dependencies.json`。旧 `editor.html` 仍按导出包再导入的方式工作，仅保留为底层工具；不要把旧页的草稿提示误认为已经入库。输出存在不证明登记成功，须以命令成功和账本状态为准。
+
+底层契约见 [账本决策](decisions/0003-human-correction-ledger.md)，交互调整见 [节点编辑决策](decisions/0004-node-editing-interface.md)。前序演示保留于忽略的 `data/derived/human-corrections-2026-12-02/`，其演示账本与正式账本分开，不作为项目采信结论；历史验收见 [前序记录](plans/completed/2026-12-02-human-corrections.md)。
