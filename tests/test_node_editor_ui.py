@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import unittest
 
-from lot.node_editor_ui import EDITOR_JS, render_page
+from lot.node_editor_ui import EDITOR_JS, SCENE_SCRIPT, render_page
 
 
 def node(node_id="node/private-1", **changes):
@@ -54,7 +54,7 @@ class NodeEditorPageTests(unittest.TestCase):
         page = render_page()
         self.assertEqual(page, render_page())
         parsed = PageParser(page)
-        self.assertEqual(parsed.scripts, [EDITOR_JS])
+        self.assertEqual(parsed.scripts, [SCENE_SCRIPT, EDITOR_JS])
         self.assertIn('<html lang="zh-CN">', page)
         self.assertIn('name="viewport"', page)
         self.assertIn("@media(max-width:760px)", page)
@@ -63,7 +63,7 @@ class NodeEditorPageTests(unittest.TestCase):
             self.assertFalse(tag == "script" and "src" in attrs)
             self.assertFalse(tag == "link" and "href" in attrs)
         for unsafe in ("innerHTML", "outerHTML", "insertAdjacentHTML", "eval(", "new Function", "localStorage"):
-            self.assertNotIn(unsafe, EDITOR_JS)
+            self.assertNotIn(unsafe, EDITOR_JS + SCENE_SCRIPT)
         self.assertIn("textContent", EDITOR_JS)
         self.assertIn("encodeURIComponent(edit.id)", EDITOR_JS)
         self.assertIn("'X-CSRF-Token'", EDITOR_JS)

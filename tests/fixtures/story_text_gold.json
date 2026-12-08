@@ -1,0 +1,1558 @@
+{
+  "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "candidates_sha256": {
+    "tail": "60ef2477b4e64f6ea6ff6e9e325108e1ed2bcf21c24545f0d79cbd59fef7a486",
+    "sticker": "ca2e099658f32e985a4c64263f9ebde08a8b20c9807211ea519691ae84a5fbae"
+  },
+  "cases": [
+    {
+      "case": "同名交替 delay 与无 delay，普通 Dialog 独立",
+      "path": "zh_CN/gamedata/story/obt/memory/story_folivo_1_1.txt",
+      "line": 204,
+      "context_end_line": 215,
+      "context_sha256": "b49de36b89f5a1959531f4c2e0dcaed41cd33b81c4a5f329d1bb9c677224b09d",
+      "file_sha256": "d4e61e13c993de9705bb9c158324174d756efed387fd086079543e2d2a06c5e4",
+      "lines": [
+        {
+          "line": 205,
+          "kind": "dialogue",
+          "raw_sha256": "75f8d85c9201e8b10574ec808de019cc1e782a87dd08c96e8e57b2329cc99787",
+          "byte_start": 10786,
+          "byte_end": 10820,
+          "text_sha256": "cf2956cfdd2a17bb1776a71f42bf4f1ec509db1225dd7505de15111d2f9a085b",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 206,
+          "kind": "dialogue",
+          "raw_sha256": "ea718d494894b2cbac1a67aac8f57e774c147d6e64428c449a7cafd1c0fcba4f",
+          "byte_start": 10820,
+          "byte_end": 10867,
+          "text_sha256": "226e4336d3f6f827dc4bc23a9a2b9e2884b0d0c137105a036a8475adccc9fe3a",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 207,
+          "kind": "dialogue",
+          "raw_sha256": "75f8d85c9201e8b10574ec808de019cc1e782a87dd08c96e8e57b2329cc99787",
+          "byte_start": 10867,
+          "byte_end": 10901,
+          "text_sha256": "cf2956cfdd2a17bb1776a71f42bf4f1ec509db1225dd7505de15111d2f9a085b",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 208,
+          "kind": "dialogue",
+          "raw_sha256": "043a3eadf5bc4076eb43d9e348a9fbe7c7b9794f6f0fb2483fe7e1e6a25c13ce",
+          "byte_start": 10901,
+          "byte_end": 10948,
+          "text_sha256": "12eb9aa59487d02c24bc0178fa0e2af3f170644619818172b515868ebfcc0258",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 209,
+          "kind": "dialogue",
+          "raw_sha256": "75f8d85c9201e8b10574ec808de019cc1e782a87dd08c96e8e57b2329cc99787",
+          "byte_start": 10948,
+          "byte_end": 10982,
+          "text_sha256": "cf2956cfdd2a17bb1776a71f42bf4f1ec509db1225dd7505de15111d2f9a085b",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 210,
+          "kind": "dialogue",
+          "raw_sha256": "59d1306270f5f2b109650b6ac71fcafe8e32616a35fd632437d2c5444c28f658",
+          "byte_start": 10982,
+          "byte_end": 11029,
+          "text_sha256": "558c1e27b1f1f3cd0a6affabca750f633f9dcbe767af996f17b2c5ac789ee320",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 211,
+          "kind": "dialogue",
+          "raw_sha256": "75f8d85c9201e8b10574ec808de019cc1e782a87dd08c96e8e57b2329cc99787",
+          "byte_start": 11029,
+          "byte_end": 11063,
+          "text_sha256": "cf2956cfdd2a17bb1776a71f42bf4f1ec509db1225dd7505de15111d2f9a085b",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 212,
+          "kind": "dialogue",
+          "raw_sha256": "de3355567c934cc8b54e44d8ed49da15b022451337cf5ab72344412713374be7",
+          "byte_start": 11063,
+          "byte_end": 11110,
+          "text_sha256": "0df17523f22b30a2a50f270d9d9377e6cf40e28758a6fe6e1f0ce10e7b932065",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 213,
+          "kind": "dialogue",
+          "raw_sha256": "75f8d85c9201e8b10574ec808de019cc1e782a87dd08c96e8e57b2329cc99787",
+          "byte_start": 11110,
+          "byte_end": 11144,
+          "text_sha256": "cf2956cfdd2a17bb1776a71f42bf4f1ec509db1225dd7505de15111d2f9a085b",
+          "speaker_sha256": "768cc5ccadaf15802a3d862cb323937a504bdce626ac2d9da3e8ee7be43ccea4"
+        },
+        {
+          "line": 214,
+          "kind": "folded",
+          "raw_sha256": "6084a7302eeda877075169e15f8455ed18b65a2279cb9e7d877b5d8d2e2592b0",
+          "byte_start": 11144,
+          "byte_end": 11153
+        }
+      ]
+    },
+    {
+      "case": "分支原始引用及两侧普通对白，演出穿插",
+      "path": "zh_CN/gamedata/story/obt/main/level_st_10-01.txt",
+      "line": 266,
+      "context_end_line": 284,
+      "context_sha256": "043983601bf299042fd42a058c6c9b1e60d6d022fcae830085afd185f5bab7d0",
+      "file_sha256": "a97883639237b9732d0f10d6d78fb9d117ab74caf9d1bbaa4cfd89f4fa488aba",
+      "lines": [
+        {
+          "line": 267,
+          "kind": "dialogue",
+          "raw_sha256": "c113ece0b1c0a6600fe0404a13fb9690eecf3d48b6136e7aed1a9592c2145ccb",
+          "byte_start": 19019,
+          "byte_end": 19177,
+          "text_sha256": "b3b429638c8a36ef8129d7dd3162a0e09f877d701a99d1ab75f2575fdf89d19e",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 268,
+          "kind": "condition",
+          "raw_sha256": "0bc16d177b3b3e9599838a9a17accf6defe75350e1b546a226a8d240dd8ff897",
+          "byte_start": 19177,
+          "byte_end": 19205
+        },
+        {
+          "line": 270,
+          "kind": "dialogue",
+          "raw_sha256": "9daf54745916f42f21ed65cde7d65452728c9df5a35837d00842a4646f765b19",
+          "byte_start": 19244,
+          "byte_end": 19348,
+          "text_sha256": "8435e5b8bd9120d10ce95471d826478e31c7914a03178d1f896caeb67036a099",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 272,
+          "kind": "dialogue",
+          "raw_sha256": "c1fb05db13215234d90b114063a8e8b5253e6b0494d507df137ad84522bcbd9f",
+          "byte_start": 19386,
+          "byte_end": 19474,
+          "text_sha256": "6824311ad96375ec27c7ffbcf81001e9b1260add1db88b2b66e19d2a51237bd0",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 274,
+          "kind": "dialogue",
+          "raw_sha256": "a605a9041b6ceb6787056b7303885be386ec6b5ae044f0524179881c4272eb76",
+          "byte_start": 19512,
+          "byte_end": 19648,
+          "text_sha256": "0448ed4f7367e7dcd885a788953b69a7e4428aec24dc310a14f6fb2e9466f462",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 275,
+          "kind": "folded",
+          "raw_sha256": "6084a7302eeda877075169e15f8455ed18b65a2279cb9e7d877b5d8d2e2592b0",
+          "byte_start": 19648,
+          "byte_end": 19657
+        },
+        {
+          "line": 276,
+          "kind": "condition",
+          "raw_sha256": "ebb4808b1efe8f8fad8b100ec2083c8dc20475d3db949cf95ac5f250b3015ef4",
+          "byte_start": 19657,
+          "byte_end": 19687
+        },
+        {
+          "line": 278,
+          "kind": "dialogue",
+          "raw_sha256": "57015b91cbb2774601bdead5d0b49cf4a01f2ba963b99489b8101f4c3be7b406",
+          "byte_start": 19726,
+          "byte_end": 19779,
+          "text_sha256": "1b46f4c5797c64bd4f4039590d25a2bf68d7532247a37ad2d35f12da476f4646",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 280,
+          "kind": "dialogue",
+          "raw_sha256": "42bc540d6b63271da3231463608428eece4eb3d5dcdf07aa27a6501dc79ad26b",
+          "byte_start": 19818,
+          "byte_end": 19959,
+          "text_sha256": "d8827c8bb7a44c4738fc88a841b096a868642a8cefd98aa9449bb6182664b175",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 282,
+          "kind": "dialogue",
+          "raw_sha256": "ec7d8d6d8d37a9e8ba6f8c94926bb83cb60be75fe6dfce3169f1066140aef49a",
+          "byte_start": 19997,
+          "byte_end": 20099,
+          "text_sha256": "917cb54ff4a6b9f1a38febb3dcfa01efb3feb5a63b27fcce29dc7ec0081e18d9",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        },
+        {
+          "line": 284,
+          "kind": "dialogue",
+          "raw_sha256": "4cf1132f67611c35124ce46b3f1ee0183883739cdda56adb7c1ac422260f570f",
+          "byte_start": 20138,
+          "byte_end": 20224,
+          "text_sha256": "5ed4d480d1775f9a87d5dacc68f35caee3f8c4248536f8c302b5a2bd7fa25832",
+          "speaker_sha256": "8b1f2773f11c6b2b81bc36e02c1585addd7115cef3567f45014a6234ae508a92"
+        }
+      ]
+    },
+    {
+      "case": "end=true 后无名叙事仍无署名",
+      "path": "zh_CN/gamedata/story/activities/act22side/level_act22side_st02.txt",
+      "line": 303,
+      "context_end_line": 310,
+      "context_sha256": "ec17d90c6334c8e796fc15a1ea0f0d3972a32c7d670f8b112ea16c74eb297177",
+      "file_sha256": "c24c0ffc703c6acf941c656e8e7d2dc4dd444221455c11ff8a110cdfd9ba58a4",
+      "lines": [
+        {
+          "line": 303,
+          "kind": "dialogue",
+          "raw_sha256": "ec8fda62f1a9f646786d76f2180cf7525414903163775d838796744c93fb7351",
+          "byte_start": 20282,
+          "byte_end": 20319,
+          "text_sha256": "b5c3b64cb15e0d0556e93a42ffaaf607e87f241be1a7908ee382d4de164bfd59",
+          "speaker_sha256": "100e180ae29958c70ca9bf029dba4a077ccff319d9433a97a950e89064955f44"
+        },
+        {
+          "line": 304,
+          "kind": "dialogue",
+          "raw_sha256": "3d26e29251c5a2b23f335f2ec4e0dfa4f6c14a24e2d58ba8b2f6b8f9111c1592",
+          "byte_start": 20319,
+          "byte_end": 20387,
+          "text_sha256": "d61f829d2dc1ed8cc718de1d6db8fce32b9ecec8607eee5f654e2cc05d8bbed3",
+          "speaker_sha256": "100e180ae29958c70ca9bf029dba4a077ccff319d9433a97a950e89064955f44"
+        },
+        {
+          "line": 305,
+          "kind": "dialogue",
+          "raw_sha256": "c5edc85a43c3e5e82312a8081249955cf5ca5f3647c8ebce19a2fe2c0992b45f",
+          "byte_start": 20387,
+          "byte_end": 20446,
+          "text_sha256": "dd925b432a94b97efc4f5b0ccfb9c4240f213d0d5b018128c68c2eb9fa2fdeaa",
+          "speaker_sha256": "100e180ae29958c70ca9bf029dba4a077ccff319d9433a97a950e89064955f44"
+        },
+        {
+          "line": 306,
+          "kind": "dialogue",
+          "raw_sha256": "1d5a7e19e4978d0252a2e4a346f30da950f04ab0003a1070686a45450bd1775a",
+          "byte_start": 20446,
+          "byte_end": 20500,
+          "text_sha256": "6a2c3f130ac19ff6b322e467fdd1073419ea6ff388dbe08ed52052c58a146bc3",
+          "speaker_sha256": "100e180ae29958c70ca9bf029dba4a077ccff319d9433a97a950e89064955f44"
+        },
+        {
+          "line": 307,
+          "kind": "text",
+          "raw_sha256": "0d665579d1e715a5edd90f2e6a9c5b50bd2ea7a73f802abb9da0532c406adeb9",
+          "byte_start": 20500,
+          "byte_end": 20597,
+          "text_sha256": "11d0992a89a7a872a269f7649a05155f34718ec86880edfb6b031aa999b8c3f6"
+        },
+        {
+          "line": 308,
+          "kind": "text",
+          "raw_sha256": "534e3e2bd6239dd71cef949690cef5e8fe4aa05a3e7b37f3ef928c1b084b8d86",
+          "byte_start": 20597,
+          "byte_end": 20658,
+          "text_sha256": "6e1040dccd257c5c5d16ceeaaae2d0251d37c0e2015f85475c37f300498d8e2e"
+        },
+        {
+          "line": 309,
+          "kind": "text",
+          "raw_sha256": "af67d62b73f7bd1fec15177dfcec0f76322364d1583f2304854d6518c65ad681",
+          "byte_start": 20658,
+          "byte_end": 20704,
+          "text_sha256": "cbf50af3b97ac35aa4cb95c0580ba5029dfad0fea92d7be1ad8d2a27a847f396"
+        },
+        {
+          "line": 310,
+          "kind": "folded",
+          "raw_sha256": "93d9a2502bd4b3190152749940f32d15afc058b99bbf81fa3ab9695f26512a3d",
+          "byte_start": 20704,
+          "byte_end": 20713
+        }
+      ]
+    },
+    {
+      "case": "无名裸标签与只有 end 属性的标签",
+      "path": "zh_CN/gamedata/story/obt/roguelike/ro4/level_rogue4_ending_4.txt",
+      "line": 60,
+      "context_end_line": 67,
+      "context_sha256": "854055d4a703c6d12bc0841f03e19da71b94216af65975395df5e3bb48f6295d",
+      "file_sha256": "5f7fe833f20e22baa8b342e036752f11c442a44f787abe23c27dc88634d22e08",
+      "lines": [
+        {
+          "line": 60,
+          "kind": "text",
+          "raw_sha256": "1d0ef89f954eb244d0b53cd870d8e077ef044c0cbe5f7fffc9372fff8f2579fe",
+          "byte_start": 3385,
+          "byte_end": 3455,
+          "text_sha256": "874a43cdd9c0635c4254df88a7273efa57d094e77d4c73d70edf04ff0ac0eea0"
+        },
+        {
+          "line": 61,
+          "kind": "text",
+          "raw_sha256": "305f0cb3339cf1577bb3c2612c7c03200b5e495af4d7ae12694d3d8b4164e0c2",
+          "byte_start": 3455,
+          "byte_end": 3509,
+          "text_sha256": "14a273989738d94dc4f29609ae22137d0df66e4208796098fb387580da98395b"
+        },
+        {
+          "line": 62,
+          "kind": "text",
+          "raw_sha256": "c4ddc9b946eb4baed513ca15ddb3c3aa2560242a11009f85cbd0091434ce0ed3",
+          "byte_start": 3509,
+          "byte_end": 3585,
+          "text_sha256": "0f6941156c177adbe03e60e332901b43b13622bbf005aaefa624acec3b9a3b0f"
+        },
+        {
+          "line": 63,
+          "kind": "text",
+          "raw_sha256": "b155640ebfa4bcc3c1ee471e2eb28b7ba6c521a81024c266f70bdb56058a725e",
+          "byte_start": 3585,
+          "byte_end": 3670,
+          "text_sha256": "c7c647e183ea054d03f81be6c146e3797be5af4d7632d919ecb0628da005dbbe"
+        },
+        {
+          "line": 64,
+          "kind": "text",
+          "raw_sha256": "3cece8790d8f8584596ff30c04ebb193a796fbed55031cbc6089a9ebc85ac3e5",
+          "byte_start": 3670,
+          "byte_end": 3791,
+          "text_sha256": "6c917ae7a5b1c0f0ed906b9d4fe171af3e085832e6626b6e64643d9b804f89c5"
+        },
+        {
+          "line": 65,
+          "kind": "text",
+          "raw_sha256": "1a8d9d3513f25d6161115c222fead347610ceb548b977f587938eb5063396d3c",
+          "byte_start": 3791,
+          "byte_end": 3891,
+          "text_sha256": "9e6b73d9dae87cef7f16a0f4a2afe3750c7087edad39dceba6e7a90c3d6330c4"
+        },
+        {
+          "line": 66,
+          "kind": "text",
+          "raw_sha256": "f55eccad22360ed7e89241f7192ffbb8940f12494b97da183799434711f0f293",
+          "byte_start": 3891,
+          "byte_end": 3934,
+          "text_sha256": "5e3f4e11f52bcb81c35ab3268aa7615b08613865dd7aefdc8b8a0d4104ace528"
+        },
+        {
+          "line": 67,
+          "kind": "folded",
+          "raw_sha256": "93d9a2502bd4b3190152749940f32d15afc058b99bbf81fa3ab9695f26512a3d",
+          "byte_start": 3934,
+          "byte_end": 3943
+        }
+      ]
+    },
+    {
+      "case": "裸空标签告警，之后正常对白独立",
+      "path": "zh_CN/gamedata/story/activities/act49side/level_act49side_01_end.txt",
+      "line": 918,
+      "context_end_line": 928,
+      "context_sha256": "bd7ba5469f96b0b7b7fa403ef52bceaf7804416b38df6b765f3085e66ce02de4",
+      "file_sha256": "7df2eaf20f4e46548a6cebb302996978a7f041626e6a1a9d77d89fa8022b56b4",
+      "lines": [
+        {
+          "line": 919,
+          "kind": "dialogue",
+          "raw_sha256": "23ed405559f3b148de7ff9138e08422c17d737dd8fd2da1353ed149d3ebc8fa0",
+          "byte_start": 49470,
+          "byte_end": 49511,
+          "text_sha256": "5d13c2442224ff16141e4c999c719977a9d4be0240183e751105f1b1170bcb51",
+          "speaker_sha256": "ba34c2d27002169b61624c8ac43378c7b2fd018a6b352b86e42bbdb208069750"
+        },
+        {
+          "line": 920,
+          "kind": "unknown",
+          "raw_sha256": "43331460d74a002a31347bb5620bfd2d368473714db399555aaa5f0c817559fa",
+          "byte_start": 49511,
+          "byte_end": 49523,
+          "text_sha256": "d612a5528d6d3c0aa31897cc3009605cd194631c8dbf31c613b81c8a813c86ee"
+        },
+        {
+          "line": 921,
+          "kind": "folded",
+          "raw_sha256": "6084a7302eeda877075169e15f8455ed18b65a2279cb9e7d877b5d8d2e2592b0",
+          "byte_start": 49523,
+          "byte_end": 49532
+        },
+        {
+          "line": 923,
+          "kind": "text",
+          "raw_sha256": "11a0bcdb8145be03a612c28acc0ba446bd8b3a3464561ab1d1e4f4c8edb0f74b",
+          "byte_start": 49543,
+          "byte_end": 49612,
+          "text_sha256": "0497b8dbb07599672e61a959ec2fec8e72412bc5862622959a15c4935b10c269"
+        },
+        {
+          "line": 926,
+          "kind": "dialogue",
+          "raw_sha256": "e69baf004dd5df417358e7eb9638f95eb85b723c4e2279020b21992ab5a3fff4",
+          "byte_start": 49794,
+          "byte_end": 49887,
+          "text_sha256": "79d28f83e7e723fc79209d749e298822d31c4f96102592f9f21af6e2edf648de",
+          "speaker_sha256": "ba34c2d27002169b61624c8ac43378c7b2fd018a6b352b86e42bbdb208069750"
+        },
+        {
+          "line": 928,
+          "kind": "dialogue",
+          "raw_sha256": "f09a1a1c71f64672bf8c38e0af3071c446e55db2b29f6bd689d19da993bfe6d5",
+          "byte_start": 49951,
+          "byte_end": 49975,
+          "text_sha256": "d0604319a6595e218176f30b7420403c58e07af73b149f09837d688d0c4e64c0",
+          "speaker_sha256": "5010f1a6500256be72ba3bf26e3cb89ffd2a8b4db5cf312270f422160a47d723"
+        }
+      ]
+    },
+    {
+      "case": "同时有 delay 与 end",
+      "path": "zh_CN/gamedata/story/activities/act16mini/level_act16mini_st02.txt",
+      "line": 110,
+      "context_end_line": 116,
+      "context_sha256": "0f51bf38592eccc54388cf1458e0fda31669a9d42804ee908b16aa0e5495151a",
+      "file_sha256": "192decc4e0fdad4e3b8f7c0a320f55c29ae4d1d46df50922ff592e5eb5add9f7",
+      "lines": [
+        {
+          "line": 113,
+          "kind": "dialogue",
+          "raw_sha256": "0fd342caacca43d8676748442677c550614e6e80add14e3ae81fc5e6281de817",
+          "byte_start": 7577,
+          "byte_end": 7747,
+          "text_sha256": "dd5e9a1221ef5423afc1b7c6992c7e9a9d1a61a8c83dadeeadcb784abef94f53",
+          "speaker_sha256": "c8dbd0378e0b46aa06c1c65d2a42514a21c7120fc79fba0d8677e662d2168570"
+        },
+        {
+          "line": 115,
+          "kind": "dialogue",
+          "raw_sha256": "68dc49894fa9793c8ddd01ff4bd4543417ccdf3142e4ca1ea508c2399b51d790",
+          "byte_start": 7810,
+          "byte_end": 8013,
+          "text_sha256": "82edfac5f365dffdab49cafe582d96db80b564b7bd6c1e199b6cb4f08775d590",
+          "speaker_sha256": "c8dbd0378e0b46aa06c1c65d2a42514a21c7120fc79fba0d8677e662d2168570"
+        }
+      ]
+    },
+    {
+      "case": "连续三条不同头像资源的无名文字，保留正文前导空格",
+      "path": "zh_CN/gamedata/story/activities/a001/tutorial_a001_01_a.txt",
+      "line": 1,
+      "context_end_line": 5,
+      "context_sha256": "1fcc35d52ccbe7a9d8aa3f24ddb721ab85be3d1aa6c89b41c7b656683fbe16cf",
+      "file_sha256": "1fcc35d52ccbe7a9d8aa3f24ddb721ab85be3d1aa6c89b41c7b656683fbe16cf",
+      "lines": [
+        {
+          "line": 2,
+          "kind": "text",
+          "raw_sha256": "14dd6f424b693f3184ae49490396daf2d70557ad46d5ce86d9b8f25f4a2ebab8",
+          "byte_start": 53,
+          "byte_end": 159,
+          "text_sha256": "b4269176ef1accb06e1f17ef565b1af56d5c3f4a4b3b3a2db54df345552dbb46"
+        },
+        {
+          "line": 3,
+          "kind": "text",
+          "raw_sha256": "24406888a9e2dfa864ff6344ed7b8fe6a73786d6abe3c782ecd9d70eaa15f2c6",
+          "byte_start": 159,
+          "byte_end": 244,
+          "text_sha256": "91189c25fb373a71f6a23a1be9b076f5d88659b237343dd772103a8fde9eecbb"
+        },
+        {
+          "line": 4,
+          "kind": "text",
+          "raw_sha256": "9c9cf24c350d39b0159bf7e56394be7c69657fd175c424c7f409f970d071911f",
+          "byte_start": 244,
+          "byte_end": 339,
+          "text_sha256": "46a8bd222a839d34284a0bf024b677552f287bb97d97f63b65f189bed5aae265"
+        }
+      ]
+    },
+    {
+      "case": "弹窗位置和字面属性",
+      "path": "zh_CN/gamedata/story/activities/act1dp/guide/guide_act1dp_entry.txt",
+      "line": 3,
+      "context_end_line": 6,
+      "context_sha256": "d1755054b2b61e8fdf9753f028ad38310bdd9ad05dd0845b7fb42f240f7316ae",
+      "file_sha256": "00a7722855357d99045d6ccab7555c54b7d6e0e4265c9153df3e18b1d274d432",
+      "lines": [
+        {
+          "line": 4,
+          "kind": "text",
+          "raw_sha256": "34587bd2db113508a004e45e871b95e73deabd0e985d36f6ebbf9b7d9dae5599",
+          "byte_start": 187,
+          "byte_end": 345,
+          "text_sha256": "25cd5c9711c385ebb46e350296f2d773186e68e14604f97827e7383d67a4768f"
+        },
+        {
+          "line": 5,
+          "kind": "text",
+          "raw_sha256": "03a5da53864ecb23f8cf40b215e1cd52a73db1241abed68d4c1f454d4246cc52",
+          "byte_start": 345,
+          "byte_end": 707,
+          "text_sha256": "ae97ccac3b681419babace8ac479ad3bf3599f1681bd8c6b0c01187d3bdb22eb"
+        },
+        {
+          "line": 6,
+          "kind": "text",
+          "raw_sha256": "9526f6c248b4a7d2050fd445f2a1727910b3994d0f22ab34725a71b4215cbf1a",
+          "byte_start": 707,
+          "byte_end": 1085,
+          "text_sha256": "f842d10bf74787660186163594639289f3c8d51c375ad66ba2f89de75d8d5c32"
+        }
+      ]
+    },
+    {
+      "case": "富文本字面保留",
+      "path": "zh_CN/gamedata/story/activities/act44side/guide/guide_informant_single_result.txt",
+      "line": 2,
+      "context_end_line": 6,
+      "context_sha256": "28f6545266b8bb1a5a6e268ecae88b85e0106926131a5ba857b94286b41dfd11",
+      "file_sha256": "d0846f01f9994c861af6ffdbf9f8ffbeaafd3751d1110537454ad1928e75db82",
+      "lines": [
+        {
+          "line": 3,
+          "kind": "text",
+          "raw_sha256": "6caf76ca04efa2fdd0f252b6280574a64709d2e1b65998d82e2666b945b442d2",
+          "byte_start": 163,
+          "byte_end": 382,
+          "text_sha256": "ac95cd9663cf098dd3f34355defcbb5532f62356eca2c0e216c58f53dcbf3427"
+        },
+        {
+          "line": 4,
+          "kind": "text",
+          "raw_sha256": "8b5c42b3b010833735797efe75eb8b89a54293a8adcf939626172ad0e17bae49",
+          "byte_start": 382,
+          "byte_end": 571,
+          "text_sha256": "2269b90b2f26a830ff6d80d3ec4f88e795f14a7a170df41dfb242c4e2be9ac2a"
+        },
+        {
+          "line": 5,
+          "kind": "text",
+          "raw_sha256": "1759129eca42480a3878f92138eebeab6b8ade184f5894d9b69140e246ba35d3",
+          "byte_start": 571,
+          "byte_end": 803,
+          "text_sha256": "f59511e9b0e843527b1dba1fb02895c6bac913b0af461c78246b9187ce178cd8"
+        }
+      ]
+    },
+    {
+      "case": "重复 dialogHead 待核，前后 Tutorial 独立",
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/uiavg/guide_sandbox2_map_1.txt",
+      "line": 8,
+      "context_end_line": 11,
+      "context_sha256": "f13931a5e59fbd477a3dc3a0497e11e2f964073d4aa560b78b59357e68702f47",
+      "file_sha256": "bf039d7636be0c84173d6613a9608c45a1d40aabd6b5d18083a4824afab10f31",
+      "lines": [
+        {
+          "line": 9,
+          "kind": "unknown",
+          "raw_sha256": "e6623bceac85bbe7631b0f3260ce8eb5f35f91ba643cd3e32a83491d34c36cc4",
+          "byte_start": 681,
+          "byte_end": 1005,
+          "text_sha256": "d66171f3e459ccf11b1c688397022e829b7911c685ba8a302967dda7fbbcc4da"
+        },
+        {
+          "line": 10,
+          "kind": "unknown",
+          "raw_sha256": "58a1365e87a7a805886e5ad022dd33795f516d46cbffa4d5fb9ff24d4a182dc0",
+          "byte_start": 1005,
+          "byte_end": 1209,
+          "text_sha256": "fa8fe72c0ba3f2513a26ea4e741cd797af1db9de965d038796ad6ca1414767fc"
+        },
+        {
+          "line": 11,
+          "kind": "unknown",
+          "raw_sha256": "671f05c71016fd07d4969e2514ab75f0d8dbbfe86b1393efbe7c4813a1a24f55",
+          "byte_start": 1209,
+          "byte_end": 1427,
+          "text_sha256": "671f05c71016fd07d4969e2514ab75f0d8dbbfe86b1393efbe7c4813a1a24f55"
+        }
+      ]
+    },
+    {
+      "case": "完整前缀后只有续行符，下一行裸文本独立",
+      "path": "zh_CN/gamedata/story/activities/act17d7/act17d7_01a.txt",
+      "line": 10,
+      "context_end_line": 15,
+      "context_sha256": "13e5e5fa10d39882c5e1093fc0c4eb9586ff5cc64d998a11b8a8110a5ab62f19",
+      "file_sha256": "ecb0dcdae3315714f66c0106f2889fab0c8efb4c991debbad70a66ee374676c9",
+      "lines": [
+        {
+          "line": 11,
+          "kind": "unknown",
+          "raw_sha256": "7d0aa6141e19413075899c71dfdd495a23634e1db96b9de1ccf1e500b8dd7f2f",
+          "byte_start": 546,
+          "byte_end": 677,
+          "text_sha256": "45656e8127a7953f8a408cbe1894de2e37f35ee989bba6a4b0efb91ba016f6b9"
+        },
+        {
+          "line": 12,
+          "kind": "text",
+          "raw_sha256": "bc5446f45af3b50ca8687e2701555945db4649ace3982a6f60af02d446efe4a6",
+          "byte_start": 677,
+          "byte_end": 717,
+          "text_sha256": "ea2a26fdb8dc98a976ed6f6dcb93d706fa5e82276d24b21a13d6d541167e44f2"
+        },
+        {
+          "line": 14,
+          "kind": "unknown",
+          "raw_sha256": "7d0aa6141e19413075899c71dfdd495a23634e1db96b9de1ccf1e500b8dd7f2f",
+          "byte_start": 733,
+          "byte_end": 864,
+          "text_sha256": "45656e8127a7953f8a408cbe1894de2e37f35ee989bba6a4b0efb91ba016f6b9"
+        },
+        {
+          "line": 15,
+          "kind": "text",
+          "raw_sha256": "4f59f621416be6fd168f433b209ba396a3129a8682b8b9a57bd75c85ccd47ff4",
+          "byte_start": 864,
+          "byte_end": 904,
+          "text_sha256": "c32941295ef6d54ad8bd9aafaa52e87a07bd4d7b31289b3ee938fba609d28bd1"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_3.txt",
+      "line": 3,
+      "context_end_line": 6,
+      "context_sha256": "53fd15b5738d5a1c2b057d8cedeaaf599959e283c42280355e16d833a80e3404",
+      "file_sha256": "14ce8ee78ed2a466ee3441e1c2b3b52989ef29ba08f1455029a3fc8b99b4a25e",
+      "lines": [
+        {
+          "line": 3,
+          "kind": "unknown",
+          "raw_sha256": "9b5334f167f496146d05d243ceef2c5e1bb3cfb7e67484615ab71825af173c9d",
+          "byte_start": 62,
+          "byte_end": 134,
+          "text_sha256": "9f4777dd1d4b5513022b6ac02fb6624bb22ce03b7c1d50a939f58fec234346a4"
+        },
+        {
+          "line": 4,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 134,
+          "byte_end": 202,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 5,
+          "kind": "text",
+          "raw_sha256": "38ee960e83e0480441fe18c20890d4cd5cfcf9cc7bd7e46c9221b947080943a0",
+          "byte_start": 202,
+          "byte_end": 275,
+          "text_sha256": "36068bd4b087076b1bccb93ea4a6d811564deb69dacf4c5b7fadad748b5a40ad"
+        },
+        {
+          "line": 6,
+          "kind": "text",
+          "raw_sha256": "39b18c9b84d1744b9b78c143927a951ae5d29db79163b9d13badee3137b0f40d",
+          "byte_start": 275,
+          "byte_end": 407,
+          "text_sha256": "839988b2b89a34afe8c626fa4cc7de4aab6f36cfd775ddb45d0d792b3c3eb74c"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_3.txt",
+      "line": 8,
+      "context_end_line": 11,
+      "context_sha256": "e4d35fcddf8455f033759d845725e7866ec30f1344ff17a3ad8c9be400c8987c",
+      "file_sha256": "14ce8ee78ed2a466ee3441e1c2b3b52989ef29ba08f1455029a3fc8b99b4a25e",
+      "lines": [
+        {
+          "line": 8,
+          "kind": "unknown",
+          "raw_sha256": "9b5334f167f496146d05d243ceef2c5e1bb3cfb7e67484615ab71825af173c9d",
+          "byte_start": 408,
+          "byte_end": 480,
+          "text_sha256": "9f4777dd1d4b5513022b6ac02fb6624bb22ce03b7c1d50a939f58fec234346a4"
+        },
+        {
+          "line": 9,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 480,
+          "byte_end": 548,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 10,
+          "kind": "text",
+          "raw_sha256": "203ef73fe901677cbef93b8b92a3066461a43f713ec4fc071d31d1510cf21b99",
+          "byte_start": 548,
+          "byte_end": 621,
+          "text_sha256": "30d4474ef75c60189ce16b1bd02d24e375ed8911d564cd6c2b4a99badd1a3cad"
+        },
+        {
+          "line": 11,
+          "kind": "text",
+          "raw_sha256": "b62eb71d9539a38e769f36699f9c87cdb12fb3effe7c3ee65a82c0e57b5e2e39",
+          "byte_start": 621,
+          "byte_end": 688,
+          "text_sha256": "b98ad0f803c15a5f2ed25698d2abf87bf0cc5badd1ab2d95de7f044b8aeafefe"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_3.txt",
+      "line": 13,
+      "context_end_line": 16,
+      "context_sha256": "b8053afcb16172189857b0a7315bf3073cf0ad802ab37e01687ca49572fa0c29",
+      "file_sha256": "14ce8ee78ed2a466ee3441e1c2b3b52989ef29ba08f1455029a3fc8b99b4a25e",
+      "lines": [
+        {
+          "line": 13,
+          "kind": "unknown",
+          "raw_sha256": "9b5334f167f496146d05d243ceef2c5e1bb3cfb7e67484615ab71825af173c9d",
+          "byte_start": 689,
+          "byte_end": 761,
+          "text_sha256": "9f4777dd1d4b5513022b6ac02fb6624bb22ce03b7c1d50a939f58fec234346a4"
+        },
+        {
+          "line": 14,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 761,
+          "byte_end": 829,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 15,
+          "kind": "text",
+          "raw_sha256": "38ee960e83e0480441fe18c20890d4cd5cfcf9cc7bd7e46c9221b947080943a0",
+          "byte_start": 829,
+          "byte_end": 902,
+          "text_sha256": "36068bd4b087076b1bccb93ea4a6d811564deb69dacf4c5b7fadad748b5a40ad"
+        },
+        {
+          "line": 16,
+          "kind": "text",
+          "raw_sha256": "d86f080f6eee4a971fa6db78986769b397c05b2dfae517b30e6a14dec7226080",
+          "byte_start": 902,
+          "byte_end": 960,
+          "text_sha256": "43f651bc1ff99d768c490917057e2ff614ecf33eb25b37f6f5c2badea145ff8e"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_3.txt",
+      "line": 18,
+      "context_end_line": 21,
+      "context_sha256": "2cea56cee6dbf35459b7ae6751fbd4b811b32f66834bc05e7c1f550d42b10e3a",
+      "file_sha256": "14ce8ee78ed2a466ee3441e1c2b3b52989ef29ba08f1455029a3fc8b99b4a25e",
+      "lines": [
+        {
+          "line": 18,
+          "kind": "unknown",
+          "raw_sha256": "9b5334f167f496146d05d243ceef2c5e1bb3cfb7e67484615ab71825af173c9d",
+          "byte_start": 961,
+          "byte_end": 1033,
+          "text_sha256": "9f4777dd1d4b5513022b6ac02fb6624bb22ce03b7c1d50a939f58fec234346a4"
+        },
+        {
+          "line": 19,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 1033,
+          "byte_end": 1101,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 20,
+          "kind": "text",
+          "raw_sha256": "38ee960e83e0480441fe18c20890d4cd5cfcf9cc7bd7e46c9221b947080943a0",
+          "byte_start": 1101,
+          "byte_end": 1174,
+          "text_sha256": "36068bd4b087076b1bccb93ea4a6d811564deb69dacf4c5b7fadad748b5a40ad"
+        },
+        {
+          "line": 21,
+          "kind": "text",
+          "raw_sha256": "9e21030fb988bd0927c6fa95fc6853605ab7839bbad4f651be9cd35c4498f43b",
+          "byte_start": 1174,
+          "byte_end": 1295,
+          "text_sha256": "6ae02261ebbc2dea85001dbed7054cd54fad86792dade78d29acd60925b76c84"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_3.txt",
+      "line": 23,
+      "context_end_line": 26,
+      "context_sha256": "17ff6d6b509bae8342b3db143b2da3c0d354cc1b86b09c92ce98bb3cf0abf83d",
+      "file_sha256": "14ce8ee78ed2a466ee3441e1c2b3b52989ef29ba08f1455029a3fc8b99b4a25e",
+      "lines": [
+        {
+          "line": 23,
+          "kind": "unknown",
+          "raw_sha256": "9b5334f167f496146d05d243ceef2c5e1bb3cfb7e67484615ab71825af173c9d",
+          "byte_start": 1296,
+          "byte_end": 1368,
+          "text_sha256": "9f4777dd1d4b5513022b6ac02fb6624bb22ce03b7c1d50a939f58fec234346a4"
+        },
+        {
+          "line": 24,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 1368,
+          "byte_end": 1436,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 25,
+          "kind": "text",
+          "raw_sha256": "203ef73fe901677cbef93b8b92a3066461a43f713ec4fc071d31d1510cf21b99",
+          "byte_start": 1436,
+          "byte_end": 1509,
+          "text_sha256": "30d4474ef75c60189ce16b1bd02d24e375ed8911d564cd6c2b4a99badd1a3cad"
+        },
+        {
+          "line": 26,
+          "kind": "text",
+          "raw_sha256": "14363375d5dd1e4311e05ab79cf7aee8a9df4ef2cffc8fb93d0130a3c2a0a35c",
+          "byte_start": 1509,
+          "byte_end": 1537,
+          "text_sha256": "ed90b09e40a987c29c7d3ce84cefa2bc503fdcb4efff0f9879842c1b8c5f6c00"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_a.txt",
+      "line": 5,
+      "context_end_line": 8,
+      "context_sha256": "fe9cbb81050989e5afe5daeb500d4c5d68af83cb2c3108b008d4019284233748",
+      "file_sha256": "e91d725c09b840afd5048cf38ff75122a540b200a21f7288016fe51282e411b4",
+      "lines": [
+        {
+          "line": 5,
+          "kind": "unknown",
+          "raw_sha256": "b4a98031cedc7e0d88f6706ab96d739f5e39a9923a460c12e449b923acba0a66",
+          "byte_start": 186,
+          "byte_end": 279,
+          "text_sha256": "0cfc5d731bd07d3bbce0eb1946d2429ed34c1f382cfba2b28885ed7193832b5a"
+        },
+        {
+          "line": 6,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 279,
+          "byte_end": 347,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 7,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 347,
+          "byte_end": 392,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 8,
+          "kind": "text",
+          "raw_sha256": "565c38ed5e425510ef42547b8b2750bd548db8d23e997e5a048ac004fd673308",
+          "byte_start": 392,
+          "byte_end": 526,
+          "text_sha256": "177e4d27f96fa392d3b44dec5291393da72c0dfbad6f0f981c5c1660e78ecba7"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_a.txt",
+      "line": 10,
+      "context_end_line": 13,
+      "context_sha256": "ff35d1e6169be4c8dab41bbeb32f2b6d06c95330db7b606be29b067a635b3e42",
+      "file_sha256": "e91d725c09b840afd5048cf38ff75122a540b200a21f7288016fe51282e411b4",
+      "lines": [
+        {
+          "line": 10,
+          "kind": "unknown",
+          "raw_sha256": "b4a98031cedc7e0d88f6706ab96d739f5e39a9923a460c12e449b923acba0a66",
+          "byte_start": 527,
+          "byte_end": 620,
+          "text_sha256": "0cfc5d731bd07d3bbce0eb1946d2429ed34c1f382cfba2b28885ed7193832b5a"
+        },
+        {
+          "line": 11,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 620,
+          "byte_end": 688,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 12,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 688,
+          "byte_end": 733,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 13,
+          "kind": "text",
+          "raw_sha256": "7e786a7ea535b9813cc3b527c0297b05d986ef430dedcf00b3e321417d53514a",
+          "byte_start": 733,
+          "byte_end": 852,
+          "text_sha256": "c54dc9e13bf3d9deb9a91959221252299ba4c9c346dbdc8a9242279fab942457"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_a.txt",
+      "line": 15,
+      "context_end_line": 18,
+      "context_sha256": "51b064655c5c9987225dc27fe25162912361038a3e18af5570164cce4272e844",
+      "file_sha256": "e91d725c09b840afd5048cf38ff75122a540b200a21f7288016fe51282e411b4",
+      "lines": [
+        {
+          "line": 15,
+          "kind": "unknown",
+          "raw_sha256": "dfd6b24bfecfb2bf15ed9ab968f8849517375e882a868fd5f4982dec1d0ce9ac",
+          "byte_start": 853,
+          "byte_end": 921,
+          "text_sha256": "13623cf51ff208390bd28fddb4ae1c75afd85c73ff075f3e788d4f1c6e6ea0d5"
+        },
+        {
+          "line": 16,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 921,
+          "byte_end": 989,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 17,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 989,
+          "byte_end": 1034,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 18,
+          "kind": "text",
+          "raw_sha256": "12d86db401cd0f6f71227dcd131b10f7afd37fea86b308df95aa12510c551f01",
+          "byte_start": 1034,
+          "byte_end": 1109,
+          "text_sha256": "3189a4d17c7a4fb75962ea4c922c1829a62a2903ef7d51d9bf68b2e401c181cc"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_b.txt",
+      "line": 3,
+      "context_end_line": 6,
+      "context_sha256": "f878809c9671cce0f122f7dad65436e0f1c553cc4cc04c6cbe756a2d39a0298a",
+      "file_sha256": "8e8266735d888e5ff5aa7e239a54c4af3ba39aee799c2cf8f21a6db2a58571a6",
+      "lines": [
+        {
+          "line": 3,
+          "kind": "unknown",
+          "raw_sha256": "88f226e58523d9c15e82a0d81e7b63764b56a9b773bb61633f561e5441370410",
+          "byte_start": 63,
+          "byte_end": 135,
+          "text_sha256": "9c66766afaa823aaed9482219575ec51b141ec356d0b614b445d180ff1941c4a"
+        },
+        {
+          "line": 4,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 135,
+          "byte_end": 203,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 5,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 203,
+          "byte_end": 248,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 6,
+          "kind": "text",
+          "raw_sha256": "e380d1507fb8dd11216d591b45aa229a4cf427c300e337ea1b2aa183ddc3b9ce",
+          "byte_start": 248,
+          "byte_end": 339,
+          "text_sha256": "25075bbfcc20ba976b23030d3c22950e62593e28a2444bdf81bc6108b4e7d66d"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_b.txt",
+      "line": 8,
+      "context_end_line": 11,
+      "context_sha256": "73a336b3fd73fd7507c7b28ed8329d20a456f091dd46cda344673b92e44d56da",
+      "file_sha256": "8e8266735d888e5ff5aa7e239a54c4af3ba39aee799c2cf8f21a6db2a58571a6",
+      "lines": [
+        {
+          "line": 8,
+          "kind": "unknown",
+          "raw_sha256": "b4a98031cedc7e0d88f6706ab96d739f5e39a9923a460c12e449b923acba0a66",
+          "byte_start": 340,
+          "byte_end": 433,
+          "text_sha256": "0cfc5d731bd07d3bbce0eb1946d2429ed34c1f382cfba2b28885ed7193832b5a"
+        },
+        {
+          "line": 9,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 433,
+          "byte_end": 501,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 10,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 501,
+          "byte_end": 546,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 11,
+          "kind": "text",
+          "raw_sha256": "cfe1db476db1cd199bc5780b2632e618fa9566694618decfbaa095ca44a3eee5",
+          "byte_start": 546,
+          "byte_end": 603,
+          "text_sha256": "4e448ab37058f0ccce7fd845d4e6b90bfccd3d57d0a00d3183666e6fd2ddd8f1"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_b.txt",
+      "line": 13,
+      "context_end_line": 16,
+      "context_sha256": "878662d1fd2d489dcad13c050071c47f4ee7628ff11acb91398a7b6936f0fd75",
+      "file_sha256": "8e8266735d888e5ff5aa7e239a54c4af3ba39aee799c2cf8f21a6db2a58571a6",
+      "lines": [
+        {
+          "line": 13,
+          "kind": "unknown",
+          "raw_sha256": "b4a98031cedc7e0d88f6706ab96d739f5e39a9923a460c12e449b923acba0a66",
+          "byte_start": 604,
+          "byte_end": 697,
+          "text_sha256": "0cfc5d731bd07d3bbce0eb1946d2429ed34c1f382cfba2b28885ed7193832b5a"
+        },
+        {
+          "line": 14,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 697,
+          "byte_end": 765,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 15,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 765,
+          "byte_end": 810,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 16,
+          "kind": "text",
+          "raw_sha256": "b0422fc1a32448c89e9851a90f3f8a0ac7c9b4e7c30040f614f1ab9c94e332ad",
+          "byte_start": 810,
+          "byte_end": 1033,
+          "text_sha256": "2ba05a45239171423bf1fc8c80bede68b28298a2d173476ed30936cec9a2b83c"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_b.txt",
+      "line": 18,
+      "context_end_line": 21,
+      "context_sha256": "c1d2b3d4558cba5fdb0e4f24d4102428d83dd8a24796638773cbdac90c8ddef3",
+      "file_sha256": "8e8266735d888e5ff5aa7e239a54c4af3ba39aee799c2cf8f21a6db2a58571a6",
+      "lines": [
+        {
+          "line": 18,
+          "kind": "unknown",
+          "raw_sha256": "b4a98031cedc7e0d88f6706ab96d739f5e39a9923a460c12e449b923acba0a66",
+          "byte_start": 1034,
+          "byte_end": 1127,
+          "text_sha256": "0cfc5d731bd07d3bbce0eb1946d2429ed34c1f382cfba2b28885ed7193832b5a"
+        },
+        {
+          "line": 19,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 1127,
+          "byte_end": 1195,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 20,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 1195,
+          "byte_end": 1240,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 21,
+          "kind": "text",
+          "raw_sha256": "18b5d9b96a65c18474f7f1a41f9ec24e4cbe079caa4c46d0de27ef7dc3e65276",
+          "byte_start": 1240,
+          "byte_end": 1369,
+          "text_sha256": "b738e7976f6df907d04dd0dfa8dd584b4dced5096efc17798243f8ef46e80e76"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_4_b.txt",
+      "line": 23,
+      "context_end_line": 26,
+      "context_sha256": "3c25ffbfb6f243c6062a5a5b959b5fbfe7657e4956ef62046e501b74a47a1bbf",
+      "file_sha256": "8e8266735d888e5ff5aa7e239a54c4af3ba39aee799c2cf8f21a6db2a58571a6",
+      "lines": [
+        {
+          "line": 23,
+          "kind": "unknown",
+          "raw_sha256": "1877334038a0c5561827e5b15cf7b3a5d3e8ecc3618aa27e5c40d80228c8537f",
+          "byte_start": 1370,
+          "byte_end": 1441,
+          "text_sha256": "bc71623e97cc3b1e111e4b93123d749a3bed4e17ef637ba0b7f8258093a061be"
+        },
+        {
+          "line": 24,
+          "kind": "text",
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "byte_start": 1441,
+          "byte_end": 1509,
+          "text_sha256": "a8781606f8b855950eb91f038aff76ae8d14ffa46855b07a4968315d5dc91e2d"
+        },
+        {
+          "line": 25,
+          "kind": "text",
+          "raw_sha256": "234c6de6ac8fe01cb494c5d315dc10a73a5b3ed9f85703919bfe204eab00b953",
+          "byte_start": 1509,
+          "byte_end": 1554,
+          "text_sha256": "27ff815205bb5cfb0afadc378db65abc413d93fae96e766be1918af6e11b1396"
+        },
+        {
+          "line": 26,
+          "kind": "text",
+          "raw_sha256": "110ed6ed7ed2a9d23e82bdb8112329a5891b37185d5f8df6aa35d471863bcb89",
+          "byte_start": 1554,
+          "byte_end": 1620,
+          "text_sha256": "8e0af76698d78dfe67b72d0614fde63481ba7d94447210aba78f692ea140a086"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_8_b.txt",
+      "line": 3,
+      "context_end_line": 6,
+      "context_sha256": "b4656b806a34f7fe74e3ccb6f9f1b2f73cbe285f14b36e879f61067040bc8684",
+      "file_sha256": "faf5130a96d661c322fe2af116a712315865d43115e053dfd61871ec70ae56c7",
+      "lines": [
+        {
+          "line": 3,
+          "kind": "unknown",
+          "raw_sha256": "7bc8ed510f4e6bcfa99b177df9034e8e128855f51ed6eff2cfc975c0a26f2bf1",
+          "byte_start": 63,
+          "byte_end": 136,
+          "text_sha256": "c8981c368311cdf7dcb0f1c4deae254f39d28edc3bbd3b333e00ddbed04dbf22"
+        },
+        {
+          "line": 4,
+          "kind": "text",
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "byte_start": 136,
+          "byte_end": 223,
+          "text_sha256": "b62db8fddccfa1cb29388cb2e6274071a9be6d8e9aacf359e981645b1e389e8f"
+        },
+        {
+          "line": 5,
+          "kind": "text",
+          "raw_sha256": "46ecf6ecbaeefcfcc4d40419801290c511621d36b02a0cb466829c3c6993452f",
+          "byte_start": 223,
+          "byte_end": 282,
+          "text_sha256": "8e926da8e1461deadf913b96436f8e15554701e0480a93d48b30fd713006a55a"
+        },
+        {
+          "line": 6,
+          "kind": "text",
+          "raw_sha256": "883874848167659e17fc05ecfaecbdd0cc2c236c5bf34bfde46452acf2749c07",
+          "byte_start": 282,
+          "byte_end": 373,
+          "text_sha256": "cf6b93f1dab3fbd938eab3686f21f2529f760adda626ff688791076a8e541e50"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_8_b.txt",
+      "line": 8,
+      "context_end_line": 11,
+      "context_sha256": "d98b542f427c4d9164a2277f4c6f7dff0abcf95b0979fdbf589fdfe927c22d5b",
+      "file_sha256": "faf5130a96d661c322fe2af116a712315865d43115e053dfd61871ec70ae56c7",
+      "lines": [
+        {
+          "line": 8,
+          "kind": "unknown",
+          "raw_sha256": "5bfe50824e75e8503c059653d855ccfb2dce4c220d40803b3e155d0cb16f7c23",
+          "byte_start": 374,
+          "byte_end": 467,
+          "text_sha256": "6b1680cbff5ac9b3fcf0bdb3a30abfffa91233f6093fbbfeeeddc8e88a82889c"
+        },
+        {
+          "line": 9,
+          "kind": "text",
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "byte_start": 467,
+          "byte_end": 554,
+          "text_sha256": "b62db8fddccfa1cb29388cb2e6274071a9be6d8e9aacf359e981645b1e389e8f"
+        },
+        {
+          "line": 10,
+          "kind": "text",
+          "raw_sha256": "46ecf6ecbaeefcfcc4d40419801290c511621d36b02a0cb466829c3c6993452f",
+          "byte_start": 554,
+          "byte_end": 613,
+          "text_sha256": "8e926da8e1461deadf913b96436f8e15554701e0480a93d48b30fd713006a55a"
+        },
+        {
+          "line": 11,
+          "kind": "text",
+          "raw_sha256": "596dd812fd6b68fad4f7abbb587df8ba0685b780b70e7765becdedcd04ec0c63",
+          "byte_start": 613,
+          "byte_end": 727,
+          "text_sha256": "97b843fb59ed831012c8f19f1052bcdba79f20331af5d8e8aeed5b3e22ba9618"
+        }
+      ]
+    },
+    {
+      "case": "四行续行，首行待核，余行保持独立物理行",
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_8_b.txt",
+      "line": 20,
+      "context_end_line": 23,
+      "context_sha256": "28c96cabbebd0853d89daead5ac1142c165510dbd07c9cd3804de5d4315e79cd",
+      "file_sha256": "faf5130a96d661c322fe2af116a712315865d43115e053dfd61871ec70ae56c7",
+      "lines": [
+        {
+          "line": 20,
+          "kind": "unknown",
+          "raw_sha256": "743a575ec3d8a62bd8f77f18b50d7a861753ab0be3dda631f4b5ae5fc252bb7a",
+          "byte_start": 1097,
+          "byte_end": 1169,
+          "text_sha256": "d558a20ae6932aefc769b0fbbd75a95eecfbd31bd2304754536b27b6cd6e0b17"
+        },
+        {
+          "line": 21,
+          "kind": "text",
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "byte_start": 1169,
+          "byte_end": 1256,
+          "text_sha256": "b62db8fddccfa1cb29388cb2e6274071a9be6d8e9aacf359e981645b1e389e8f"
+        },
+        {
+          "line": 22,
+          "kind": "text",
+          "raw_sha256": "9a4036bfec66f8eb0a0be29b8da7fbf1f81c4fbf0dc3740c5cdb9af76a57dd60",
+          "byte_start": 1256,
+          "byte_end": 1313,
+          "text_sha256": "a95c3da36dd1196ea534686ba8c7bc9dfa8c6154fc661cd56402b9586a37a57c"
+        },
+        {
+          "line": 23,
+          "kind": "text",
+          "raw_sha256": "2c707ba9500b33135078d3dddf1c42cfbb9231f9977eb96a85a6b178aa94f107",
+          "byte_start": 1313,
+          "byte_end": 1446,
+          "text_sha256": "8bedeab771ef7b23c0e34fe9636860486d057ce32a440c16c8e8ab88458f9ed0"
+        }
+      ]
+    },
+    {
+      "case": "辅助报告行原样待核",
+      "path": "zh_CN/gamedata/story/activities/act49side/avg_segment_report.txt",
+      "line": 112,
+      "context_end_line": 112,
+      "context_sha256": "3354da4d3e2423d959e5f11980d06db718049b49d40c60505c3e6b867bb5eafe",
+      "file_sha256": "fa127fb606c704099e992efe8f8f102e2246b7c793452538fac146dd247a907c",
+      "lines": [
+        {
+          "line": 112,
+          "kind": "unknown",
+          "raw_sha256": "3354da4d3e2423d959e5f11980d06db718049b49d40c60505c3e6b867bb5eafe",
+          "byte_start": 3010,
+          "byte_end": 3031,
+          "text_sha256": "8be145272cad479e6af081f9ae990a5cebe37f9240fe9b513ae4e2e61b3c14fc"
+        }
+      ]
+    },
+    {
+      "case": "辅助报告行原样待核",
+      "path": "zh_CN/gamedata/story/activities/avg_segment_report.txt",
+      "line": 146,
+      "context_end_line": 146,
+      "context_sha256": "d39d9ae84000cfbb45c7bf5b583ad207cc09bb5d459fc0bec731384ec4916569",
+      "file_sha256": "2862ac69039fbd421762e4c5bba050b5652e37a16b5fe8f81c9fde5ed49de2a7",
+      "lines": [
+        {
+          "line": 146,
+          "kind": "unknown",
+          "raw_sha256": "d39d9ae84000cfbb45c7bf5b583ad207cc09bb5d459fc0bec731384ec4916569",
+          "byte_start": 4201,
+          "byte_end": 4225,
+          "text_sha256": "0c3c7f99c566058b3e95e06870eb5b4284d063b6bcf1b7eed0c8cdeb0e424c3b"
+        }
+      ]
+    },
+    {
+      "case": "text_plain_cjk",
+      "path": "zh_CN/gamedata/story/activities/act11mini/level_act11mini_st06.txt",
+      "line": 10,
+      "file_sha256": "a756b00e28234cacd3c45967ca5ee5f59c7a592f8c8582ae60210e62a38d67f5",
+      "lines": [
+        {
+          "line": 10,
+          "kind": "text",
+          "raw_sha256": "bcc3ee89549798abddbe803a223499c2b9c2f07f89d75c381d084aa9dbd3ff77",
+          "byte_start": 349,
+          "byte_end": 467,
+          "text_sha256": "e5bad501704d1803e777d48d1527e46e760089fc1a6bb057e8edefab2873ff45"
+        }
+      ]
+    },
+    {
+      "case": "text_rich_markup_literal",
+      "path": "zh_CN/gamedata/story/activities/act11mini/level_act11mini_st06.txt",
+      "line": 12,
+      "file_sha256": "a756b00e28234cacd3c45967ca5ee5f59c7a592f8c8582ae60210e62a38d67f5",
+      "lines": [
+        {
+          "line": 12,
+          "kind": "text",
+          "raw_sha256": "2532678e5524ddd5202c2bf8c66b71c4cad79b1e6a4c8c7a81c35a0f34b22929",
+          "byte_start": 503,
+          "byte_end": 677,
+          "text_sha256": "19177e8a9abed0d34da2d231dcbea9a538dff93389f909c8890983a457c75070"
+        }
+      ]
+    },
+    {
+      "case": "resource_no_text",
+      "path": "zh_CN/gamedata/story/activities/act11mini/level_act11mini_st06.txt",
+      "line": 14,
+      "file_sha256": "a756b00e28234cacd3c45967ca5ee5f59c7a592f8c8582ae60210e62a38d67f5",
+      "lines": [
+        {
+          "line": 14,
+          "kind": "unknown",
+          "raw_sha256": "81d981ed4426d0eac5ca1a7ffe171ac08dbf4ee3b3ca7e96256391ae5086d781",
+          "byte_start": 836,
+          "byte_end": 856,
+          "text_sha256": "6de2af2bc342705ff6df8fc65f2ec51b463c219559a7b7551973c5afbdf19f74"
+        }
+      ]
+    },
+    {
+      "case": "text_literal_newline_only",
+      "path": "zh_CN/gamedata/story/activities/act19mini/level_act19mini_st01.txt",
+      "line": 371,
+      "file_sha256": "90bc1eed76b293ebe5ab841661aa48b5ec983051aebc5a8fbc2f69535586b1f2",
+      "lines": [
+        {
+          "line": 371,
+          "kind": "text",
+          "raw_sha256": "f0ac5f9a5e2f2b7cb1758520e1e27b3fa472ec35e7748b72df947d3143c4d944",
+          "byte_start": 19404,
+          "byte_end": 19539,
+          "text_sha256": "9fc5bd391a9c977c818200f918f8285e7a0c092eee98a9a8edd5e226a064d0a9"
+        }
+      ]
+    },
+    {
+      "case": "text_non_cjk",
+      "path": "zh_CN/gamedata/story/activities/act26side/level_act26side_st01.txt",
+      "line": 55,
+      "file_sha256": "4cfaca202f5287314931b2e182cae6e247f3882183ed3a7645a910f0ee666923",
+      "lines": [
+        {
+          "line": 55,
+          "kind": "text",
+          "raw_sha256": "618b70c347676385a245e9cad4e8d6d8b335b0bec18292c92ae84ef7e92eda10",
+          "byte_start": 3650,
+          "byte_end": 3716,
+          "text_sha256": "ac152bca55a82c3d101e61bdc11030b466ef5880e722d2bb99946f6dde84b611"
+        }
+      ]
+    },
+    {
+      "case": "duplicate_key_real",
+      "path": "zh_CN/gamedata/story/activities/act29side/level_act29side_06_end.txt",
+      "line": 283,
+      "file_sha256": "a5f8a321cd4984ce5762f9f11145ac8be833c9c7f59aea468455b8b4bd993827",
+      "lines": [
+        {
+          "line": 283,
+          "kind": "unknown",
+          "raw_sha256": "efec406c13d932bbd93351793e7b11d73755c603019e5ea52ea6376e381b9fbe",
+          "byte_start": 19147,
+          "byte_end": 19291,
+          "text_sha256": "f6397733830030d593f4261804decb10d3a757874b316c52b075cdd07979964d"
+        }
+      ]
+    },
+    {
+      "case": "unknown_fadetime",
+      "path": "zh_CN/gamedata/story/activities/act29side/level_act29side_st03.txt",
+      "line": 741,
+      "file_sha256": "046e4622e0b05919b9ca36f86c70750f09c719af52610d399d0f7b5eed4bad93",
+      "lines": [
+        {
+          "line": 741,
+          "kind": "unknown",
+          "raw_sha256": "24959a070cf27f7adae3abfa27d598b59197b71b9e61fafd576223976699a80e",
+          "byte_start": 47862,
+          "byte_end": 47894,
+          "text_sha256": "457dd0f7c79e1d636145d984869ff4e0238ccb8d8c3639a7a25d72be524edf02"
+        }
+      ]
+    },
+    {
+      "case": "text_edge_spaces",
+      "path": "zh_CN/gamedata/story/activities/act33side/level_act33side_01_end.txt",
+      "line": 281,
+      "file_sha256": "bbdf0379f0708df894ef88aa0cbe4d0fdfcf2a66e399264d87685ea1366814a0",
+      "lines": [
+        {
+          "line": 281,
+          "kind": "text",
+          "raw_sha256": "46ba61b9f1e0ac513a523cca29240ab5b4eee260d51efb52a9d3ef9f5fd973ca",
+          "byte_start": 17162,
+          "byte_end": 17411,
+          "text_sha256": "465d47bd3e6cb01759f94bc51f1a0b0de76d3a59d914dfb5c18990b15762db8f"
+        }
+      ]
+    },
+    {
+      "case": "text_hidelog_true",
+      "path": "zh_CN/gamedata/story/activities/act33side/level_act33side_08_end.txt",
+      "line": 573,
+      "file_sha256": "86127a1fdee8ccf77f56093499f00bdd59d4247c81ba38009488914c39ccc7ef",
+      "lines": [
+        {
+          "line": 573,
+          "kind": "text",
+          "raw_sha256": "800e4bd63ee881f4228be442dc8871d585a46922896d84521c208841426ada9f",
+          "byte_start": 32846,
+          "byte_end": 32997,
+          "text_sha256": "b543d43513d17a4c8cc6851564bebab7114db355fea676c653690c88b5f71bff"
+        }
+      ]
+    },
+    {
+      "case": "text_literal_tab_only",
+      "path": "zh_CN/gamedata/story/activities/act40side/level_act40side_03_beg.txt",
+      "line": 282,
+      "file_sha256": "1e043180712c9caaceca01fd38b52a628df6930572aa60d53ea017f6f0595e4b",
+      "lines": [
+        {
+          "line": 282,
+          "kind": "text",
+          "raw_sha256": "f3f86a33e29b4c78eb91ea5d62ab525a828207a6db745a1ed984bfd771df293b",
+          "byte_start": 18819,
+          "byte_end": 18951,
+          "text_sha256": "7165335570fb85ba547e30a944d7ffc4397195f198f92ea2b937c8bc102d6440"
+        }
+      ]
+    },
+    {
+      "case": "text_both_literal_newline_and_tab",
+      "path": "zh_CN/gamedata/story/activities/act40side/level_act40side_03_beg.txt",
+      "line": 283,
+      "file_sha256": "1e043180712c9caaceca01fd38b52a628df6930572aa60d53ea017f6f0595e4b",
+      "lines": [
+        {
+          "line": 283,
+          "kind": "text",
+          "raw_sha256": "0d7e7c39c5857d521be19ecb11d00ebf20a8fc215f2b0f50bffe1ba0f8be19ad",
+          "byte_start": 18951,
+          "byte_end": 19060,
+          "text_sha256": "e2b889ca484d3ae19dace433559a29a74bbfb9816e66f8055293165a593d6b60"
+        }
+      ]
+    },
+    {
+      "case": "unknown_isblock",
+      "path": "zh_CN/gamedata/story/activities/act52side/level_act52side_06_end.txt",
+      "line": 481,
+      "file_sha256": "f043dedf2b3df7d137382566ab2c659be7782cf7614ed69246706da54fa7ed61",
+      "lines": [
+        {
+          "line": 481,
+          "kind": "unknown",
+          "raw_sha256": "641f75eecfbc33f11c9f60cbdcab1399def5f853319f82cce73da5b0da12b514",
+          "byte_start": 29634,
+          "byte_end": 29793,
+          "text_sha256": "b823bb42994098c248b9abedc81ec85b0ff55f3937f8417ffc78f7bc22599eec"
+        }
+      ]
+    },
+    {
+      "case": "unknown_aduration",
+      "path": "zh_CN/gamedata/story/activities/act54side/level_act54side_01_beg.txt",
+      "line": 691,
+      "file_sha256": "55e429159172c2167a3088d75876fcdc1d87918092fa2c263d4e2263bd473a23",
+      "lines": [
+        {
+          "line": 691,
+          "kind": "unknown",
+          "raw_sha256": "a6cd02ef0c683835ab46c8795606f209601d29545c28e986f6d616b15e794b71",
+          "byte_start": 41445,
+          "byte_end": 41581,
+          "text_sha256": "7e2ef194a630cd624e0373151cef46af5e8847986fb0f08a934241dfcff08f17"
+        }
+      ]
+    },
+    {
+      "case": "malformed_real",
+      "path": "zh_CN/gamedata/story/activities/act23side/level_act23side_08_end.txt",
+      "line": 29,
+      "file_sha256": "349fc47a06ab8b39d87943819940c0aa0b6e991a76dfae1aaf850206461028d3",
+      "lines": [
+        {
+          "line": 29,
+          "kind": "unknown",
+          "raw_sha256": "1f2a5a97b9fb9ed116ae91a0816efe4d8fa647af7227599bdab06bd6f2b7f010",
+          "byte_start": 1966,
+          "byte_end": 2088,
+          "text_sha256": "70e2620acb197ad509b3040fe9eb565e16645fc0dcefc54a20228bef0cb86252"
+        }
+      ]
+    }
+  ]
+}

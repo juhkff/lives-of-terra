@@ -302,8 +302,8 @@ class CorpusTests(unittest.TestCase):
                                     lambda r: r["segments"][0].update(text="全部"),
                                     lambda r: r["segments"][0].update(speaker="猜测身份"),
                                     lambda r: r["segments"][0].update(byte_end=1))):
-            def broken(content):
-                result = real(content)
+            def broken(content, **kwargs):
+                result = real(content, **kwargs)
                 if content == self.contents[A]:
                     mutate(result)
                 return result
@@ -317,10 +317,10 @@ class CorpusTests(unittest.TestCase):
     def test_mid_export_failure_keeps_incomplete_files_and_no_manifest(self):
         self.ingest()
         real = compact.convert_story
-        def broken(content):
+        def broken(content, **kwargs):
             if content == self.contents[A]:
                 raise raw.RawValidationError("deliberate later failure")
-            return real(content)
+            return real(content, **kwargs)
         with patch.object(compact, "convert_story", side_effect=broken), \
                 self.assertRaisesRegex(raw.RawValidationError, "later failure"):
             corpus.export_corpus(self.db, self.out)
@@ -350,14 +350,14 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(connection.execute("PRAGMA journal_mode=WAL").fetchone()[0], "wal")
         real = compact.convert_story
         modified = []
-        def concurrently_change(content):
+        def concurrently_change(content, **kwargs):
             if not modified:
                 # B is first in sorted order. Delete a later file's line after
                 # the reader pins its snapshot, and commit in a separate writer.
                 self.mutate_db("DELETE FROM source_line WHERE line_number=1 AND file_id IN "
                                "(SELECT file_id FROM source_file WHERE path=?)", (A,))
                 modified.append(True)
-            return real(content)
+            return real(content, **kwargs)
         with patch.object(compact, "convert_story", side_effect=concurrently_change):
             self.assertEqual(corpus.scan(self.db, self.out)["files"], 3)
         self.assertTrue(modified)

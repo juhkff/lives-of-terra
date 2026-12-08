@@ -1,0 +1,2775 @@
+{
+  "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "study_sha256": {
+    "tutorial": "89c0af766ab4f82773341dfbc283e265c861525ef789daeb01b324be59603feb",
+    "tail": "f792f44bfdc5a1e7d51dbfa363fae42f4a4913f172d24830ad09afc880e92450"
+  },
+  "tail_rows_sha256": "2b939e61171cc9a7d463cec877087bd0f8b8b8f620722851bf6ab5ac45f07bb8",
+  "cases": [
+    {
+      "path": "zh_CN/gamedata/story/activities/a001/tutorial_a001_01_a.txt",
+      "file_sha256": "1fcc35d52ccbe7a9d8aa3f24ddb721ab85be3d1aa6c89b41c7b656683fbe16cf",
+      "lines": [
+        {
+          "line": 1,
+          "byte_start": 0,
+          "byte_end": 53,
+          "raw_sha256": "5748411c2325b20c6d5f38711482db42c80dbdb1e8103e74becfcda4334add1b"
+        },
+        {
+          "line": 2,
+          "byte_start": 53,
+          "byte_end": 159,
+          "raw_sha256": "14dd6f424b693f3184ae49490396daf2d70557ad46d5ce86d9b8f25f4a2ebab8",
+          "kind": "text",
+          "rule": "text.popupdialog-tail",
+          "text_sha256": "b4269176ef1accb06e1f17ef565b1af56d5c3f4a4b3b3a2db54df345552dbb46",
+          "attribute_keys": [
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 3,
+          "byte_start": 159,
+          "byte_end": 244,
+          "raw_sha256": "24406888a9e2dfa864ff6344ed7b8fe6a73786d6abe3c782ecd9d70eaa15f2c6"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act11d0/level/act11d0_04.txt",
+      "file_sha256": "4d6c361cdca4d8a30e68676b14c33a7a670a5007b7f177a7ea2eba24b9fadaff",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 61,
+          "byte_end": 222,
+          "raw_sha256": "b329ffb45f16d1b6d6c8bfdd137167bd561c4533356343050ea341782eb4763d"
+        },
+        {
+          "line": 3,
+          "byte_start": 222,
+          "byte_end": 335,
+          "raw_sha256": "b869b3c5f230041ad1f5611742915f73b12a78286b221a0142b5ac47d8b2fcac",
+          "kind": "text",
+          "rule": "text.popupdialog-tail",
+          "text_sha256": "0fa51292c3b8e0ac22ec65b0670d285c7fad79e15f1e999cdeebe571403c4853",
+          "attribute_keys": [
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 4,
+          "byte_start": 335,
+          "byte_end": 391,
+          "raw_sha256": "a2f3ce4e27bd3f5898ffd3b64838b618f7bd6002320c6cc7669b40d0dddefa80"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act11d0/training/training_act11d0_01_a.txt",
+      "file_sha256": "bdda5b848b87b36aef8783fd4a9260d280f06ec7c915467dc7e855b5438b4905",
+      "lines": [
+        {
+          "line": 4,
+          "byte_start": 270,
+          "byte_end": 375,
+          "raw_sha256": "5bc59724d622b505992d3348599e0a3795740e9ca31de5a0db9a85079b026d3a"
+        },
+        {
+          "line": 5,
+          "byte_start": 375,
+          "byte_end": 532,
+          "raw_sha256": "baa79baa9f2f8f85014a25513835d2e0518a6ebaa465ede0e1fcb66c143aeb29",
+          "kind": "text",
+          "rule": "text.popupdialog-tail",
+          "text_sha256": "54329960fbd0d6d165cded24b595420ece9e6b7a5115977fadd066ac8ba89c7f",
+          "attribute_keys": [
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 6,
+          "byte_start": 532,
+          "byte_end": 533,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act11d0/training/training_act11d0_01_a.txt",
+      "file_sha256": "bdda5b848b87b36aef8783fd4a9260d280f06ec7c915467dc7e855b5438b4905",
+      "lines": [
+        {
+          "line": 8,
+          "byte_start": 534,
+          "byte_end": 535,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 9,
+          "byte_start": 535,
+          "byte_end": 602,
+          "raw_sha256": "ee52a1d8253a79141c9d62e08207000b8c43976ed9b4bde11e9ec1dd0c319bd3",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 10,
+          "byte_start": 602,
+          "byte_end": 689,
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 11,
+          "byte_start": 689,
+          "byte_end": 814,
+          "raw_sha256": "12034da53dff59eee8772fc8c298b21e10189143c5745d43ea1386ec279e361d",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 12,
+          "byte_start": 814,
+          "byte_end": 929,
+          "raw_sha256": "681053ac272551937a800e5192bc88f91ec87595951713ec446d8803b597b395",
+          "kind": "text",
+          "text_sha256": "70dd9eeff2c8850a5006ffc188b0b956886064ad6dee96256fdcb37c3550f654"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act12side/guide/guide_act12side_charm.txt",
+      "file_sha256": "47622f4ace9a65da8f548923a11f51b0564e3a5d89d09c23e495f1854df3bee7",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 69,
+          "byte_end": 203,
+          "raw_sha256": "a76fe135662d4790498c3c4a0e1e90ddd08b45682e1e5919f23af24a63e3dd7f"
+        },
+        {
+          "line": 3,
+          "byte_start": 203,
+          "byte_end": 482,
+          "raw_sha256": "2a1f6c5d8ba46f04e9517f074ee8d88950a4ee74c6b2a8302903c1027ed6f72c",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "6b4fb5bce18a4a02fd7ed07671e3a0fd2b0fedcbc34e6422bb3e4086a93a91d9",
+          "attribute_keys": [
+            "target",
+            "searchbtninchildren",
+            "waitforsignal",
+            "animstyle",
+            "focusstyle",
+            "black",
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 4,
+          "byte_start": 482,
+          "byte_end": 886,
+          "raw_sha256": "261ae676e89d5ec42036c40d97ae3567321f7e375b7b54570e29f4d414e43e18"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act12side/guide/guide_act12side_charm.txt",
+      "file_sha256": "47622f4ace9a65da8f548923a11f51b0564e3a5d89d09c23e495f1854df3bee7",
+      "lines": [
+        {
+          "line": 7,
+          "byte_start": 1414,
+          "byte_end": 1755,
+          "raw_sha256": "20c8ed97be62835b58f45a51fce241bb09e73265063df4a7d3e0b5c796ba16f9"
+        },
+        {
+          "line": 8,
+          "byte_start": 1755,
+          "byte_end": 2251,
+          "raw_sha256": "221be856b0d6b960eaffc4dc1a1663fc00ad292ab921dd38d501580fbb7dda7e",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "1e4c6eb5e58ce17a39ac8c75566dd3e6a0fda86f724ce77180e4a4f40cc99334",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight",
+            "anchor",
+            "animstyle",
+            "focusstyle",
+            "black",
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 9,
+          "byte_start": 2251,
+          "byte_end": 2563,
+          "raw_sha256": "1c4d9d4dcd3da3d9aff73d60202f612e3a65ea6903e24cba2b8193a2dda44c0d"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act13side/guide/guide_act13side_mission_1.txt",
+      "file_sha256": "779bae9e5293598d5701bfeb3a49985846c7869eeaed3b096d611be7cd462fc8",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 73,
+          "byte_end": 97,
+          "raw_sha256": "84722514a6337705fb71a51248f3d503e1e15abcfceea82511f1b1040c154d82"
+        },
+        {
+          "line": 3,
+          "byte_start": 97,
+          "byte_end": 147,
+          "raw_sha256": "4009a99b098818c7af6310f7f9acb9e6e4ba5eca254826ad5a95f43d382485a7",
+          "kind": "unknown"
+        },
+        {
+          "line": 4,
+          "byte_start": 147,
+          "byte_end": 316,
+          "raw_sha256": "33506833ee47e7af0d6733328a9627efddb8a7475729e384024ae4e30fd33d81"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act13side/training/training_act13side_01_f.txt",
+      "file_sha256": "57fdfb9f82eb0e8283874cb6204900e81943b8bb99f4811a9e7548f90ee75019",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 71,
+          "byte_end": 72,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3,
+          "byte_start": 72,
+          "byte_end": 141,
+          "raw_sha256": "68b09f6320edbd08520d8d9b3cab8706dbc16a11d9b5f2e272492199e9eb8a8d",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 4,
+          "byte_start": 141,
+          "byte_end": 228,
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 5,
+          "byte_start": 228,
+          "byte_end": 460,
+          "raw_sha256": "2f26839b76b2a2e26bac3943a228404ce13908bf64d714693735d50d097ead54",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "ce79ee33705c92efee86a97636e005cecf96bc051fcb9646a0d589365da06c14",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 6,
+          "byte_start": 460,
+          "byte_end": 541,
+          "raw_sha256": "cdc184d0eba27c8871b16de12905eddc97541efa4249c1e950b6971b5ce38088"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act15d0/training/training_act15d0_01_a.txt",
+      "file_sha256": "22e75d1002801af5fced9d92e5fbd08ab0489fad2ca7f6dca33ca6ef57c0381e",
+      "lines": [
+        {
+          "line": 3,
+          "byte_start": 193,
+          "byte_end": 317,
+          "raw_sha256": "7added1a65c20a09c8af9b8f10d3e0e71e2c7a1a36e405137593d2e2eeee18af"
+        },
+        {
+          "line": 4,
+          "byte_start": 317,
+          "byte_end": 439,
+          "raw_sha256": "0edcc9e59aa5e8345785752aef375cc73b449cb20f6d72434be4ffbf771a9f00",
+          "kind": "text",
+          "rule": "text.popupdialog-tail",
+          "text_sha256": "325891a47c01097de146643f7d4bd4705ed6ee56b7fea7e81e2850d349f3e1fe",
+          "attribute_keys": [
+            "dialoghead"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act17d7/act17d7_01a.txt",
+      "file_sha256": "ecb0dcdae3315714f66c0106f2889fab0c8efb4c991debbad70a66ee374676c9",
+      "lines": [
+        {
+          "line": 10,
+          "byte_start": 530,
+          "byte_end": 546,
+          "raw_sha256": "40cfe0daefc5d7a1169df7d15bb585b021bd5d1f00b5aaccaea1e2887d75e03a"
+        },
+        {
+          "line": 11,
+          "byte_start": 546,
+          "byte_end": 677,
+          "raw_sha256": "7d0aa6141e19413075899c71dfdd495a23634e1db96b9de1ccf1e500b8dd7f2f",
+          "kind": "cue",
+          "rule": "cue.popupdialog-continued",
+          "attribute_keys": [
+            "dialoghead",
+            "animstyle",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 12,
+          "byte_start": 677,
+          "byte_end": 717,
+          "raw_sha256": "bc5446f45af3b50ca8687e2701555945db4649ace3982a6f60af02d446efe4a6",
+          "kind": "text",
+          "text_sha256": "ea2a26fdb8dc98a976ed6f6dcb93d706fa5e82276d24b21a13d6d541167e44f2"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1arcade/training/training_act1arcade_m1_01_a.txt",
+      "file_sha256": "e995ab44549d789cf2ed8fb8959927ce6d70029df16286e1d6708b49a8bcec20",
+      "lines": [
+        {
+          "line": 36,
+          "byte_start": 3221,
+          "byte_end": 3239,
+          "raw_sha256": "ab9e7e9e5fcba08ff00a3e06bd6d878225f32cc39bdc59504ca1e52ad7990dad"
+        },
+        {
+          "line": 37,
+          "byte_start": 3239,
+          "byte_end": 3455,
+          "raw_sha256": "cc66a417c0888629ce2bc68295fe7c450a808546fb69c18cf09abbe09c11d981",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "619052746313d4b4c42d1299079e175d65af1fba256fedec028910a141e4b734",
+          "attribute_keys": [
+            "target",
+            "waitforsignal",
+            "animstyle",
+            "focusstyle",
+            "black",
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 38,
+          "byte_start": 3455,
+          "byte_end": 3483,
+          "raw_sha256": "02c7db41e38c40c97a8d71705677cc4950c01cb8775b9f683ab6111d4d64f71f"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1arcade/training/training_act1arcade_m1_01_a.txt",
+      "file_sha256": "e995ab44549d789cf2ed8fb8959927ce6d70029df16286e1d6708b49a8bcec20",
+      "lines": [
+        {
+          "line": 40,
+          "byte_start": 3506,
+          "byte_end": 3521,
+          "raw_sha256": "9bc94209d4e8405545b700e6b7043db347ae1f42912f38d44ed12f97edce2df3"
+        },
+        {
+          "line": 41,
+          "byte_start": 3521,
+          "byte_end": 3871,
+          "raw_sha256": "5f2a1f909b836d4b58cd1c27f0f4dac4ddb0326a679beb87e797313cd538b4a7",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "71f9e756e9ca77a38ac3aa127f3be5ee6b877bea59ebe4a3e7a74a703a9b72f2",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight",
+            "anchor",
+            "animstyle",
+            "focusstyle",
+            "black",
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 42,
+          "byte_start": 3871,
+          "byte_end": 3904,
+          "raw_sha256": "03b61fa56cb5761b70156b1d2973201d9b9aee66f180c22d58350f4920a1c65d"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1arcade/training/training_act1arcade_m4_01_a.txt",
+      "file_sha256": "71d40dcd6d9d3079223292dd8644d3962c8cdcea6c806de9c6a16043a3a08389",
+      "lines": [
+        {
+          "line": 40,
+          "byte_start": 3262,
+          "byte_end": 3280,
+          "raw_sha256": "ab9e7e9e5fcba08ff00a3e06bd6d878225f32cc39bdc59504ca1e52ad7990dad"
+        },
+        {
+          "line": 41,
+          "byte_start": 3280,
+          "byte_end": 3472,
+          "raw_sha256": "938de7ce6d4c1f4991e1b81fa1e20e10c4ae0f31446a7bd37ef423fee21fb46e",
+          "kind": "unknown"
+        },
+        {
+          "line": 42,
+          "byte_start": 3472,
+          "byte_end": 3500,
+          "raw_sha256": "02c7db41e38c40c97a8d71705677cc4950c01cb8775b9f683ab6111d4d64f71f"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1autochess/guide/guide_auto_chess_deploy_home.txt",
+      "file_sha256": "062f21cec90d1d86bdb247a036451157ef380d6fe92865663ee954fee87294df",
+      "lines": [
+        {
+          "line": 3,
+          "byte_start": 85,
+          "byte_end": 109,
+          "raw_sha256": "84722514a6337705fb71a51248f3d503e1e15abcfceea82511f1b1040c154d82"
+        },
+        {
+          "line": 4,
+          "byte_start": 109,
+          "byte_end": 164,
+          "raw_sha256": "c2a3d25a988939bdb2e15c0aecb88bd9af4b44af046f4a940cd75b9c2381e988",
+          "kind": "unknown"
+        },
+        {
+          "line": 5,
+          "byte_start": 164,
+          "byte_end": 165,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1dp/training/training_act1dp_tr01_a.txt",
+      "file_sha256": "ba922e5d82c53c6e25fc63507d21364183ce0d404bd7d701ed900fe778ccfcbe",
+      "lines": [
+        {
+          "line": 14,
+          "byte_start": 469,
+          "byte_end": 470,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 15,
+          "byte_start": 470,
+          "byte_end": 535,
+          "raw_sha256": "80d687c2e830de1e73087e64c4eec8a8a4342d111c2ab81ee23e17b23feaa9b1",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "tilex",
+            "tiley",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 16,
+          "byte_start": 535,
+          "byte_end": 657,
+          "raw_sha256": "deced0f138a6b729bde3f4bacc2f28eba5824ecd5ed4d139c739bb95f34927ea",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black",
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 17,
+          "byte_start": 657,
+          "byte_end": 817,
+          "raw_sha256": "418ec1fe534757851462650c0b1dcc89ed40e558065d0472acabdd234e0c860b",
+          "kind": "text",
+          "text_sha256": "25a5946a805980e8e55d4ce887a862b8de90e57b9b271b1a174af0938550b948"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1dp/training/training_act1dp_tr01_a.txt",
+      "file_sha256": "ba922e5d82c53c6e25fc63507d21364183ce0d404bd7d701ed900fe778ccfcbe",
+      "lines": [
+        {
+          "line": 51,
+          "byte_start": 2741,
+          "byte_end": 2742,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 52,
+          "byte_start": 2742,
+          "byte_end": 2867,
+          "raw_sha256": "c7adc974fbe892f827f56ae1c3482f3266991d91588bdf72a3d18c3ef9a08c76",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "charid",
+            "posx",
+            "posy",
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 53,
+          "byte_start": 2867,
+          "byte_end": 2944,
+          "raw_sha256": "0846848f402a02d870b0644d3d0cb9f9a177a6ee640946f8e6da3c09df0a744f",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "startcardindex",
+            "startrightstart",
+            "endtilex",
+            "endtiley"
+          ]
+        },
+        {
+          "line": 54,
+          "byte_start": 2944,
+          "byte_end": 3043,
+          "raw_sha256": "8aec66bfbb22b9700c1f7b80fcc18769fc73d1d199e06069e513f97072a93193",
+          "kind": "text",
+          "text_sha256": "47dfc9ccc98f4b76026ebd41b44a709caf37fbf4d1fa3c07b81bdc9593c4a380"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1sandbox/guide/act1sandbox_intro2.txt",
+      "file_sha256": "ee5aee6f7ae2d99de09a1e44e41364fc7716f6030e90ecdf83c6401613f584a9",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 67,
+          "byte_end": 97,
+          "raw_sha256": "330d9e52e107047827e3885ea7d81148b9cdb5289ca8ccfbfd7546f55537574a"
+        },
+        {
+          "line": 3,
+          "byte_start": 97,
+          "byte_end": 550,
+          "raw_sha256": "4c8b4785a53e8d95f82c258314fb05ab84327580651f7a672910863154b526bf",
+          "kind": "unknown"
+        },
+        {
+          "line": 4,
+          "byte_start": 550,
+          "byte_end": 635,
+          "raw_sha256": "07ad2c515b7943d9dd7c9db4a3203d1dbb8c9c17984ca05414fd6137e23966df"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1sandbox/training/training_act1sandbox_01_a.txt",
+      "file_sha256": "9ecf2f55d8d781045c971456c0b3202f498ec5aa7258f97303f4ee456e7c8375",
+      "lines": [
+        {
+          "line": 5,
+          "byte_start": 125,
+          "byte_end": 126,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6,
+          "byte_start": 126,
+          "byte_end": 253,
+          "raw_sha256": "cee43d2d8150a0f6b11af05e3f15ad82d589cb12f7cd85fe8969f13802bdbc38",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 7,
+          "byte_start": 253,
+          "byte_end": 321,
+          "raw_sha256": "5cd0c9029a013864045e4fb613c6fd547798b771562082c0f30396dedede53cb",
+          "kind": "text",
+          "text_sha256": "a69be66854a94e9578f97ac002c9587a7e268bf438b8bf70d8250fd372a43f47"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1vhalfidle/training/training_act1vhalfidle_01_a.txt",
+      "file_sha256": "f167aa677d1a45e05c4fe9051be5c14b33a61d88d960e4dcee767e44e74be6ff",
+      "lines": [
+        {
+          "line": 23,
+          "byte_start": 1010,
+          "byte_end": 1011,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 24,
+          "byte_start": 1011,
+          "byte_end": 1088,
+          "raw_sha256": "531264b7b0342ea75fd6436ce9f98ccf6297a77f98cedc31135ceefa5ceaab48",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "charid",
+            "posx",
+            "posy"
+          ]
+        },
+        {
+          "line": 25,
+          "byte_start": 1088,
+          "byte_end": 1148,
+          "raw_sha256": "9e96f644c2fe7ca7b948fe3b7c2cfce2aceba6d71928882adbdae725aebf2b23",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 26,
+          "byte_start": 1148,
+          "byte_end": 1225,
+          "raw_sha256": "4fec4bc135b03e1919595c08413f2c84cff2ccaabb2bbb1f3368a6f93674e443",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "startcardindex",
+            "startrightstart",
+            "endtilex",
+            "endtiley"
+          ]
+        },
+        {
+          "line": 27,
+          "byte_start": 1225,
+          "byte_end": 1292,
+          "raw_sha256": "a80fd64b1d26da98313a50e53d1446beaf8340f62823d914f1dc115d15ed19e7",
+          "kind": "text",
+          "text_sha256": "0ceb2827ec4d8ccde687c1a4b5425e1900024bb31058123b64ed2233e8a9f617"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1vhalfidle/training/training_act1vhalfidle_01_a.txt",
+      "file_sha256": "f167aa677d1a45e05c4fe9051be5c14b33a61d88d960e4dcee767e44e74be6ff",
+      "lines": [
+        {
+          "line": 32,
+          "byte_start": 1394,
+          "byte_end": 1395,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 33,
+          "byte_start": 1395,
+          "byte_end": 1487,
+          "raw_sha256": "7fc500d84169fc70bf6a7194dc9c12054932736c5f19971541ba0404d5919ad3",
+          "kind": "unknown"
+        },
+        {
+          "line": 34,
+          "byte_start": 1487,
+          "byte_end": 1618,
+          "raw_sha256": "74d54fd1d06f779e2b1d313cc1297f26784f2ad9080da68064229786ed78c26f"
+        },
+        {
+          "line": 35,
+          "byte_start": 1618,
+          "byte_end": 1619,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1vhalfidle/training/training_act1vhalfidle_01_a.txt",
+      "file_sha256": "f167aa677d1a45e05c4fe9051be5c14b33a61d88d960e4dcee767e44e74be6ff",
+      "lines": [
+        {
+          "line": 99,
+          "byte_start": 5132,
+          "byte_end": 5133,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 100,
+          "byte_start": 5133,
+          "byte_end": 5214,
+          "raw_sha256": "4d537ae358875c0568937e22a63862d3d2ab8dfef4b2f4107db103ce6ae0c125",
+          "kind": "unknown"
+        },
+        {
+          "line": 101,
+          "byte_start": 5214,
+          "byte_end": 5301,
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb"
+        },
+        {
+          "line": 102,
+          "byte_start": 5301,
+          "byte_end": 5377,
+          "raw_sha256": "2cb901d77297bf029f38e98ad156d6c13f531f35dea899e86af8f53624bf376c"
+        },
+        {
+          "line": 103,
+          "byte_start": 5377,
+          "byte_end": 5533,
+          "raw_sha256": "096d111dc77a7a6b6327856af7dd91dd5bc4d756a958dad6cbfe7f765503225d",
+          "kind": "text",
+          "text_sha256": "4180d58e6d7fc5783acce44d5e2e8384a32b9a56c26ce22905690170ef37f693"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1vhalfidle/training/training_act1vhalfidle_01_a.txt",
+      "file_sha256": "f167aa677d1a45e05c4fe9051be5c14b33a61d88d960e4dcee767e44e74be6ff",
+      "lines": [
+        {
+          "line": 119,
+          "byte_start": 6497,
+          "byte_end": 6498,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 120,
+          "byte_start": 6498,
+          "byte_end": 6559,
+          "raw_sha256": "4e48fda9057c3532d7bec8ed9b4a18fcabda2174ccc210adf525131be2ef5777",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "target"
+          ]
+        },
+        {
+          "line": 121,
+          "byte_start": 6559,
+          "byte_end": 6626,
+          "raw_sha256": "fdca2f7a44e82ff32aa7a2c8df43c352309659b30ac305bc4bd03a3fcf5b2f19",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal"
+          ]
+        },
+        {
+          "line": 122,
+          "byte_start": 6626,
+          "byte_end": 6707,
+          "raw_sha256": "aa853cea1d4152c17e4cc7acef4bba86fec9036921183808a4dae670f601d8fc",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 123,
+          "byte_start": 6707,
+          "byte_end": 6766,
+          "raw_sha256": "92812c3b0a7b090ee666043f706128052e411890b58e7c39eafa4419945fb697",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 124,
+          "byte_start": 6766,
+          "byte_end": 6893,
+          "raw_sha256": "daf8b7d50079ed41e129e831c8d6eb7c81526da761f36d056a966c74d2d2eade",
+          "kind": "text",
+          "text_sha256": "2c4440d53f67401b42c49128b0b1877fc4d4a2e2d1deca0748e8a33a81b3d5fd"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act1vhalfidle/training/training_act1vhalfidle_01_a.txt",
+      "file_sha256": "f167aa677d1a45e05c4fe9051be5c14b33a61d88d960e4dcee767e44e74be6ff",
+      "lines": [
+        {
+          "line": 157,
+          "byte_start": 8878,
+          "byte_end": 8879,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 158,
+          "byte_start": 8879,
+          "byte_end": 8961,
+          "raw_sha256": "75f850b419a2cfb28d3a9811eb7e577eb1b89f3814e3d8b413eaa03fc9256b45",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight",
+            "anchor"
+          ]
+        },
+        {
+          "line": 159,
+          "byte_start": 8961,
+          "byte_end": 9048,
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 160,
+          "byte_start": 9048,
+          "byte_end": 9273,
+          "raw_sha256": "c1eaaeeaf204aae81cb426c9987a765819750fbcbc2d112ca3bca654a883cbbd",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "ad65b5864cff694d8119a7693945f456d10f5038992ef5917d40eb66a526dfac",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 161,
+          "byte_start": 9273,
+          "byte_end": 9274,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act25side/training/training_act25side_01_c.txt",
+      "file_sha256": "80698a9d41bae96bf09c20845b132e6c5e224f5420064c2b0f5c93078d044084",
+      "lines": [
+        {
+          "line": 32,
+          "byte_start": 1802,
+          "byte_end": 1803,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 33,
+          "byte_start": 1803,
+          "byte_end": 1896,
+          "raw_sha256": "dcfa9bdc5cf0ac07b52b3fe28c0ac04c031fc1bd97b12fa31d725ec0f5ca846d",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 34,
+          "byte_start": 1896,
+          "byte_end": 2018,
+          "raw_sha256": "a5b9665359eaefa537aa4346775527952209e8c8148ef8b1aae38615365288b3",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "28db11796f62bb43c0d925dbf6fc99079509b12e4564b2839e233991775b37b6",
+          "attribute_keys": [
+            "startx",
+            "starty",
+            "startanchor",
+            "endanchor",
+            "endx",
+            "endy"
+          ]
+        },
+        {
+          "line": 35,
+          "byte_start": 2018,
+          "byte_end": 2019,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act25side/training/training_act25side_01_d.txt",
+      "file_sha256": "bafc4da973f241407e642abccafd7531eb9730b5ab1d8a794f68a9a0774f858c",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 71,
+          "byte_end": 72,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3,
+          "byte_start": 72,
+          "byte_end": 139,
+          "raw_sha256": "b766bdc4fd1e35955a8036dacb741ea44db24eccab2b76f8b2131e97be65e7d4",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 4,
+          "byte_start": 139,
+          "byte_end": 226,
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 5,
+          "byte_start": 226,
+          "byte_end": 379,
+          "raw_sha256": "499c2d4329eca65d4deab5b270910aa88abe25fb7fbf3cf0342c2aa51475464e",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "1d1b7c0b42bb7c36d797e883296bf9b4f7937e9dd01e3b24299860cb7f2b9d89",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 6,
+          "byte_start": 379,
+          "byte_end": 380,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act27side/training/training_act27side_01_a.txt",
+      "file_sha256": "daa67c6ff1a66e241639a4b9183462b973ee2209ab20d77412b5d3ca544089e3",
+      "lines": [
+        {
+          "line": 4,
+          "byte_start": 154,
+          "byte_end": 155,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5,
+          "byte_start": 155,
+          "byte_end": 225,
+          "raw_sha256": "2e9016f523f12a9089d3d47b8fd955943910f3de03866e2a9282b871ebeeb6d0",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 6,
+          "byte_start": 225,
+          "byte_end": 312,
+          "raw_sha256": "435813cde66fcab1a67b4c9bc901bb42b56ccde9ae56f8fc84a15191cc83d2cb",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 7,
+          "byte_start": 312,
+          "byte_end": 499,
+          "raw_sha256": "b549f6acd6ba0380473193b25619b80e2fffa453bc527036188ea6fc5d5c76c0",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "30c38c0afd6b05cbda2c12f41d76533e41232785e93572a551bea455eeb5dbbb",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 8,
+          "byte_start": 499,
+          "byte_end": 500,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act33side/level/act33side_09_d.txt",
+      "file_sha256": "156af58f8b335b863bcf7414c72aa46222267c03bd3d73108dc08fd362655d16",
+      "lines": [
+        {
+          "line": 6,
+          "byte_start": 96,
+          "byte_end": 97,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 7,
+          "byte_start": 97,
+          "byte_end": 158,
+          "raw_sha256": "0c49cd3bf623103fe476d32fc5da1fc6f2f0bca47ee6efbef78bfc3c7a9932d2",
+          "kind": "unknown"
+        },
+        {
+          "line": 8,
+          "byte_start": 158,
+          "byte_end": 234,
+          "raw_sha256": "31e2152d0f3f4ee0f956fb85fe18cbc9551cce8389444fc8110e9360c8bfa1a2"
+        },
+        {
+          "line": 9,
+          "byte_start": 234,
+          "byte_end": 344,
+          "raw_sha256": "cec2cee746e3186b58f4859c928be1d9b9080bf1e0b761324cd8873c209ac6d8"
+        },
+        {
+          "line": 10,
+          "byte_start": 344,
+          "byte_end": 345,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act35side/training/training_act35side_01_e.txt",
+      "file_sha256": "7d74330cb8f384b99c8d155013cabfd3c6a6d0d4338f78a9f999420791f84c3f",
+      "lines": [
+        {
+          "line": 10,
+          "byte_start": 430,
+          "byte_end": 431,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 11,
+          "byte_start": 431,
+          "byte_end": 495,
+          "raw_sha256": "0e87083b9680318d6352273312417e29bf1d0f3fc6208d17d68821c220a0d1a4",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "tilex",
+            "tiley",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 12,
+          "byte_start": 495,
+          "byte_end": 580,
+          "raw_sha256": "a428f2850d7a9d422933bb49b8df04ce1522c51a9347cbebefe3462513d43ebc",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 13,
+          "byte_start": 580,
+          "byte_end": 638,
+          "raw_sha256": "18a0fb20e800e9c2c6bd9c556a2aab9ebd8828955ef1f26bbba0ed1002abe965",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 14,
+          "byte_start": 638,
+          "byte_end": 809,
+          "raw_sha256": "a29e5bb662511ea3b154c8583c85ef4c57c2b6a7ec13608e33d7be7155dc0a60",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "204407f345c514626217732a37a500fdd21b013053346d569beb3f5d45a26991",
+          "attribute_keys": [
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 15,
+          "byte_start": 809,
+          "byte_end": 810,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act35side/training/training_act35side_01_e.txt",
+      "file_sha256": "7d74330cb8f384b99c8d155013cabfd3c6a6d0d4338f78a9f999420791f84c3f",
+      "lines": [
+        {
+          "line": 16,
+          "byte_start": 810,
+          "byte_end": 811,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 17,
+          "byte_start": 811,
+          "byte_end": 875,
+          "raw_sha256": "a2c006f63e7f4c935d550e4e482bc1489be3172581d1f25f0e9beffc3dc1bec5",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "tilex",
+            "tiley",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 18,
+          "byte_start": 875,
+          "byte_end": 960,
+          "raw_sha256": "a428f2850d7a9d422933bb49b8df04ce1522c51a9347cbebefe3462513d43ebc",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 19,
+          "byte_start": 960,
+          "byte_end": 1018,
+          "raw_sha256": "18a0fb20e800e9c2c6bd9c556a2aab9ebd8828955ef1f26bbba0ed1002abe965",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 20,
+          "byte_start": 1018,
+          "byte_end": 1110,
+          "raw_sha256": "c67aabdfbfe50871b072f0eb764c501f867977866ef16698c7ce9c686b61b79f",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "7fcd436fb67b1bfd50e8d62083f19715ec132ab643017bd1fc9cefd37db1e65a",
+          "attribute_keys": [
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 21,
+          "byte_start": 1110,
+          "byte_end": 1111,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act35side/training/training_act35side_01_z.txt",
+      "file_sha256": "168de9c9c864b6745700e4fc35d04208ebdac312d00f8d1204767065d918de5d",
+      "lines": [
+        {
+          "line": 23,
+          "byte_start": 1137,
+          "byte_end": 1138,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 24,
+          "byte_start": 1138,
+          "byte_end": 1213,
+          "raw_sha256": "c82bd62b256770e7f6490f39880c67cfd83b77651e9ae9952cd77083a2e1226a",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "cardindex",
+            "rightstart",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 25,
+          "byte_start": 1213,
+          "byte_end": 1320,
+          "raw_sha256": "31fbc930b2dfe76366c62683663ec1ca0b33416fd2dfc8f5a5fed240e0b1e535",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black",
+            "anchor"
+          ]
+        },
+        {
+          "line": 26,
+          "byte_start": 1320,
+          "byte_end": 1412,
+          "raw_sha256": "213adce7b8252ad87757a74828f9903b9ef68e2883afa9eba489fd6611fe7eb7",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx"
+          ]
+        },
+        {
+          "line": 27,
+          "byte_start": 1412,
+          "byte_end": 1458,
+          "raw_sha256": "4b4daca8440efd7b91dfd511bb33c35fd8055984cd64dd338038221f7d4e4263",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "dialogy"
+          ]
+        },
+        {
+          "line": 28,
+          "byte_start": 1458,
+          "byte_end": 1506,
+          "raw_sha256": "63786d502148c55606dd1e640136c9d5131214bfa7c973305f0641a694ed2e66",
+          "kind": "text",
+          "text_sha256": "1491cc38ce291a1cfb3e97838119786046f5d1aaa94274ddfb95cda0f8646dce"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act42side/training/training_act42side_01_a.txt",
+      "file_sha256": "1ad404151c31588303c3522f2c66bec3017805c7d51397b503cd22a041bf469f",
+      "lines": [
+        {
+          "line": 7,
+          "byte_start": 131,
+          "byte_end": 305,
+          "raw_sha256": "4bcdbe1ed7e0ce6a785e5b4d85bbeb258414985329c9b09d17d007a85507113e"
+        },
+        {
+          "line": 8,
+          "byte_start": 305,
+          "byte_end": 432,
+          "raw_sha256": "d8cac9af2b4abecd43650823b685fe5fbfce1eaed506dd6494a1aef860a22cc8",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focuswidth",
+            "focusheight",
+            "animstyle",
+            "focusstyle",
+            "black",
+            "protecttime"
+          ]
+        },
+        {
+          "line": 9,
+          "byte_start": 432,
+          "byte_end": 566,
+          "raw_sha256": "e8155f8cdac881cd1feef155f2ba13041538b43b87fb10d6f311e6b478272cbb",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "deab4d971ef549fa1deb9a61fcb6ed9921127eec444fac5d1841301d900efafb",
+          "attribute_keys": [
+            "dialoghead",
+            "tiley",
+            "tilex"
+          ]
+        },
+        {
+          "line": 10,
+          "byte_start": 566,
+          "byte_end": 594,
+          "raw_sha256": "a300586cf335bd0e639f0a06030195dd2d5ec517f7465b6ae408bdd630dd049d"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act44side/training/training_act44side_01_b.txt",
+      "file_sha256": "a3592755d6fd6ca8943e610babd0284fd73f52f2aad99d8f4f6101f62f35a358",
+      "lines": [
+        {
+          "line": 4,
+          "byte_start": 118,
+          "byte_end": 133,
+          "raw_sha256": "9bc94209d4e8405545b700e6b7043db347ae1f42912f38d44ed12f97edce2df3"
+        },
+        {
+          "line": 5,
+          "byte_start": 133,
+          "byte_end": 269,
+          "raw_sha256": "5ca21cace54827a804f2462925cb2c336b13b1caa434947e97c1df2e34ec74cf",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "tilex",
+            "tiley",
+            "focuswidth",
+            "focusheight",
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 6,
+          "byte_start": 269,
+          "byte_end": 528,
+          "raw_sha256": "44551a0c2bd1295d9d4993f2ede2280c6185b10899191b7670ede47d3c1120cf",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "3f9351722e4377a17eadadf0b9232f3d2dfe7017bcb248d137b00067fb79db49",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 7,
+          "byte_start": 528,
+          "byte_end": 581,
+          "raw_sha256": "09e1b036cabed88f7e6fc8f53466564e184e7d2ba67a9de012a7d98ac36b4b61"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act55side/training/training_act55side_01_c.txt",
+      "file_sha256": "57ca519ba91bf2ff32ce1ab7aba8f182f40930fb7c3a0094f5e88d53775bf1c8",
+      "lines": [
+        {
+          "line": 22,
+          "byte_start": 1059,
+          "byte_end": 1060,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 23,
+          "byte_start": 1060,
+          "byte_end": 1153,
+          "raw_sha256": "b56a6a466fcc8862df6a5b1f09abdd5c1dccf9aa3eb7a18c238bf57c3fe86049",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 24,
+          "byte_start": 1153,
+          "byte_end": 1217,
+          "raw_sha256": "a2e1ce238eb3edb49d4a06a12bab2289216601b35cf8e8abd6a94c95ec7ca8a3",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "starttilex",
+            "starttiley",
+            "endtilex",
+            "endtiley"
+          ]
+        },
+        {
+          "line": 25,
+          "byte_start": 1217,
+          "byte_end": 1296,
+          "raw_sha256": "0092e75db7470dba41a63a2ccbb5264180a4ab396356f653814519b3073b74aa",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 26,
+          "byte_start": 1296,
+          "byte_end": 1393,
+          "raw_sha256": "a45586673c8678148141d538f4ccdcbef1e08c03135649ce3f98ac287bdcc386",
+          "kind": "text",
+          "text_sha256": "ac90daf29f0306af628e9a37684b0d42c78cdf6b9d9246b054d9cc3c35d47a46"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/avg_segment_report.txt",
+      "file_sha256": "2862ac69039fbd421762e4c5bba050b5652e37a16b5fe8f81c9fde5ed49de2a7",
+      "lines": [
+        {
+          "line": 145,
+          "byte_start": 4179,
+          "byte_end": 4201,
+          "raw_sha256": "69e26c1cfd175c103181ab12417cc54a7b102370adfdcdd54198c69fa420eae7"
+        },
+        {
+          "line": 146,
+          "byte_start": 4201,
+          "byte_end": 4225,
+          "raw_sha256": "d39d9ae84000cfbb45c7bf5b583ad207cc09bb5d459fc0bec731384ec4916569",
+          "kind": "unknown"
+        },
+        {
+          "line": 147,
+          "byte_start": 4225,
+          "byte_end": 4249,
+          "raw_sha256": "795b155955fbe63e0e5b9259209b61552c80df889e8e265acd21d97ba15316e6"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/avg_segment_report.txt",
+      "file_sha256": "2862ac69039fbd421762e4c5bba050b5652e37a16b5fe8f81c9fde5ed49de2a7",
+      "lines": [
+        {
+          "line": 152,
+          "byte_start": 4340,
+          "byte_end": 4363,
+          "raw_sha256": "eab2c37bca44b65dda39cd68ffbf6865b5d322cfd656094101065c8ad6ba5536"
+        },
+        {
+          "line": 153,
+          "byte_start": 4363,
+          "byte_end": 4384,
+          "raw_sha256": "93cfd93b29c8e139d656e024f4dcb4f627305c519cc3d0b438940756b62e9648",
+          "kind": "unknown"
+        },
+        {
+          "line": 154,
+          "byte_start": 4384,
+          "byte_end": 4405,
+          "raw_sha256": "cd61a96fc9c2e541c44fb171556bddb68f7f9ed9b166b484827c6f2f38b5cb6d"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/guide/beg/0_welcome_to_guide.txt",
+      "file_sha256": "157ca5d0257be02de47f7abedbc7befb71ef98fd317ce0f4f224406bd9459c47",
+      "lines": [
+        {
+          "line": 332,
+          "byte_start": 17036,
+          "byte_end": 17070,
+          "raw_sha256": "166bf91a0b4118b80aa25baed5e9fa3c1e81b720d2dc7558c8e451e353842b41"
+        },
+        {
+          "line": 333,
+          "byte_start": 17070,
+          "byte_end": 17110,
+          "raw_sha256": "7e4834672dbd56947a9c1159e9b737b4e16a355baac226dd03aa5a134c20984b",
+          "kind": "unknown"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/guide/sandbox_perm/sandbox_1/sandbox_1_training_6.txt",
+      "file_sha256": "d190f6cb5f41a8b2513e1c5a0ae61eee260b5420f96965f0a6676ccbd90f4d9c",
+      "lines": [
+        {
+          "line": 14,
+          "byte_start": 2193,
+          "byte_end": 2211,
+          "raw_sha256": "f5bed60056cae43804092fa5e804aa6f55d18c21ee2669f02f11e7989f11220b"
+        },
+        {
+          "line": 15,
+          "byte_start": 2211,
+          "byte_end": 2510,
+          "raw_sha256": "cb08b6879e5ab0dfce3702b292af305928b3657d099a29db4df4b69a6d00141f",
+          "kind": "unknown"
+        },
+        {
+          "line": 16,
+          "byte_start": 2510,
+          "byte_end": 2667,
+          "raw_sha256": "2913f51de088ef8619f3336d1185988cd2560c6bbb9be9d47ae80c380f0b96d8"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_1/traininglevel/level_sandbox1_tr02.txt",
+      "file_sha256": "793cd16cd764a4f8749b20dacfe5c781a1ab9f6d93a7b98395cec58ded484211",
+      "lines": [
+        {
+          "line": 39,
+          "byte_start": 2280,
+          "byte_end": 2361,
+          "raw_sha256": "dd5ca59c98edcfe0b91b9fd7210bc9f2d8de62c3c11bcdbf5ac0ea59db1675ab"
+        },
+        {
+          "line": 40,
+          "byte_start": 2361,
+          "byte_end": 2435,
+          "raw_sha256": "b3754f3596a4df6f4a21f81903ff899a93ac69e1bf21ba0d5163900a2b8ce312",
+          "kind": "unknown"
+        },
+        {
+          "line": 41,
+          "byte_start": 2435,
+          "byte_end": 2551,
+          "raw_sha256": "0fdb944367f21fddaedd554e286b9e531d6b147c50df064dbf3f1393d1f1996e"
+        },
+        {
+          "line": 42,
+          "byte_start": 2551,
+          "byte_end": 2592,
+          "raw_sha256": "c42e380081ded3c62a038aaf4eaf5304f17bce39d9476998f1046dab110b94c8"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_1/traininglevel/level_sandbox1_tr02.txt",
+      "file_sha256": "793cd16cd764a4f8749b20dacfe5c781a1ab9f6d93a7b98395cec58ded484211",
+      "lines": [
+        {
+          "line": 44,
+          "byte_start": 2610,
+          "byte_end": 2697,
+          "raw_sha256": "1bab3c4c804ab9fee9a73951c1a9f2a5ce2753a88fdb8d74a4ba10abbe6ed4c5"
+        },
+        {
+          "line": 45,
+          "byte_start": 2697,
+          "byte_end": 2790,
+          "raw_sha256": "49a980f5d668a0ed79a2b2c9f164be5c0879b32a167cc9210270ab87dce9e0a4",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight",
+            "waitforsignal"
+          ]
+        },
+        {
+          "line": 46,
+          "byte_start": 2790,
+          "byte_end": 2873,
+          "raw_sha256": "189ae9b8c5486a7e3c8582f311539832987cd455ea387d9734ff162a721ae0df",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 47,
+          "byte_start": 2873,
+          "byte_end": 2905,
+          "raw_sha256": "a70d5abfecfe933d9c2ccea5cb0c27a068cc72127a8faa5b8f19b729f6dc6ec6"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/traininglevel/level_sandbox2_tr02_a.txt",
+      "file_sha256": "20608239848fbfeb153ea988acf4c99bdea2c4a312972cb1e1ebef043aa36e9c",
+      "lines": [
+        {
+          "line": 12,
+          "byte_start": 316,
+          "byte_end": 394,
+          "raw_sha256": "40d873f69d50970279b5ad5d2dce7b9887f7c0cf89726339e09b1f21d2f78a44"
+        },
+        {
+          "line": 13,
+          "byte_start": 394,
+          "byte_end": 521,
+          "raw_sha256": "ef57f7f1b668a8566f4e73138f8a963a44825c82b7d854828a73bc3b785a717a",
+          "kind": "unknown"
+        },
+        {
+          "line": 14,
+          "byte_start": 521,
+          "byte_end": 632,
+          "raw_sha256": "4e46b1e8ac9654dea5eae35a83d95e5561f508b0ca313d30cfd56e723cabacb9"
+        },
+        {
+          "line": 15,
+          "byte_start": 632,
+          "byte_end": 681,
+          "raw_sha256": "255f38408adb57e7b5147f0a8214f51aa7d4e6adb7596a89b1841e5d68cc328d",
+          "kind": "text",
+          "text_sha256": "24ef79d17539c9fc64a88d60595acae015b5cf751f707b4d2c2f606a16378be3"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/traininglevel/level_sandbox2_tr11_a.txt",
+      "file_sha256": "0f4f3170d74d8ce476521c0bcefc7b36b87666683524eaeffb7a044272e42aa0",
+      "lines": [
+        {
+          "line": 10,
+          "byte_start": 259,
+          "byte_end": 337,
+          "raw_sha256": "40d873f69d50970279b5ad5d2dce7b9887f7c0cf89726339e09b1f21d2f78a44"
+        },
+        {
+          "line": 11,
+          "byte_start": 337,
+          "byte_end": 464,
+          "raw_sha256": "104dd301ee738bee6849025621fedb8e9c8141da945c547f997e359e3a8b467e",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "charid",
+            "posx",
+            "posy",
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 12,
+          "byte_start": 464,
+          "byte_end": 545,
+          "raw_sha256": "83e862aae1064ea182b51098b30766c14a9176a56ba34fb592bdb1f694b1cd4f",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "startcardindex",
+            "startanchor",
+            "endtilex",
+            "endtiley"
+          ]
+        },
+        {
+          "line": 13,
+          "byte_start": 545,
+          "byte_end": 546,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/traininglevel/level_sandbox2_trbase.txt",
+      "file_sha256": "50a51863c4489436ecb76176104734184b1848ed885721b4a5ebdf26215c99b8",
+      "lines": [
+        {
+          "line": 23,
+          "byte_start": 1420,
+          "byte_end": 1498,
+          "raw_sha256": "c94180be602fc5f17166439a9c17d70670c68bfc0230080ceb33939217f4c393"
+        },
+        {
+          "line": 24,
+          "byte_start": 1498,
+          "byte_end": 1628,
+          "raw_sha256": "2ef69a4eb26cae8656879f0cd4239fe045e784c762f0738ed69d35eb490c6a50",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "charid",
+            "posx",
+            "posy",
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 25,
+          "byte_start": 1628,
+          "byte_end": 1788,
+          "raw_sha256": "79a22a711235dc827a9a6d8d1663403d10d49a7d9956e34a405fd7e0aff434cc",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "d61d07496d35c3f521c5e112edcf78154525d01a56e5871b78034ef31bb5647c",
+          "attribute_keys": [
+            "startcardindex",
+            "startanchor",
+            "endtilex",
+            "endtiley"
+          ]
+        },
+        {
+          "line": 26,
+          "byte_start": 1788,
+          "byte_end": 1789,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/traininglevel/level_sandbox2_trbase.txt",
+      "file_sha256": "50a51863c4489436ecb76176104734184b1848ed885721b4a5ebdf26215c99b8",
+      "lines": [
+        {
+          "line": 46,
+          "byte_start": 2886,
+          "byte_end": 2964,
+          "raw_sha256": "ed05575b4e5e77e73019756c0d15b3b532f9e85eb5153a47ed534e2e8b042a8a"
+        },
+        {
+          "line": 47,
+          "byte_start": 2964,
+          "byte_end": 3094,
+          "raw_sha256": "6ad7e1a00d9ae3fb90d6bde5b8f0eea298cc8f5a89aaf05b2e8a466ccd62c015",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "waitforsignal",
+            "charid",
+            "posx",
+            "posy",
+            "dialoghead",
+            "animstyle"
+          ]
+        },
+        {
+          "line": 48,
+          "byte_start": 3094,
+          "byte_end": 3176,
+          "raw_sha256": "0e2cf5110e42b7513eefa17a5de653c83b144e15a423b0161a640a90f4614aec",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "startcardindex",
+            "startanchor",
+            "endtilex",
+            "endtiley"
+          ]
+        },
+        {
+          "line": 49,
+          "byte_start": 3176,
+          "byte_end": 3204,
+          "raw_sha256": "02c7db41e38c40c97a8d71705677cc4950c01cb8775b9f683ab6111d4d64f71f"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/traininglevel/level_sandbox2_trbase.txt",
+      "file_sha256": "50a51863c4489436ecb76176104734184b1848ed885721b4a5ebdf26215c99b8",
+      "lines": [
+        {
+          "line": 62,
+          "byte_start": 4017,
+          "byte_end": 4095,
+          "raw_sha256": "dc23333f0b23dfe4d809e320692d26842c37ddb390b12ec3ecd41179cebeeba9"
+        },
+        {
+          "line": 63,
+          "byte_start": 4095,
+          "byte_end": 4381,
+          "raw_sha256": "751d87da3fa82f96f113007832e10eb6ce063a1bca40d71caffc9b3a7ed46f3e",
+          "kind": "unknown"
+        },
+        {
+          "line": 64,
+          "byte_start": 4381,
+          "byte_end": 4382,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/uiavg/guide_sandbox2_map_1.txt",
+      "file_sha256": "bf039d7636be0c84173d6613a9608c45a1d40aabd6b5d18083a4824afab10f31",
+      "lines": [
+        {
+          "line": 9,
+          "byte_start": 681,
+          "byte_end": 1005,
+          "raw_sha256": "e6623bceac85bbe7631b0f3260ce8eb5f35f91ba643cd3e32a83491d34c36cc4"
+        },
+        {
+          "line": 10,
+          "byte_start": 1005,
+          "byte_end": 1209,
+          "raw_sha256": "58a1365e87a7a805886e5ad022dd33795f516d46cbffa4d5fb9ff24d4a182dc0",
+          "kind": "unknown"
+        },
+        {
+          "line": 11,
+          "byte_start": 1209,
+          "byte_end": 1427,
+          "raw_sha256": "671f05c71016fd07d4969e2514ab75f0d8dbbfe86b1393efbe7c4813a1a24f55"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/mechanism_1_d.txt",
+      "file_sha256": "940e9217ba1c4cdc97ff1de05003dbba27a9d194e324496c580d34fe5e691b60",
+      "lines": [
+        {
+          "line": 23,
+          "byte_start": 1030,
+          "byte_end": 1031,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 24,
+          "byte_start": 1031,
+          "byte_end": 1090,
+          "raw_sha256": "f8e2b511144fd0ab9e612698752bdc02e2c2af268d6c513c2ad4a6e22af80369",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "target",
+            "waitforsignal"
+          ]
+        },
+        {
+          "line": 25,
+          "byte_start": 1090,
+          "byte_end": 1173,
+          "raw_sha256": "4c2103e3b0adc6f1cac259d82c4bac0594651c6998083be2d28df6a8e6b1f5b6",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 26,
+          "byte_start": 1173,
+          "byte_end": 1231,
+          "raw_sha256": "2b3e55330d866c4dbe8eb5f118bf0d5f492091b8573261aa36129c7ff7ed21d5",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 27,
+          "byte_start": 1231,
+          "byte_end": 1232,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/mechanism_1_f.txt",
+      "file_sha256": "0fa4770d34c069a093aa37245a0951166969d08b03ac80afd35db682fcb7b83a",
+      "lines": [
+        {
+          "line": 7,
+          "byte_start": 283,
+          "byte_end": 316,
+          "raw_sha256": "03b61fa56cb5761b70156b1d2973201d9b9aee66f180c22d58350f4920a1c65d"
+        },
+        {
+          "line": 8,
+          "byte_start": 316,
+          "byte_end": 411,
+          "raw_sha256": "07add4e3263ccc3cd5b92b1e2e3c971f057ae110a728deb980ecb1ed1e68f1f0",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight",
+            "waitforsignal"
+          ]
+        },
+        {
+          "line": 9,
+          "byte_start": 411,
+          "byte_end": 571,
+          "raw_sha256": "6c211fd3a8802466ca3d8eb909e3877aa43daad5a299bb96f64da2564b465850",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "startcardindex",
+            "endtilex",
+            "endtiley",
+            "dialogy",
+            "startanchor",
+            "endanchor",
+            "dialoghead"
+          ]
+        },
+        {
+          "line": 10,
+          "byte_start": 571,
+          "byte_end": 635,
+          "raw_sha256": "9bc567d2edff12344f70d9c8ab0f7f3d46915017b5e1b68549d69444e54cbaee",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 11,
+          "byte_start": 635,
+          "byte_end": 732,
+          "raw_sha256": "cf92a2d9aa49a8815db3353f7f3cd8b3b70b333208d20ece7db0018ec77890ae",
+          "kind": "text",
+          "rule": "text.tutorial-tail",
+          "text_sha256": "d869dc6f9bc81a78fbe36b553007669c35546892d6a48076fa51db3b436df267",
+          "attribute_keys": [
+            "protecttime"
+          ]
+        },
+        {
+          "line": 12,
+          "byte_start": 732,
+          "byte_end": 733,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/mechanism_4_g.txt",
+      "file_sha256": "30d59a37ac4499f412507fbad7eda6a8ea94132573be270ad1ca417a9266d31f",
+      "lines": [
+        {
+          "line": 21,
+          "byte_start": 1364,
+          "byte_end": 1382,
+          "raw_sha256": "ab9e7e9e5fcba08ff00a3e06bd6d878225f32cc39bdc59504ca1e52ad7990dad"
+        },
+        {
+          "line": 22,
+          "byte_start": 1382,
+          "byte_end": 1441,
+          "raw_sha256": "f8e2b511144fd0ab9e612698752bdc02e2c2af268d6c513c2ad4a6e22af80369",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "target",
+            "waitforsignal"
+          ]
+        },
+        {
+          "line": 23,
+          "byte_start": 1441,
+          "byte_end": 1524,
+          "raw_sha256": "4c2103e3b0adc6f1cac259d82c4bac0594651c6998083be2d28df6a8e6b1f5b6",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle",
+            "black"
+          ]
+        },
+        {
+          "line": 24,
+          "byte_start": 1524,
+          "byte_end": 1647,
+          "raw_sha256": "95f3ac14dd5b0d8fc8642c62172250d4316ab7da8b5d9eea030328f724652143",
+          "kind": "cue",
+          "rule": "cue.tutorial-continued",
+          "attribute_keys": [
+            "protecttime",
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 25,
+          "byte_start": 1647,
+          "byte_end": 1679,
+          "raw_sha256": "a70d5abfecfe933d9c2ccea5cb0c27a068cc72127a8faa5b8f19b729f6dc6ec6"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_28_f.txt",
+      "file_sha256": "322e2d788d6e7790da1227ad7add00cd437ae27d8a77762229649ae18e157eb6",
+      "lines": [
+        {
+          "line": 14,
+          "byte_start": 583,
+          "byte_end": 584,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 15,
+          "byte_start": 584,
+          "byte_end": 701,
+          "raw_sha256": "40ced591abf76b0cce670f7c53075659b3ef78555b434f61d4bbf3e936c57eb3",
+          "kind": "unknown"
+        },
+        {
+          "line": 16,
+          "byte_start": 701,
+          "byte_end": 702,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/tutorial/training/training_3.txt",
+      "file_sha256": "14ce8ee78ed2a466ee3441e1c2b3b52989ef29ba08f1455029a3fc8b99b4a25e",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 61,
+          "byte_end": 62,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3,
+          "byte_start": 62,
+          "byte_end": 134,
+          "raw_sha256": "9b5334f167f496146d05d243ceef2c5e1bb3cfb7e67484615ab71825af173c9d",
+          "kind": "cue",
+          "rule": "cue.popupdialog-continued",
+          "attribute_keys": [
+            "focusx",
+            "focusy",
+            "focuswidth",
+            "focusheight"
+          ]
+        },
+        {
+          "line": 4,
+          "byte_start": 134,
+          "byte_end": 202,
+          "raw_sha256": "7ff0f36dbe30e062668ae9755012f806564d74495e37367dc7386b5e4050d1f1",
+          "kind": "cue",
+          "rule": "cue.popupdialog-continued",
+          "attribute_keys": [
+            "animstyle",
+            "focusstyle"
+          ]
+        },
+        {
+          "line": 5,
+          "byte_start": 202,
+          "byte_end": 275,
+          "raw_sha256": "38ee960e83e0480441fe18c20890d4cd5cfcf9cc7bd7e46c9221b947080943a0",
+          "kind": "cue",
+          "rule": "cue.popupdialog-continued",
+          "attribute_keys": [
+            "dialoghead",
+            "dialogx",
+            "dialogy"
+          ]
+        },
+        {
+          "line": 6,
+          "byte_start": 275,
+          "byte_end": 407,
+          "raw_sha256": "39b18c9b84d1744b9b78c143927a951ae5d29db79163b9d13badee3137b0f40d",
+          "kind": "text",
+          "text_sha256": "839988b2b89a34afe8c626fa4cc7de4aab6f36cfd775ddb45d0d792b3c3eb74c"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/rogue/month_chat_rogue_1_4/month_chat_rogue_1_4_3.txt",
+      "file_sha256": "5160bc469792c702636b9c74cdc74d2a1b830bef2b9495b63024f1ba4a820e3f",
+      "lines": [
+        {
+          "line": 6,
+          "byte_start": 324,
+          "byte_end": 456,
+          "raw_sha256": "112382968d1647078157dde3d52b696d05a48419b55bf26fcacffc29a0811bd8",
+          "kind": "text",
+          "text_sha256": "90a835738f720c5494c80cb936d711f045993028029e48a84b4ac25764d0c4e0",
+          "attributes": {
+            "head": "char_260_durnar",
+            "delay": "1"
+          }
+        },
+        {
+          "line": 7,
+          "byte_start": 456,
+          "byte_end": 601,
+          "raw_sha256": "fcf1c8571774a0123a7a306e46bc1f1f72e23289f95f26a99ae2c6e045372789",
+          "kind": "text",
+          "text_sha256": "7f3f2634ae816c565b8c864c759852e33f326268827ab8936a374adccd1fd3f0",
+          "attributes": {
+            "head": "char_260_durnar",
+            "delay": "1"
+          }
+        },
+        {
+          "line": 8,
+          "byte_start": 601,
+          "byte_end": 700,
+          "raw_sha256": "1ffc5689a2c38eb0681c72009fa8b4dc92bb978f2ee0193ffd467220b70f002f",
+          "kind": "text",
+          "text_sha256": "cf2a5e1e4c478f996fe996b547a6f4cae57062176396476c7e6297086b90515a",
+          "attributes": {
+            "head": "char_260_durnar",
+            "delay": "1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act29side/chat_1.txt",
+      "file_sha256": "c341af7b4c437275ccae7ed2e5092cc442aba95609956a2ca95ff8cc033724c2",
+      "lines": [
+        {
+          "line": 4,
+          "byte_start": 204,
+          "byte_end": 330,
+          "raw_sha256": "3d49a341279ca23297aec57245b31072f1480c4ff9923f9eda0408cb2dcfbb64",
+          "kind": "text",
+          "text_sha256": "64867f4376d4437492e9a9d6cf8b45cacb191c937fe969ad378197e8d7d1d16f",
+          "attributes": {}
+        },
+        {
+          "line": 5,
+          "byte_start": 330,
+          "byte_end": 331,
+          "raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "kind": "blank",
+          "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "attributes": {}
+        },
+        {
+          "line": 6,
+          "byte_start": 331,
+          "byte_end": 430,
+          "raw_sha256": "d18e1f1ef1e0ff21583d2a4470b591cdef3e2771b53b1198dc6d5a71e49a33e5",
+          "kind": "text",
+          "text_sha256": "aef0c35ddfc9799c206aac001c4af6a16a81e1c939f3f197ecde0d4e843e293d",
+          "attributes": {
+            "delay": "1.5",
+            "style": "ask"
+          }
+        },
+        {
+          "line": 7,
+          "byte_start": 430,
+          "byte_end": 557,
+          "raw_sha256": "5d642b7edafcfebccc68a29ebaf142196d4bdd6da0d5965c20d3da32bb68f22b",
+          "kind": "text",
+          "text_sha256": "f149cb2b142d58d4b5854c56faa936d83498de719290ae9b0648314607a403c0",
+          "attributes": {
+            "delay": "1",
+            "style": "answer"
+          }
+        },
+        {
+          "line": 8,
+          "byte_start": 557,
+          "byte_end": 780,
+          "raw_sha256": "60e2f7e48960e191fd2b1ab2958668ffd0fa8aef91af3d8960394b6fb401b5a9",
+          "kind": "text",
+          "text_sha256": "0fdbfee0c6c9683b3f09cc588f0ba75e5edb21c34bf979d8cbbe67ccaf793757",
+          "attributes": {
+            "delay": "1",
+            "style": "answer"
+          }
+        },
+        {
+          "line": 9,
+          "byte_start": 780,
+          "byte_end": 1028,
+          "raw_sha256": "30430a426efb176fb00cbecd135bad26228affea4b2bac963dcb13d4b3efcf73",
+          "kind": "text",
+          "text_sha256": "aee61cc8a9eb9ec82330ca98dd1cffca6b023a97cc160889f1c60919a048e7a2",
+          "attributes": {
+            "style": "next"
+          }
+        },
+        {
+          "line": 10,
+          "byte_start": 1028,
+          "byte_end": 1041,
+          "raw_sha256": "d4f27c034384687ed969a8bbfaa750dd58e72e132d1d7d2552914e3100534133",
+          "kind": "unknown",
+          "text_sha256": "3c80089106eed9845e0ab6914ff48196c35879f8b193a068df7da26aaab0f52f",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act29side/chat_3.txt",
+      "file_sha256": "862c5ec1ae3898a3c4a7d4dfae279e404032c5f2c7683f0fc67ff2bdc218a80e",
+      "lines": [
+        {
+          "line": 24,
+          "byte_start": 1630,
+          "byte_end": 1803,
+          "raw_sha256": "7e7ab71debbdcfd5d1e6e3200b1450ebf07bff7c7477d3ec475901e60d99dfa4",
+          "kind": "text",
+          "text_sha256": "998d87d0229506c5cd3233aa2f9abee0d906df53715885ce6b0b9dda88cbda24",
+          "attributes": {
+            "delay": "1",
+            "style": "ask"
+          }
+        },
+        {
+          "line": 25,
+          "byte_start": 1803,
+          "byte_end": 1876,
+          "raw_sha256": "e6fc9aa57bcc86c06b01ff8ca8dc9c360ca14694df1b76faefeaeef340dc89b0",
+          "kind": "text",
+          "text_sha256": "5a8699bd6f7227183316a10d070925f55070f113c036645d3497b7af1d04c817",
+          "attributes": {
+            "delay": "1",
+            "style": "answer"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act29side/chat_4.txt",
+      "file_sha256": "da43635c705fbc78b293fcb7794c2df7a4f7a6b821ebe2c815b1be1edd746c7e",
+      "lines": [
+        {
+          "line": 20,
+          "byte_start": 1383,
+          "byte_end": 1396,
+          "raw_sha256": "d4f27c034384687ed969a8bbfaa750dd58e72e132d1d7d2552914e3100534133",
+          "kind": "unknown",
+          "text_sha256": "3c80089106eed9845e0ab6914ff48196c35879f8b193a068df7da26aaab0f52f",
+          "attributes": {}
+        },
+        {
+          "line": 21,
+          "byte_start": 1396,
+          "byte_end": 1696,
+          "raw_sha256": "9c304d4bc4148a4694d42136ea89695444c5a91c3e709af781114ff31dfdc982",
+          "kind": "text",
+          "text_sha256": "9a833258f6cd3cbcb9355f1adbe06a2131834b76369f75e53d09a01e46c8437b",
+          "attributes": {
+            "style": "next"
+          }
+        },
+        {
+          "line": 22,
+          "byte_start": 1696,
+          "byte_end": 1709,
+          "raw_sha256": "d4f27c034384687ed969a8bbfaa750dd58e72e132d1d7d2552914e3100534133",
+          "kind": "unknown",
+          "text_sha256": "3c80089106eed9845e0ab6914ff48196c35879f8b193a068df7da26aaab0f52f",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act29side/chat_1.txt",
+      "file_sha256": "c341af7b4c437275ccae7ed2e5092cc442aba95609956a2ca95ff8cc033724c2",
+      "lines": [
+        {
+          "line": 25,
+          "byte_start": 2122,
+          "byte_end": 2429,
+          "raw_sha256": "327a8e78e2be60f0a2c1177202162b0a799b7e8f141fd88b68d743821ab6c22f",
+          "kind": "text",
+          "text_sha256": "26cb89555389633f22bbc471eb55762caa6c031cde0ea059d34118acbdf48588",
+          "attributes": {
+            "style": "submit"
+          }
+        },
+        {
+          "line": 26,
+          "byte_start": 2429,
+          "byte_end": 2514,
+          "raw_sha256": "218560b4a6742df19fad6ed2bf689039f767c0ae8f7ac8c7a7cee4283b1152c3",
+          "kind": "text",
+          "text_sha256": "851b13af41e08c92e7689729b8aea73c79f9ec34e6f7165a91b1b900312720c8",
+          "attributes": {}
+        },
+        {
+          "line": 27,
+          "byte_start": 2514,
+          "byte_end": 2537,
+          "raw_sha256": "8f20896e62e20292452d442f026a9c699bb1695d5de8b0a045dce099db3d3e8d",
+          "kind": "unknown",
+          "text_sha256": "84471bb149cb766350604e05a344c6176be9b9f33b59f6912c18306b9b6fe670",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act21side/task/text_agenir_1_2_1.txt",
+      "file_sha256": "8ba96cf31080945be09022ca9c24d85cabd7a5c1bf0258d14a5747a0a659e0c1",
+      "lines": [
+        {
+          "line": 3,
+          "byte_start": 121,
+          "byte_end": 179,
+          "raw_sha256": "4675fe1dc5b1204b763a36365682bc6b827e9e60c92d4e76a58da9f4154021c4",
+          "kind": "text",
+          "text_sha256": "54c5923aea6dd7c6cf36a7cc86531b3074fea2d4a4359ef0a5353c5a8810d608",
+          "attributes": {
+            "head": "npc_694_1",
+            "delay": "1",
+            "style": "other"
+          }
+        },
+        {
+          "line": 4,
+          "byte_start": 179,
+          "byte_end": 299,
+          "raw_sha256": "1e095d2177aef0c44dc3a0485aca855f6c76a77f3b2597a67a03c7088e13188d",
+          "kind": "text",
+          "text_sha256": "66d2afa7ed343ea75952b07fddb6510f3a5766558f21e022b045bf999fab972b",
+          "attributes": {
+            "delay": "1"
+          }
+        },
+        {
+          "line": 5,
+          "byte_start": 299,
+          "byte_end": 405,
+          "raw_sha256": "9fb1620cd61f1db36909d845d94611f3f1b398a4d4492b606dfd9eb9496690f4",
+          "kind": "text",
+          "text_sha256": "fa47683475fc24eebedb3f4a30d4098696c31f28a375e31ad7e2b38cdf2e8c4a",
+          "attributes": {
+            "head": "npc_694_1",
+            "delay": "1",
+            "style": "other"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/obt/sandboxperm/sandbox_2/battleavg/dialog_sandbox2_branch3_1_ed.txt",
+      "file_sha256": "871b904518db4ac78e324ad8848bb42c948106fc4e28393968f3bd88fdc11d63",
+      "lines": [
+        {
+          "line": 8,
+          "byte_start": 578,
+          "byte_end": 661,
+          "raw_sha256": "dd09eadb96729fde6189f4d14394667c1bbc9e01d2b86a834b9cfe17d785b68f",
+          "kind": "dialogue"
+        },
+        {
+          "line": 9,
+          "byte_start": 661,
+          "byte_end": 721,
+          "raw_sha256": "036a1766db91518c9ebcc26653b19df22eb827e89c15ae26bf0830ead85b561d",
+          "kind": "text",
+          "text_sha256": "96f2133f4e83c67e6472e297b928664640011f47f7f90f6b38cc4231b7cea311",
+          "attributes": {}
+        },
+        {
+          "line": 10,
+          "byte_start": 721,
+          "byte_end": 829,
+          "raw_sha256": "e26c483e4bbd6beb53dfcf9662e3021735208f2fc211e927e8993448640ea32c",
+          "kind": "text",
+          "text_sha256": "3ffd4ad06144bd1768c8e71ec400cebe6004d7994b95a36b4da11603186c52fb",
+          "attributes": {}
+        },
+        {
+          "line": 11,
+          "byte_start": 829,
+          "byte_end": 941,
+          "raw_sha256": "0c901f1fa596a11eb5bda5d62051d831688a2295683d84edaa9313102102dea7",
+          "kind": "dialogue"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act18mini/level_act18mini_st04.txt",
+      "file_sha256": "c70e69a4770709cb9ba78be9f4a8bc1399e7a7820323255afa450adfcc7b6f88",
+      "lines": [
+        {
+          "line": 170,
+          "byte_start": 11668,
+          "byte_end": 11685,
+          "raw_sha256": "9dea1145592958fe68b2467fdadabcaafc9601110db1304fbf7546df7b0ea596",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "1"
+          }
+        },
+        {
+          "line": 171,
+          "byte_start": 11685,
+          "byte_end": 11862,
+          "raw_sha256": "8e69fe712fa3d9a828492431315927168875f4dc8bd546dc420e86e31e7a1330",
+          "kind": "text",
+          "text_sha256": "ae4a9e3bcb247de8639485173dd37c5abf46a4f1d2855fd0ce1af6599ddc5234",
+          "attributes": {
+            "id": "at1",
+            "name": "group_location_stamp",
+            "style": "avg_both",
+            "pos": "-400,-200",
+            "block": "false"
+          }
+        },
+        {
+          "line": 172,
+          "byte_start": 11862,
+          "byte_end": 11878,
+          "raw_sha256": "1b61d02c88ddf5427a065347d5970aa9aa423810deb99c7e25a8078995eb4886",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act37side/level_act37side_st01.txt",
+      "file_sha256": "a75661afb1ecef42a2aee1f0b4e9185db5a157c780e8ddbbb941922d324398d0",
+      "lines": [
+        {
+          "line": 223,
+          "byte_start": 12905,
+          "byte_end": 13046,
+          "raw_sha256": "470f8e7757798361f00978a00fb448628237640a6881de447dfffd7e9f1c240e",
+          "kind": "text",
+          "text_sha256": "112c09bbde57f7df2ee2285f3d5930064b3905dfa51310ed9cca16ee07545f85",
+          "attributes": {
+            "id": "at1",
+            "name": "group_location_stamp",
+            "style": "avg_only_heavy",
+            "pos": "-400,-200",
+            "block": "false"
+          }
+        },
+        {
+          "line": 224,
+          "byte_start": 13046,
+          "byte_end": 13062,
+          "raw_sha256": "1b61d02c88ddf5427a065347d5970aa9aa423810deb99c7e25a8078995eb4886",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act38side/level_act38side_st01.txt",
+      "file_sha256": "a6d2a9ecaef32012cdc770c88ebe52da3eed6b9ebe92ec243ffe6941646b5613",
+      "lines": [
+        {
+          "line": 14,
+          "byte_start": 645,
+          "byte_end": 795,
+          "raw_sha256": "2f8ed2d526b928ad3e70fd2ad3bbeee31315be11b0b4ad7b328dc17fdf780e32",
+          "kind": "text",
+          "text_sha256": "372a19f567a4a1685562ca186ec4464817d180ddc992d6bc098a0bb7a843b353",
+          "attributes": {
+            "id": "at1",
+            "name": "group_location_stamp",
+            "style": "avg_only_medium",
+            "pos": "-400,-100",
+            "block": "false"
+          }
+        },
+        {
+          "line": 15,
+          "byte_start": 795,
+          "byte_end": 811,
+          "raw_sha256": "1b61d02c88ddf5427a065347d5970aa9aa423810deb99c7e25a8078995eb4886",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "3"
+          }
+        },
+        {
+          "line": 661,
+          "byte_start": 43611,
+          "byte_end": 43762,
+          "raw_sha256": "5d601b4fe2fb6dc5eb20e50c2d6010c6c9c486f1cc099deda87adeffe29dd572",
+          "kind": "text",
+          "text_sha256": "590838d912223dde129cf099574825da10f68d6dbc5c887fc0904eb18ba0b63b",
+          "attributes": {
+            "id": "at1",
+            "name": "group_location_stamp",
+            "style": "avg_only_medium",
+            "pos": "-400,-180",
+            "block": "false"
+          }
+        },
+        {
+          "line": 662,
+          "byte_start": 43762,
+          "byte_end": 43778,
+          "raw_sha256": "1b61d02c88ddf5427a065347d5970aa9aa423810deb99c7e25a8078995eb4886",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act37side/level_act37side_02_beg.txt",
+      "file_sha256": "261afc31f739400ef456523376aa27d90726158ce574b4c0003ede3beeae69f3",
+      "lines": [
+        {
+          "line": 29,
+          "byte_start": 1561,
+          "byte_end": 1739,
+          "raw_sha256": "4c537055190ed1e0e69d2f0f483a01a4f7f5944313be5b65ba4193bf918826d9",
+          "kind": "text",
+          "text_sha256": "704c1f915b98411b9c5dd9ec77d9df061ff2b1ef5cdfc7fd3f964aa9b75ceee5",
+          "attributes": {
+            "id": "at1",
+            "name": "group_location_stamp",
+            "style": "avg_both",
+            "pos": "-400,-200",
+            "block": "false"
+          }
+        },
+        {
+          "line": 30,
+          "byte_start": 1739,
+          "byte_end": 1755,
+          "raw_sha256": "1b61d02c88ddf5427a065347d5970aa9aa423810deb99c7e25a8078995eb4886",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "3"
+          }
+        },
+        {
+          "line": 31,
+          "byte_start": 1755,
+          "byte_end": 1771,
+          "raw_sha256": "3f36903b147d2aa39817ad863958523e8ab5774a6d219fba8309215b59fdcff3",
+          "kind": "unknown",
+          "text_sha256": "7932a8f7d248951d610354d47fa0fdeb6a7089968ddd90451d1e0c73f2d022c4",
+          "attributes": {}
+        },
+        {
+          "line": 32,
+          "byte_start": 1771,
+          "byte_end": 1787,
+          "raw_sha256": "a982e8b821d05abe381a9159a9f17b7a38332ccfb5d16412773f8c8ede58fe8b",
+          "kind": "folded",
+          "text_sha256": "efc755266c5b0226f97426170ce81b839e510a361bb19c78094f2b9612ece712",
+          "attributes": {
+            "time": "1"
+          }
+        },
+        {
+          "line": 33,
+          "byte_start": 1787,
+          "byte_end": 1900,
+          "raw_sha256": "d95f3b3b20ea412f4ef7fbb052cb329f6a71237d441af2cb560237c317c1418f",
+          "kind": "choice"
+        },
+        {
+          "line": 34,
+          "byte_start": 1900,
+          "byte_end": 1930,
+          "raw_sha256": "ebb4808b1efe8f8fad8b100ec2083c8dc20475d3db949cf95ac5f250b3015ef4",
+          "kind": "condition"
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/a001/level_a001_01_beg.txt",
+      "file_sha256": "32ea4c07a57dab56a5ac29f5c3bd2e89fe5099ee08c676a3e69daec69e2f2443",
+      "lines": [
+        {
+          "line": 2,
+          "byte_start": 88,
+          "byte_end": 97,
+          "raw_sha256": "93d9a2502bd4b3190152749940f32d15afc058b99bbf81fa3ab9695f26512a3d",
+          "kind": "folded",
+          "text_sha256": "4f4802745e05eb28610edf39a53985a669dcf38fe32760b22a32b57a6d3f51b6",
+          "attributes": {}
+        },
+        {
+          "line": 48,
+          "byte_start": 2106,
+          "byte_end": 2127,
+          "raw_sha256": "629c792ff801c1b39d034920f1a822abfab131d6402af94382145c4f12bbee94",
+          "kind": "folded",
+          "text_sha256": "4f4802745e05eb28610edf39a53985a669dcf38fe32760b22a32b57a6d3f51b6",
+          "attributes": {
+            "fadetime": "0"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act6d5/level_act6d5_st01.txt",
+      "file_sha256": "6d29f886e6fa4cbe163f5d39b5b9d4011235330e4cd38e3982b44298680e430b",
+      "lines": [
+        {
+          "line": 6,
+          "byte_start": 130,
+          "byte_end": 162,
+          "raw_sha256": "33c4afb169fc40f13a78e3da4a50198dd04e7f352617cf161d70c0cd49c43a66",
+          "kind": "folded",
+          "text_sha256": "4f4802745e05eb28610edf39a53985a669dcf38fe32760b22a32b57a6d3f51b6",
+          "attributes": {
+            "fadetime": "2",
+            "block": "true"
+          }
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act12mini/level_act12mini_st07.txt",
+      "file_sha256": "c8db2332bd176e53ca31cc33455976df50c61414866d168c6c82c14b8053eaf4",
+      "lines": [
+        {
+          "line": 307,
+          "byte_start": 22872,
+          "byte_end": 22892,
+          "raw_sha256": "a2bbb5dfb36251a0b7317d997781a309e3d66993b217556d82ad8d8a09d13eab",
+          "kind": "unknown",
+          "text_sha256": "53a3bc5c783fbdddeb861665831f1fa7f379a38d84a126cdc4a48dbd03dafda9",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/act17d7/act17d7_01a.txt",
+      "file_sha256": "ecb0dcdae3315714f66c0106f2889fab0c8efb4c991debbad70a66ee374676c9",
+      "lines": [
+        {
+          "line": 11,
+          "byte_start": 546,
+          "byte_end": 677,
+          "raw_sha256": "7d0aa6141e19413075899c71dfdd495a23634e1db96b9de1ccf1e500b8dd7f2f",
+          "kind": "cue",
+          "rule": "cue.popupdialog-continued"
+        },
+        {
+          "line": 12,
+          "byte_start": 677,
+          "byte_end": 717,
+          "raw_sha256": "bc5446f45af3b50ca8687e2701555945db4649ace3982a6f60af02d446efe4a6",
+          "kind": "text",
+          "text_sha256": "ea2a26fdb8dc98a976ed6f6dcb93d706fa5e82276d24b21a13d6d541167e44f2",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "path": "zh_CN/gamedata/story/activities/avg_segment_report.txt",
+      "file_sha256": "2862ac69039fbd421762e4c5bba050b5652e37a16b5fe8f81c9fde5ed49de2a7",
+      "lines": [
+        {
+          "line": 142,
+          "byte_start": 4113,
+          "byte_end": 4135,
+          "raw_sha256": "7ed8d9e5b240cc73be84860a1a71e3b812b155ed508c06d91e946a70f634e8d4",
+          "kind": "unknown",
+          "text_sha256": "2ba3afcef52cf0f1860385c85d1edae78fb8395187c92cd9fda2798043908998",
+          "attributes": {}
+        },
+        {
+          "line": 263,
+          "byte_start": 7530,
+          "byte_end": 7619,
+          "raw_sha256": "dedf4b63526933995c447d447e7885270c31d4c2b572154ca612e09364d71638",
+          "kind": "unknown",
+          "text_sha256": "d9ed841b6e515446c3ea66ee5735c067000acac5d594d47213d4154b5b048f53",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

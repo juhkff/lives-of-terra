@@ -47,13 +47,27 @@ PYTHONPATH=pipeline python3 -m lot.compact_corpus audit \
 
 当前规则从固定原文独立调查并冻结真实预期后，仅扩展以下形式：
 
-- `charslot` 仅接受大小写不敏感的 `slot/name/focus/duration` 四键，完整标签作资源 cue，四键原值全部可见。裸标签、空 name 或复合 focus 也不提供清空/退场名单或人物身份。动作、位置、效果、疑似拼写错误等其余参数继续 unknown；资源名中的内部和尾随空格不修复。
+- `Charslot` 的基础形式保留 `slot/name/focus/duration`。完整标签也可带已验证的 `posfrom/posto`、`afrom/ato`、`bstart/bend` 成对字段及单个 `block` 或 `isblock` 裸布尔值。坐标须为引号内的二维十进制。其余两对字段的值须落在 0 到 1 之间。资源与属性保留原始拼写和空格。
+- `PlaySound`、`StopSound` 接受已核实的带引号频道和相应的音效属性。`CharacterAction` 按动作类型检查所需字段。全部通过扩展规则的标签均以演出提示展示所有属性，规则要求整行没有尾随内容。
 - `Subtitle` 非空且带引号的 `text` 逐字作为正文，不解析富文本，也不根据邻行赋予署名。`hidelog=true`、`duration=0` 不授权删正文；空 text 与无 text 仅作演出 cue，不杜撰关闭/清除含义。支持的键为 `text/x/y/alignment/size/delay/width/multi/duration/hidelog/block/fadetime/afrom/ato`，全部原属性保留。
-- 属性转义不解码；反斜杠、重复键、尾随正文、畸形标签或陌生键均保留整行并告警。上述操作没有新增折叠规则，没有执行剧情分支。
+- 槽位和字幕遇到属性反斜杠、重复键、尾随正文、畸形标签或陌生键时，保留整行并告警。正文指令的独立规则见下节。
 
 开发期转换标识保持 `compact-sample-v1`，规则变化由代码 SHA256 追踪。审计核对标识与具体代码哈希；同为 v1 也不能用不同代码基准的产物冒充当前结果。历史目录应配合保存的旧处理代码检查，不能只改历史清单版本冒充新产物。节点服务启动时缓存小样本，现有在线实例保持原缓存；重新启动后才采用新处理基准，旧人工修订需重新确认适用性。
 
 `baseline-code/`、`prior-code/` 等旧代码目录只是本地验收快照，正常转换、节点服务和普通回归测试不会自动扫描、加载或切换到这些目录；仅在显式指定旧模块进行历史回放时读取。代码哈希用于比较基准，不会据此自动寻找旧实现。清理旧代码快照不会改变当前功能，但会失去相应的本地回放材料；源码历史与临时材料的保留方式见 [开发流程](development.md#5-决策与文档维护)。
+
+## 正文指令核对
+
+- `multiline` 采用同行尾随文字。若本行有带引号的非空 `name`，它就是本行的原始显示名。无 `name` 的尾文归为无署名文字。实见的 `end=true` 和裸正数 `delay` 保留为属性，空标签或陌生格式留待核对。
+- 规范 `PopupDialog` 和 `Tutorial` 的同行尾文归为无署名文字，头像键保留为资源属性。遇到跨行属性，从已识别的指令首行开始，最多核对四个物理行。设置行转为演出提示，每行保留自身属性。结束括号后有文字时，逐字显示其尾文。纯续行符后紧接的普通正文保留自己的物理行和证据地址。重复键、缺少闭合和续行后空白等形态保留原文并在指令首行告警。
+- `Dialog`、`Narration` 和 `AnimText` 只提取已核实属性组合后的尾文。前后空格和富文本保留。头像、名称和其他资源字段仍是字面属性，提取的尾文无署名。
+- 规范 `Sticker` 标签中带引号的非空 `text` 逐字显示，富文本标记及字面 `\n`、`\t` 序列保持原样。其它反斜杠序列、重复键、陌生字段和无正文形式保留整行并告警。两个已知辅助报告的统计例子沿用原规则。
+
+全库逐行回归对照独立语法识别结果和 2,385 条原文尾文的冻结摘要，同时核对普通正文、未知行与告警，以及已折叠或只作演出提示的行有无尾随内容。样本记录固定原文的行号、字节位置和字面内容摘要。见 [首轮正文难例](../tests/fixtures/story_text_gold.json) 和 [跨行及尾文难例](../tests/fixtures/story_followup_gold.json)。
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=pipeline python3 -m unittest discover -s tests -p 'test_story_text_coverage.py' -v
+```
 
 ## 难例与校正适用性
 
@@ -69,8 +83,14 @@ PYTHONPATH=pipeline python3 -m lot.compact_corpus audit \
 
 旧版体检与底稿位于忽略目录 `data/derived/corpus-conversion-2026-12-04/`，235 项回归、旧版全量审计与重复验收见 [初版任务记录](plans/completed/2026-12-04-corpus-conversion.md)。
 
-最近一次全量验收位于 `data/derived/playback-rules-2026-12-04/`：`full/` 保留当时标识和代码基准，`full-acceptance.json` 记录全量审计；`migration.json`、`changes.jsonl` 保存前后对照，`reproducibility.json` 证明两次生成共 5,899 文件逐字节一致、原文库未变；`correction-migration.json` 为隔离校正迁移验证，`baseline-code/` 保存此前代码。该轮 244 项回归通过，具体耗时与限制见 [演出语法验收](plans/completed/2026-12-04-playback-rules.md)。
+历史演出规则验收位于 `data/derived/playback-rules-2026-12-04/`。`full/` 保留当时标识和代码基准，`full-acceptance.json` 记录全量审计，`migration.json`、`changes.jsonl` 保存前后对照。`reproducibility.json` 记录两次生成共 5,899 文件逐字节一致及原文库哈希。`correction-migration.json` 为隔离校正迁移验证，`baseline-code/` 保存此前代码。该轮 244 项回归通过，具体耗时与限制见 [演出语法验收](plans/completed/2026-12-04-playback-rules.md)。
 
-编号修正另见 [开发期转换编号](plans/completed/2026-12-04-conversion-version.md)，产物单独保存于 `data/derived/conversion-v1-2026-12-04/`。其中 `prior-code/` 保留编号修正前的代码，供上述历史全量产物核对；恢复 v1 后全套 244 项通过，22 文件样本审计及重复生成通过，逐篇内容除版本字段外不变。本轮未重新全量导出，不将历史全量清单改写为当前基准。
+编号修正的产物单独保存于 `data/derived/conversion-v1-2026-12-04/`。其中 `prior-code/` 保留编号修正前的代码，供上述历史全量产物核对。该阶段恢复 v1 后全套 244 项通过，22 文件样本审计及重复生成通过，逐篇内容只更新了版本字段。详见 [开发期转换编号](plans/completed/2026-12-04-conversion-version.md)。
 
-审计独立检查字节哈希、物理行、片段覆盖与对白全文，并重建问题清单与汇总；语法分类明确复用单行转换规则，不冒称独立语义验证。
+首轮全量正文核对位于 `data/derived/story-text-coverage-2026-12-07/`。`full/` 是当时的 v1 自动底稿，`baseline/` 来自旧提交 `13d4c9c`。逐行对照确认从未知行中提取出 7,776 条正文。
+
+跨行教程与尾文复核位于 `data/derived/story-followups-2026-12-07/`。该处的 `remaining-review.json` 列出 9 组异常跨行教程及首行地址。
+
+当前全量底稿位于 `data/derived/playback-endpoint-2026-12-07/full/`。该目录的 `issues.jsonl` 可按来源、指令和原因检索 31,631 条待核行。同级的 `remaining-playback.jsonl` 提供本轮四类指令的 2,146 条待核地址及尾随内容提示。
+
+审计独立检查字节哈希、物理行、片段覆盖与对白全文，并重建问题清单与汇总。审计复用转换器的语法分类，另由全库回归检查独立语法和冻结摘要。

@@ -1,0 +1,44 @@
+{
+  "person_id": "person_48ccd5564a4c47feb43994ab349f9d4d",
+  "sentences": [
+    {
+      "sentence_id": "w-01",
+      "text": "罗德岛的履历把 W 记为萨卡兹雇佣兵领袖，并登记了她的新名字维什戴尔。",
+      "claim": "客观履历记载 W 的身份及更名。",
+      "kind": "档案记载",
+      "evidence": [{"file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374", "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText", "parser_version": "json-pointer-v1"}]
+    },
+    {
+      "sentence_id": "w-02",
+      "text": "履历记载，伦蒂尼姆战争期间，她与罗德岛的特别行动队合作，多次阻碍军事委员会的行动。",
+      "claim": "档案将合作与阻碍行动明确限定在伦蒂尼姆战争期间。",
+      "kind": "档案记载",
+      "evidence": [{"file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374", "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText", "parser_version": "json-pointer-v1"}]
+    },
+    {
+      "sentence_id": "w-03",
+      "text": "特蕾西娅在与 W 的对话中，将维什戴尔这个名字送给了她。",
+      "claim": "特蕾西娅先说要送出名字，随后说出维什戴尔，档案也记载 W 使用了这个新名字。",
+      "kind": "剧情对白",
+      "evidence": [
+        {"file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933", "line_start": 283, "line_end": 294},
+        {"file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374", "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText", "parser_version": "json-pointer-v1"}
+      ]
+    },
+    {
+      "sentence_id": "w-04",
+      "text": "听完特蕾西娅的话，她笑着念了两遍自己的新名字。",
+      "claim": "剧情署名归属支持她是复述新名字的人。",
+      "kind": "人物自述",
+      "evidence": [{"file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933", "line_start": 312, "line_end": 316}],
+      "mentions": [{"file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933", "line": 316}]
+    },
+    {
+      "sentence_id": "w-05",
+      "text": "罗德岛的临床档案记录了她的检查结果，并确认她患有矿石病。",
+      "claim": "临床诊断依据检查结果确认感染。",
+      "kind": "档案记载",
+      "evidence": [{"file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374", "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/3/stories/0/storyText", "parser_version": "json-pointer-v1"}]
+    }
+  ]
+}

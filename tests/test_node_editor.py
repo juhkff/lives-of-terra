@@ -5,10 +5,11 @@ import http.client
 import json
 import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import test_compact_samples as fixtures
-from lot import corrections, node_editor
+import test_person_mapping as people
+from lot import corrections, node_editor, person_mapping
 
 
 class NodeEditorTests(unittest.TestCase):
@@ -115,8 +116,8 @@ class NodeEditorTests(unittest.TestCase):
         self.assertEqual(state["changes"]["review"], "needs_review")
         self.assertTrue(any("需要复核" in notice for notice in result["notices"]))
 
-    def start_http(self):
-        server = node_editor.make_server(self.service, 0)
+    def start_http(self, *, scene=None):
+        server = node_editor.make_server(self.service, 0, scene=scene)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         def cleanup():
@@ -159,6 +160,88 @@ class NodeEditorTests(unittest.TestCase):
         self.assertEqual(failed, 500)
         self.assertIn("无法保存", json.loads(payload)["message"])
         self.assertEqual(self.db.read_bytes(), self.before)
+
+    def test_scene_http_routes_share_the_protected_write_boundary(self):
+        scene = Mock()
+        scene.list_items.return_value = {"configured": True, "items": []}
+        scene.detail.return_value = {"status": "pending"}
+        scene.change.return_value = {"status": "accepted"}
+        server = self.start_http(scene=scene)
+        path = "/api/scene-review/result_1/3"
+        self.assertEqual(json.loads(self.http(server, "GET", "/api/scene-review")[1]),
+                         {"configured": True, "items": []})
+        self.assertEqual(json.loads(self.http(server, "GET", path)[1]), {"status": "pending"})
+        scene.detail.assert_called_once_with("result_1", 3)
+        body = json.dumps({"action": "assign"}).encode()
+        safe = {"Content-Type": "application/json", "X-CSRF-Token": self.service.token}
+        self.assertEqual(self.http(server, "POST", path, body)[0], 403)
+        self.assertEqual(self.http(server, "POST", path, body, {**safe, "Origin": "http://other.example"})[0], 403)
+        scene.change.assert_not_called()
+        self.assertEqual(json.loads(self.http(server, "POST", path, body, safe)[1]), {"status": "accepted"})
+        scene.change.assert_called_once_with("result_1", 3, {"action": "assign"})
+        scene.change.side_effect = node_editor.SceneReviewWebError(409, "已有复核决定")
+        self.assertEqual(self.http(server, "POST", path, body, safe)[0], 409)
+
+
+class PersonEditorTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = people.PersonMappingTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.db, self.ledger = self.fixture.db, self.fixture.ledger
+        self.before = self.db.read_bytes()
+        self.sample = self.fixture.sample
+        self.service = self.start_service()
+
+    def start_service(self):
+        with patch.object(node_editor.compact_samples, 'build'), patch.object(
+                node_editor.correction_report, 'describe_targets', return_value=[]):
+            return node_editor.NodeService(self.db, self.ledger, person_sample=self.sample)
+
+    def nodes(self):
+        group = next(g for g in self.service.list_nodes()['groups'] if g['id'] == 'people_story')
+        return {n['person']['line']: n for n in group['nodes']}
+
+    @staticmethod
+    def request(node, person_id=person_mapping.UNRESOLVED, note='依照前后对话'):
+        return {'action': 'save', 'revision': node['revision'], 'person_id': person_id, 'note': note}
+
+    def test_scoped_save_reopen_and_restore(self):
+        nodes = self.nodes()
+        first, second = nodes[1], nodes[2]
+        self.assertEqual((first['text'], first['person']['label'], second['person']['label']), ('甲', '甲', '乙'))
+        self.assertEqual(first['person']['context'][0], {'line': 1, 'text': '[name="同名"]甲\r\n'})
+        changed = self.service.change(first['id'], self.request(first))['node']
+        self.assertEqual((changed['person']['label'], changed['status']), ('待确认', 'applied'))
+        current = self.nodes()
+        self.assertEqual({k: v for k, v in current.items() if k != 1}, {k: v for k, v in nodes.items() if k != 1})
+        state = corrections.report_status(self.ledger)['reports'][0]
+        self.assertEqual(state['stale_scopes'], ['person_' + first['id']])
+        record = corrections.export_bundle(self.ledger)['records'][0]
+        self.assertEqual(json.loads(record['changes']['note']), [people.ref('story', 1, 5)])
+        self.assertEqual(record['reason'], '依照前后对话')
+        self.service = self.start_service()
+        self.assertEqual(self.service.get_node(first['id']), changed)
+        restored = self.service.change(first['id'], {'action': 'restore', 'revision': changed['revision']})['node']
+        self.assertEqual((restored['person']['label'], restored['status'], len(restored['history'])), ('甲', 'withdrawn', 2))
+        self.assertEqual(self.db.read_bytes(), self.before)
+
+    def test_invalid_assignment_and_stale_request(self):
+        nodes = self.nodes()
+        first, placeholder = nodes[1], nodes[5]
+        for node, request in [(first, self.request(first, note='  ')),
+                              (first, self.request(first, person_id='未知ID')),
+                              (placeholder, self.request(placeholder, person_id=people.FIRST)),
+                              (first, {**self.request(first), 'text': '不应写入正文'})]:
+            with self.assertRaises(node_editor.NodeError) as caught:
+                self.service.change(node['id'], request)
+            self.assertEqual(caught.exception.status, 400)
+        self.assertEqual(corrections.export_bundle(self.ledger)['records'], [])
+        latest = self.service.change(first['id'], self.request(first, people.SECOND))['node']
+        with self.assertRaises(node_editor.NodeError) as caught:
+            self.service.change(first['id'], self.request(first))
+        self.assertEqual((caught.exception.status, caught.exception.node), (409, latest))
+        self.assertEqual(len(corrections.export_bundle(self.ledger)['records']), 1)
 
 
 if __name__ == "__main__":

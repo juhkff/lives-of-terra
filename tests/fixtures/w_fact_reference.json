@@ -1,0 +1,20 @@
+{
+  "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "inputs": {
+    "D": {"path": "zh_CN/gamedata/story/obt/main/level_main_14-20_end.txt", "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933", "line_start": 284, "line_end": 320},
+    "H": {"path": "zh_CN/gamedata/excel/handbook_info_table.json", "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374", "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText", "parser_version": "json-pointer-v1"},
+    "M": {"path": "zh_CN/gamedata/excel/handbook_info_table.json", "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374", "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/3/stories/0/storyText", "parser_version": "json-pointer-v1"}
+  },
+  "reference": [
+    {"id":"R01","claim":"特蕾西娅将维什戴尔这个名字送给 W。","kind":"剧情事件","evidence":["D:284-294"]},
+    {"id":"R02","claim":"特蕾西娅说她原打算等卡兹戴尔命运尘埃落定再赠名。","kind":"角色说法（过去的打算及条件）","evidence":["D:284-286"]},
+    {"id":"R03","claim":"特蕾西娅请求 W 代她去看看卡兹戴尔的命运。","kind":"角色请求（尚未发生的行动）","evidence":["D:302-308"]},
+    {"id":"R04","claim":"维什戴尔说自己喜欢这个名字。","kind":"角色自述","evidence":["D:320"]},
+    {"id":"R05","claim":"罗德岛履历记载 W 是萨卡兹雇佣兵领袖。","kind":"档案记载","evidence":["H"]},
+    {"id":"R06","claim":"履历记载 W 正式更名为维什戴尔。","kind":"档案记载","evidence":["H"]},
+    {"id":"R07","claim":"伦蒂尼姆战争期间，W 与罗德岛伦蒂尼姆特别行动队合作。","kind":"档案记载（限时）","evidence":["H"]},
+    {"id":"R08","claim":"伦蒂尼姆战争期间，W 多次阻遏军事委员会的行动。","kind":"档案记载（限时）","evidence":["H"]},
+    {"id":"R09","claim":"临床档案确认维什戴尔患矿石病。","kind":"档案临床结论","evidence":["M"]},
+    {"id":"R10","claim":"资深医疗干员说，如果维什戴尔继续这样下去，她会死得很快。","kind":"角色说法（有条件的预判）","evidence":["M"]}
+  ]
+}

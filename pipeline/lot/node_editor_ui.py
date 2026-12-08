@@ -7,6 +7,7 @@ HTTP response, rather than a local draft, is the only saved state.
 
 from __future__ import annotations
 
+from .scene_review_ui import SCRIPT as SCENE_SCRIPT, STYLE as SCENE_STYLE
 
 EDITOR_JS = r"""
 'use strict';
@@ -36,25 +37,31 @@ EDITOR_JS = r"""
     const node = nodeFor(model, id);
     if (!node || !node.editable) return false;
     model.edit = {id, text: node.text, originalText: node.text, revision: node.revision,
+      personId: node.person?.selected, originalPersonId: node.person?.selected,
       note: '', error: '', latest: null, stale: false, saving: false};
     model.messages.delete(id);
     return true;
   }
   function isDirty(model) {
-    return Boolean(model.edit && (model.edit.text !== model.edit.originalText || model.edit.note !== ''));
+    return Boolean(model.edit && (model.edit.text !== model.edit.originalText || model.edit.note !== '' ||
+      model.edit.personId !== model.edit.originalPersonId));
   }
   function visibleNodes(group, search, showSecondary, editingId) {
     const query = search.trim().toLocaleLowerCase();
     return group.nodes.filter(node => node.id === editingId || (
       (showSecondary || !node.secondary) && (!query ||
-        [node.text, node.label || '', group.title].some(text => text.toLocaleLowerCase().includes(query)))));
+        [node.text, node.label || '', node.person?.label || '', group.title].some(text => text.toLocaleLowerCase().includes(query)))));
   }
   function requestBody(model, action, reviewed) {
     const edit = model.edit;
     const body = {action, revision: reviewed && edit.latest ? edit.latest.revision : edit.revision,
       author: model.author.trim() || '本地编辑者', reviewed: Boolean(reviewed)};
-    if (action === 'save') body.text = edit.text;
-    if (edit.note.trim()) body.note = edit.note;
+    if (edit.personId !== undefined) {
+      if (action === 'save') { body.person_id = edit.personId; body.note = edit.note; }
+    } else {
+      if (action === 'save') body.text = edit.text;
+      if (edit.note.trim()) body.note = edit.note;
+    }
     return body;
   }
   function validNode(node, id) {
@@ -114,7 +121,7 @@ EDITOR_JS = r"""
         throw new Error('服务器未能确认保存结果。你的输入还在，请稍后重试。');
       }
       replaceNode(model, result.node);
-      model.messages.set(edit.id, action === 'restore' ? '已恢复原文' : '已保存');
+      model.messages.set(edit.id, result.message || (action === 'restore' ? '已恢复原文' : '已保存'));
       model.edit = null;
       return true;
     } catch (error) {
@@ -155,6 +162,21 @@ EDITOR_JS = r"""
     return element;
   };
   let model = null, selectedGroup = '', unloadBound = false;
+  let activeModule = 'story';
+  function moduleGroups() {
+    return model.groups.filter(group => (group.module || 'story') === 'story');
+  }
+  function chooseModule(module) {
+    activeModule = module;
+    $('node-module').hidden = module === 'people';
+    $('scene-module').hidden = module !== 'people';
+    $('editor-settings').hidden = module === 'people';
+    $('module-description').textContent = module === 'people' ? '查看对白，确认是谁说的。' : '点对话展开，再修改或查看原文。';
+    for (const id of ['story', 'people']) {
+      $('module-' + id).setAttribute('aria-current', id === module ? 'page' : 'false');
+    }
+    if (activeModule === 'people') initSceneReview($('scene-module'));
+  }
   function rememberDisclosure(nodeId, key, title, content) {
     const element = disclosure(title, content);
     const stateKey = nodeId + '\0' + key;
@@ -176,7 +198,7 @@ EDITOR_JS = r"""
   }
   function mayLeave() {
     if (model.edit && model.edit.saving) return false;
-    return !isDirty(model) || globalThis.confirm('这段文字还没有保存。确定放弃这次输入？');
+    return !isDirty(model) || globalThis.confirm('修改还没有保存。确定放弃这次输入？');
   }
   function startEditing(id) {
     if (!model.edit || model.edit.id !== id) {
@@ -203,7 +225,8 @@ EDITOR_JS = r"""
     for (const item of node.history || []) {
       const entry = make('section', undefined, 'history-entry');
       entry.append(make('p', (item.author || '本地编辑者') + ' · ' + (item.created_at || ''), 'muted'),
-        make('p', item.action === 'retract' ? '恢复原文' : '修改文字', 'history-action'));
+        make('p', node.person ? (item.action === 'retract' ? '恢复自动归属' : '更正归属') :
+          (item.action === 'retract' ? '恢复原文' : '修改文字'), 'history-action'));
       if (item.action !== 'retract') entry.append(make('div', item.text || '', 'prose'));
       if (item.note) entry.append(make('p', '说明：' + item.note, 'muted prose'));
       container.append(entry);
@@ -213,6 +236,8 @@ EDITOR_JS = r"""
   function reviewPrompt(edit, action) {
     if (edit.stale && !edit.latest) return false;
     const node = nodeFor(model, edit.id);
+    if (node.person) return globalThis.confirm(action === 'restore' ?
+      '已核对最新归属，确定恢复自动归属？' : '已核对最新归属，确定保存你选择的人物？');
     if (edit.stale) return globalThis.confirm(action === 'restore' ?
       '已对照最新内容，仍要恢复原文吗？修改记录会保留。' :
       '已对照最新内容，确定保留我的修改并重新保存？这会替代当前这段文字，修改记录会保留。');
@@ -238,7 +263,9 @@ EDITOR_JS = r"""
   async function restore(id) {
     if (model.edit && model.edit.id !== id && !mayLeave()) return;
     if (model.edit && model.edit.saving) return;
-    if (!globalThis.confirm('确定恢复这段的原文？修改记录会保留。' +
+    const prompt = nodeFor(model, id).person ? '确定恢复自动归属？修改记录会保留。' :
+      '确定恢复这段的原文？修改记录会保留。';
+    if (!globalThis.confirm(prompt +
       (model.edit && model.edit.id === id && isDirty(model) ? '这段尚未保存的输入将在恢复成功后被替换。' : ''))) return;
     if (!model.edit || model.edit.id !== id) beginEdit(model, id);
     await submit('restore', true);
@@ -246,6 +273,29 @@ EDITOR_JS = r"""
   function renderEditor(node) {
     const edit = model.edit;
     const container = make('div', undefined, 'inline-editor');
+    if (node.person) {
+      const label = make('label', '选择人物', 'editor-label');
+      label.htmlFor = 'paragraph-text';
+      const selection = make('select');
+      selection.id = 'paragraph-text';
+      selection.disabled = edit.saving;
+      for (const choice of node.person.options) {
+        const option = make('option', choice.label);
+        option.value = choice.id;
+        selection.append(option);
+      }
+      selection.value = edit.personId;
+      selection.addEventListener('change', () => { edit.personId = selection.value; syncUnload(); });
+      const reasonLabel = make('label', '判断依据', 'editor-label person-reason');
+      reasonLabel.htmlFor = 'paragraph-note';
+      const reason = make('textarea');
+      reason.id = 'paragraph-note';
+      reason.rows = 2;
+      reason.value = edit.note;
+      reason.disabled = edit.saving;
+      reason.addEventListener('input', () => { edit.note = reason.value; syncUnload(); });
+      container.append(label, selection, reasonLabel, reason);
+    } else {
     container.append(make('label', '修改这段文字', 'editor-label'));
     container.children[0].htmlFor = 'paragraph-text';
     const text = make('textarea');
@@ -269,6 +319,7 @@ EDITOR_JS = r"""
     const noteDetails = rememberDisclosure(node.id, 'note', '补充说明（可选）', note);
     if (edit.note) noteDetails.open = true;
     container.append(noteDetails);
+    }
     if (edit.error) {
       const error = make('p', edit.error, 'error');
       error.setAttribute('role', 'alert');
@@ -276,10 +327,11 @@ EDITOR_JS = r"""
     }
     if (edit.stale) {
       const comparison = make('section', undefined, 'comparison');
-      comparison.append(make('h3', '这段文字已被更新'),
+      comparison.append(make('h3', node.person ? '这处归属需要核对' : '这段文字已被更新'),
         make('p', '你的输入保留在上方。请先比较，再选择采用哪份内容。', 'muted'));
       if (edit.latest) {
-        comparison.append(make('h4', '最新内容'), make('div', edit.latest.text, 'prose latest-text'));
+        comparison.append(make('h4', '最新内容'),
+          make('div', edit.latest.person?.label || edit.latest.text, 'prose latest-text'));
         for (const notice of edit.latest.notices || []) comparison.append(make('p', notice, 'notice'));
         comparison.append(button('采用最新内容', () => {
           if (!globalThis.confirm('采用最新内容会替换上方尚未保存的输入。确定采用？')) return;
@@ -315,7 +367,8 @@ EDITOR_JS = r"""
     const summary = make('summary', undefined, 'dialogue-summary');
     summary.id = 'dialogue-summary-' + encodeURIComponent(node.id);
     summary.setAttribute('aria-expanded', String(card.open));
-    summary.append(make('span', node.text || '（场景信息）', 'prose paragraph-text'));
+    summary.append(make('span', node.person ? node.label + '：' + node.text :
+      node.text || '（场景信息）', 'prose paragraph-text'));
     if (node.status === 'applied') summary.append(make('span', '已校正', 'row-badge applied-badge'));
     else if (needsReview(node)) summary.append(make('span', '待核对', 'row-badge review-badge'));
     summary.addEventListener('click', event => {
@@ -326,28 +379,36 @@ EDITOR_JS = r"""
     });
     const body = make('div', undefined, 'dialogue-body');
     const editing = model.edit && model.edit.id === node.id;
-    const marker = model.messages.get(node.id) || statusText(node);
+    const marker = model.messages.get(node.id) || (node.person ? '' : statusText(node));
     if (marker) {
       const status = make('p', marker, needsReview(node) ? 'notice' : 'saved');
       status.setAttribute('role', 'status');
       body.append(status);
     }
+    if (node.person) body.append(make('p', '当前归属：' + node.person.label, 'person-current'));
     if (editing) body.append(renderEditor(node));
     for (const notice of node.notices || []) body.append(make('p', notice, 'notice'));
     const tools = make('div', undefined, 'paragraph-tools');
     if (node.editable && !editing) {
-      const editButton = button('修改', () => startEditing(node.id));
+      const editButton = button(node.person ? '修改归属' : '修改', () => startEditing(node.id));
       editButton.disabled = Boolean(model.edit && model.edit.saving);
       tools.append(editButton);
     }
     if (node.editable && ['applied', 'conflict', 'needs_review'].includes(node.status)) {
-      const restoreButton = button('恢复原文', () => restore(node.id));
+      const restoreButton = button(node.person ? '恢复自动归属' : '恢复原文', () => restore(node.id));
       restoreButton.disabled = Boolean(model.edit && model.edit.saving);
       tools.append(restoreButton);
     }
     const references = make('div', undefined, 'reference-grid');
     const original = make('section', undefined, 'reference-original');
-    original.append(make('h3', '原文'), make('div', node.automatic_text, 'prose original-text'));
+    if (node.person) {
+      original.append(make('h3', '前后文'), make('p', node.person.source_path, 'muted'));
+      for (const row of node.person.context) {
+        const selected = row.line === node.person.line;
+        original.append(make('div', row.line + '  ' + row.text.replace(/[\r\n]+$/, ''),
+          'prose source-text' + (selected ? ' selected-source-line' : '')));
+      }
+    } else original.append(make('h3', '原文'), make('div', node.automatic_text, 'prose original-text'));
     const records = make('div', undefined, 'reference-records');
     records.append(renderHistory(node));
     if (node.source_text && node.source_text !== node.automatic_text) {
@@ -363,7 +424,7 @@ EDITOR_JS = r"""
     const nav = $('chapter-nav');
     nav.replaceChildren();
     $('chapter-select').replaceChildren();
-    for (const group of model.groups) {
+    for (const group of moduleGroups()) {
       const link = button(group.title, () => chooseGroup(group.id));
       link.setAttribute('aria-current', group.id === selectedGroup ? 'page' : 'false');
       nav.append(link);
@@ -390,7 +451,7 @@ EDITOR_JS = r"""
       model.edit && model.edit.id) : [];
     for (const node of nodes) container.append(renderCard(node));
     $('empty-state').hidden = nodes.length !== 0;
-    $('empty-state').textContent = model.groups.length ? '这里没有符合条件的段落。可换个关键词，或显示场景信息。' :
+    $('empty-state').textContent = group ? '这里没有符合条件的段落。可换个关键词，或显示场景信息。' :
       '还没有可编辑的篇章。';
     const saving = Boolean(model.edit && model.edit.saving);
     $('search').disabled = saving;
@@ -409,9 +470,9 @@ EDITOR_JS = r"""
       const view = await response.json();
       if (!Array.isArray(view.groups) || typeof view.csrf_token !== 'string') throw new Error();
       model = createModel(view);
-      selectedGroup = model.groups.length ? model.groups[0].id : '';
+      selectedGroup = moduleGroups()[0]?.id || '';
       $('page-title').textContent = model.title;
-      document.title = model.title + ' · 文本校正';
+      document.title = model.title;
       $('author').value = model.author;
       $('workspace').hidden = false;
       $('load-state').hidden = true;
@@ -426,6 +487,9 @@ EDITOR_JS = r"""
   $('search').addEventListener('input', render);
   $('show-secondary').addEventListener('change', render);
   $('author').addEventListener('input', () => { if (model) model.author = $('author').value; });
+  for (const id of ['story', 'people']) {
+    $('module-' + id).addEventListener('click', () => chooseModule(id));
+  }
   api.ready = load();
 })();
 """
@@ -437,7 +501,7 @@ _PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>文本校正</title>
+<title>方舟人物列传 · 校正台</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;color:#cbd4de;background:#0a0d12;color-scheme:dark;--surface:#11171d;--line:#29333d;--muted:#909eac;--accent:#81d1d8;--applied:#edc486;--review:#eda59a}
 *{box-sizing:border-box}
@@ -501,7 +565,10 @@ h3,h4{font-size:.88rem;font-weight:600;margin:0 0 .6rem;color:#b1bfcb}
 .dialogue-row.secondary:not(.is-applied) .paragraph-text{color:var(--muted);font-size:.82rem}
 .dialogue-body{min-width:0;padding:1rem 1rem 1.25rem}
 .inline-editor{min-width:0}
-.editor-label{display:block;margin:0 0 .5rem;font-size:.82rem;color:var(--accent)}
+ .editor-label{display:block;margin:0 0 .5rem;font-size:.82rem;color:var(--accent)}
+ .person-reason{margin-top:.8rem}
+ .person-current{margin:0 0 .7rem;color:var(--accent);font-size:.85rem}
+ .selected-source-line{border-left:2px solid var(--accent);padding-left:.4rem;color:#e6edf3}
 .editor-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem}
 .paragraph-tools{display:flex;gap:.6rem;flex-wrap:wrap}
 .paragraph-tools:empty{display:none}
@@ -549,13 +616,24 @@ summary{cursor:pointer;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere
  .comparison{padding:.7rem}
  .comparison button{display:block;width:100%;margin:.65rem 0 0;white-space:normal}
 }
+.module-nav{max-width:1280px;margin:0 auto 1.2rem;padding:0 2rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.module-nav button{background:transparent;color:var(--muted);font-size:.85rem;padding-inline:.75rem}
+.module-nav [aria-current=page]{color:var(--accent);border-color:var(--accent);background:var(--surface)}
+.scene-workspace{max-width:1280px;margin:auto;padding:0 2rem 3rem}
+@media(max-width:760px){.module-nav{padding:0 .8rem}.scene-workspace{padding:0 .8rem 2rem}}
+__SCENE_STYLE__
 </style>
 </head>
 <body>
 <header class="site-header">
- <div><p class="eyebrow">阅读 · 校正</p><h1 id="page-title">文本校正</h1><p class="intro">点对话展开，再修改或查看原文。</p></div>
- <details class="settings"><summary>编辑设置</summary><label for="author">编辑人</label><input id="author" value="本地编辑者" autocomplete="name" maxlength="200"></details>
+ <div><h1 id="page-title">方舟人物列传 · 校正台</h1><p id="module-description" class="intro">点对话展开，再修改或查看原文。</p></div>
+ <details id="editor-settings" class="settings"><summary>编辑设置</summary><label for="author">编辑人</label><input id="author" value="本地编辑者" autocomplete="name" maxlength="200"></details>
 </header>
+<nav class="module-nav" aria-label="工作模块">
+ <button type="button" id="module-story" aria-current="page">剧情文本</button>
+ <button type="button" id="module-people" aria-current="false">发言复核</button>
+</nav>
+<div id="node-module">
 <div class="load-box"><p id="load-state" role="status" aria-live="polite">正在加载正文…</p><button id="retry-load" type="button" hidden>重新加载</button></div>
 <div id="workspace" class="layout" hidden>
  <aside class="sidebar"><p class="sidebar-title">篇章</p><nav id="chapter-nav" class="chapter-nav" aria-label="篇章导航"></nav></aside>
@@ -565,7 +643,10 @@ summary{cursor:pointer;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere
   <h2 id="chapter-title">正文</h2><div id="paragraphs"></div><p id="empty-state" class="empty" role="status" hidden></p>
  </main>
 </div>
+</div>
+<main id="scene-module" class="scene-workspace scene-review" hidden></main>
 <noscript><p class="load-box">请开启浏览器的 JavaScript 后编辑文字。</p></noscript>
+<script>__SCENE_JS__</script>
 <script>__EDITOR_JS__</script>
 </body>
 </html>
@@ -574,4 +655,5 @@ summary{cursor:pointer;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere
 
 def render_page() -> str:
     """Return the self-contained page served at the internal editor root."""
-    return _PAGE.replace("__EDITOR_JS__", EDITOR_JS)
+    return (_PAGE.replace("__EDITOR_JS__", EDITOR_JS)
+            .replace("__SCENE_JS__", SCENE_SCRIPT).replace("__SCENE_STYLE__", SCENE_STYLE))

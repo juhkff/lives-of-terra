@@ -1,0 +1,17 @@
+{
+  "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "cases": [
+    {"id":"R1","group":"batch-regression","path":"activities/act12d0/level_act12d0_01_beg.txt","line":58,"person":null,"anchors":[]},
+    {"id":"R2","group":"batch-regression","path":"activities/act12d0/level_act12d0_01_beg.txt","line":60,"person":null,"anchors":[]},
+    {"id":"R3","group":"batch-regression","path":"obt/main/level_st_06-01.txt","line":300,"person":"伊诺","anchors":[191]},
+    {"id":"R4","group":"batch-regression","path":"obt/main/level_st_06-01.txt","line":303,"person":"萨沙","anchors":[166,171,179]},
+    {"id":"C1","group":"prior-reference","path":"activities/act15d5/level_act15d5_st03.txt","line":449,"person":"朵拉","anchors":[529]},
+    {"id":"C2","group":"prior-reference","path":"obt/memory/story_shotst_1_1.txt","line":163,"person":"吉安娜","anchors":[140,146]},
+    {"id":"C3","group":"prior-reference","path":"obt/main/level_main_10-04_beg.txt","line":64,"person":"费斯特","anchors":[185,191,193]},
+    {"id":"C4","group":"prior-reference","path":"obt/memory/story_sqrrel_2_1.txt","line":377,"person":"萌萌","anchors":[383]},
+    {"id":"C5","group":"prior-reference","path":"obt/memory/story_chnut_1_1.txt","line":671,"person":null,"anchors":[]},
+    {"id":"H1","group":"independent-scout","path":"activities/act25side/level_act25side_09_end.txt","line":384,"person":null,"anchors":[]},
+    {"id":"H2","group":"independent-scout","path":"obt/main/level_main_14-20_end.txt","line":310,"person":"维什戴尔","anchors":[294,302,316,322]},
+    {"id":"H3","group":"independent-scout","path":"activities/act33side/level_act33side_st02.txt","line":319,"person":"博士","anchors":[325,326]}
+  ]
+}

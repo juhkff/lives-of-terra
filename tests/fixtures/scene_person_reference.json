@@ -1,0 +1,20 @@
+{
+  "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "aliases": {"费斯特": ["费斯特"], "维什戴尔": ["W", "维什戴尔"], "杰拉尔德": ["杰拉尔德"]},
+  "scenes": {
+    "A": {"path": "zh_CN/gamedata/story/obt/main/level_main_10-04_beg.txt", "ranges": [[61,72],[183,193]]},
+    "B": {"path": "zh_CN/gamedata/story/obt/main/level_main_10-12_beg.txt", "ranges": [[382,394]]},
+    "C": {"path": "zh_CN/gamedata/story/activities/act26side/level_act26side_06_beg.txt", "ranges": [[412,430]]},
+    "D": {"path": "zh_CN/gamedata/story/activities/act17d0/level_act17d0_07_beg.txt", "ranges": [[229,239]]}
+  },
+  "reference": [
+    {"id":"A64","line":64,"person":"费斯特","role":"发言","evidence":[64,185,191,193]},
+    {"id":"A68","line":68,"person":"费斯特","role":"发言","evidence":[68,185,191,193]},
+    {"id":"A193","line":193,"person":"费斯特","role":"发言","evidence":[191,193]},
+    {"id":"B385a","line":385,"person":"维什戴尔","role":"被提到","evidence":[385]},
+    {"id":"B385b","line":385,"person":null,"role":"被提到","evidence":[385]},
+    {"id":"C421","line":421,"person":"杰拉尔德","role":"叙述涉及","evidence":[420,421]},
+    {"id":"C422","line":422,"person":"杰拉尔德","role":"叙述涉及","evidence":[420,422]},
+    {"id":"D234","line":234,"person":null,"role":"被提到","evidence":[234]}
+  ]
+}

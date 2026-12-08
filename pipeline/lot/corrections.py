@@ -358,12 +358,14 @@ def import_bundle(db: str | Path, bundle: dict) -> dict:
                 "total": len(combined), "record_ids": sorted(incoming)}
 
 
-def append_record(db: str | Path, record: dict, *, expected_heads: Sequence[str]) -> dict:
+def append_record(db: str | Path, record: dict, *, expected_heads: Sequence[str],
+                  require_registered_target: bool = False) -> dict:
     """Append one node revision only if its exact head set is still current.
 
     ``supersedes`` must contain exactly ``expected_heads`` (order is irrelevant).
     The check and append share a BEGIN IMMEDIATE transaction, including against
     other processes. Other nodes in the same scope do not affect the check.
+    An opted-in caller also requires the target from the latest registered scope.
 
     Unlike bundle import, replaying a successful save with its original heads
     raises StaleNodeError: those heads have already changed, even when the record
@@ -381,6 +383,8 @@ def append_record(db: str | Path, record: dict, *, expected_heads: Sequence[str]
     record_id = record["record_id"]
     incoming = {record_id: record}
     if not Path(db).exists():
+        if require_registered_target:
+            raise StaleNodeError("请先登记当前人物样本")
         # Match import_bundle: a rejected initial graph must not leave an empty
         # SQLite file that subsequent calls would mistake for a ledger.
         _validate_graph(incoming)
@@ -391,6 +395,11 @@ def append_record(db: str | Path, record: dict, *, expected_heads: Sequence[str]
         combined = {**stored, **incoming}
         _validate_graph(combined)
         target = record["target"]
+        if require_registered_target:
+            registered = next((item for item in _registered_targets(connection)
+                               if item['target_id'] == target['target_id']), None)
+            if registered != target:
+                raise StaleNodeError("目标基准已改变或尚未登记，请重新核对样本")
         current = {head for head in _heads(stored).get(target["target_id"], [])
                    if stored[head]["target"]["scope_id"] == target["scope_id"]}
         if current != set(expected):

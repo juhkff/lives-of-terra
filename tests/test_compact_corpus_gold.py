@@ -66,7 +66,9 @@ class CompactCorpusGoldTests(unittest.TestCase):
                             historical = assertion.get("historical_expected_by_code_sha256", {})
                             expected = historical.get(self.converter_sha256, assertion["expected"])
                             for key, value in expected.items():
-                                self.assertEqual(segment[key], value, (assertion["line"], key))
+                                actual = (hashlib.sha256(segment["text"].encode("utf-8")).hexdigest()
+                                          if key == "text_sha256" else segment[key])
+                                self.assertEqual(actual, value, (assertion["line"], key))
                         else:
                             self.fail("未实现的人工金标断言：" + assertion["type"])
                 self.assertTrue(case["must_not_infer"])

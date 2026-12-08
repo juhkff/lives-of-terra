@@ -1,0 +1,10 @@
+[
+  {"id":"A64","person":"费斯特","role":"发言","lines":[63,64,185,191,192,193],"certainty":"confirmed"},
+  {"id":"A68","person":"费斯特","role":"发言","lines":[64,66,67,68,185,191,193],"certainty":"confirmed"},
+  {"id":"A193","person":"费斯特","role":"发言","lines":[191,193],"certainty":"confirmed"},
+  {"id":"B385a","person":"W","role":"被提到","lines":[384,385],"certainty":"confirmed"},
+  {"id":"B385b","person":null,"role":"被提到","lines":[385],"certainty":"pending"},
+  {"id":"C421","person":"杰拉尔德","role":"叙述涉及","lines":[420,421,422],"certainty":"confirmed"},
+  {"id":"C422","person":"杰拉尔德","role":"叙述涉及","lines":[420,421,422],"certainty":"confirmed"},
+  {"id":"D234","person":null,"role":"被提到","lines":[232,234],"certainty":"pending"}
+]

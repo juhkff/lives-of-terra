@@ -14,17 +14,34 @@
 | [阅读稿小样本](plans/completed/2026-12-02-compact-samples.md) | 三段剧情与六个字段容器的转换、对照报告、问题修正和验收 | 保留实际验证记录 |
 | [人工校正验收](plans/completed/2026-12-02-human-corrections.md) | 小样本校正账本、编辑器、重建、撤回、冲突与依赖验收 | 保留实际验证记录 |
 | [人工校正使用说明](human-corrections.md) | 文本节点直接编辑、保存、恢复及维护操作 | 操作或实现边界改变时 |
+| [本机校正台](editor-workflows.md) | 剧情文本、统一发言复核、样本配置与账本 | 操作或实现边界改变时 |
+| [校正台工作入口验收](plans/completed/2026-12-08-editor-workflows.md) | 真实浏览器与人工复核保存回读 | 保留实际验证记录 |
+| [统一发言列表验收](plans/completed/2026-12-08-unified-speakers.md) | 按原文位置去重及人工归属回读 | 保留实际验证记录 |
+| [批量确认与原文翻阅验收](plans/completed/2026-12-08-review-batch.md) | 批量保存及跨片段双向读取 | 保留实际验证记录 |
 | [文本节点编辑验收](plans/completed/2026-12-04-node-editor.md) | 正文节点页、直接保存、并发及桌面/手机真实浏览器验收 | 保留实际验证记录 |
 | [深色对话节点验收](plans/completed/2026-12-04-dialogue-theme.md) | 游戏终端视觉、对话平铺、展开与人工校正提示色 | 保留实际验证记录 |
 | [剧情转换体检与全量输入验收](plans/completed/2026-12-04-corpus-conversion.md) | 全量只读体检、真实难例与自动阅读输入的验收 | 保留实际验证记录 |
 | [高频演出语法验收](plans/completed/2026-12-04-playback-rules.md) | `charslot`、字幕的独立金标、规则边界、全量迁移与重验 | 保留实际验证记录 |
 | [开发期转换编号](plans/completed/2026-12-04-conversion-version.md) | 保持 v1、以代码哈希区分实现与历史金标的核对 | 保留实际验证记录 |
+| [全量正文核对](plans/completed/2026-12-07-story-text-coverage.md) | 连续对白、弹窗和画面文字的独立难例、全量逐行对照及证据审计 | 保留实际验证记录 |
+| [跨行教程与尾文复核](plans/completed/2026-12-07-story-followups.md) | 分离设置与正文、全库复验及异常位置 | 保留实际验证记录 |
+| [高频演出指令与阶段收尾](plans/completed/2026-12-07-playback-endpoint.md) | 四类指令全库验收与剩余待核地址 | 保留实际验证记录 |
 | [剧情转换使用说明](corpus-reading.md) | 自动底稿的生成/审计、未知语法、来源角色与校正适用性边界 | 操作或质量边界改变时 |
+| [人物归属小样本](person-mapping.md) | 固定范围别名、证据、更正及报告状态 | 操作或质量边界改变时 |
+| [人物归属验收](plans/completed/2026-12-07-person-sample.md) | 独立金标、追加更正及重建结果 | 保留实际验证记录 |
+| [人物归属编辑验收](plans/completed/2026-12-07-person-editor.md) | 扩展样本、单条归属修订及浏览器验收 | 保留实际验证记录 |
+| [维什戴尔短传验收](plans/completed/2026-12-07-biography-sample.md) | 五句样稿、逐句证据与复查演练 | 保留实际验证记录 |
+| [维什戴尔事实抽取对照](w-fact-extraction.md) | 预设参考、独立模型输出与逐条评阅 | 保留实际验证记录 |
+| [阿米娅事实抽取对照](amiya-fact-extraction.md) | 档案句段引用、视角和两份临床档案复测 | 保留实际验证记录 |
+| [逐段认人与姓名检索对照](scene-person-retrieval.md) | 匿名署名、代称、转述和待确认归属 | 保留实际验证记录 |
+| [无姓名片段与跨段认人复测](cross-passage-identity.md) | 同称呼发言、候选上下文和身份待确认 | 保留实际验证记录 |
+| [逐段认人存档](scene-memory.md) | 覆盖清单、模型结果、增量处理及验收 | 使用方式或边界改变时 |
 | [本轮流程整理记录](plans/completed/2026-11-30-document-workflow.md) | 已完成任务的验收与交接示例 | 保留实际验证记录 |
 | [文档驱动开发决策](decisions/0001-document-driven-development.md) | 开发方式的选择及原因 | 决策被替代时关联新记录 |
 | [结构化原文地址决策](decisions/0002-json-source-addresses.md) | JSON Pointer、字节区间及解析版本的约定 | 决策被替代时关联新记录 |
 | [人工校正账本决策](decisions/0003-human-correction-ledger.md) | 独立账本、适用性、修订与整组依赖登记的约定 | 决策被替代时关联新记录 |
 | [节点编辑交互决策](decisions/0004-node-editing-interface.md) | 正文优先、直接保存和内部写接口边界 | 决策被替代时关联新记录 |
+| [逐段识别存档决策](decisions/0005-scene-memory.md) | 任务清单、独立模型结果和增量依赖 | 决策被替代时关联新记录 |
 | [历史交接存档](archive/handoff-2026-11-30.md) | 原始讨论脉络、历史取数和体检信息 | 仅修正链接或明确的存档错误 |
 
 ## 目录约定

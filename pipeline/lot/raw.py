@@ -137,6 +137,10 @@ def _metadata(path: str | Path) -> tuple[dict[str, Any], dict[str, dict[str, Any
             metadata = json.load(stream, object_pairs_hook=_unique_object)
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise RawValidationError(f"无法读取 metadata: {exc}") from exc
+    return _metadata_document(metadata)
+
+
+def _metadata_document(metadata: Any) -> tuple[dict[str, Any], dict[str, dict[str, Any]], str]:
     if (not isinstance(metadata, dict) or type(metadata.get("schema_version")) is not int
             or metadata["schema_version"] != 1):
         raise RawValidationError("metadata schema_version 必须为 1")

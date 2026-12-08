@@ -1,0 +1,1367 @@
+{
+  "manifest": {
+    "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+    "generic_names": [
+      "？？？",
+      "小女孩",
+      "医疗干员",
+      "天真的小女孩"
+    ],
+    "people": [
+      {
+        "person_id": "person_66d7ddc8e0264b7f95fc804652e568e9",
+        "label": "朵拉",
+        "evidence": [
+          {
+            "file_id": "file_ff1b691c4639f92a4cb1a3e974998b8df996b5fce041f95aa16bc47e926d0a1f",
+            "line_start": 527,
+            "line_end": 533
+          }
+        ]
+      },
+      {
+        "person_id": "person_b80aff8308b144c38fd5033a3dbc3b21",
+        "label": "吉安娜",
+        "evidence": [
+          {
+            "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+            "line_start": 140,
+            "line_end": 146
+          }
+        ]
+      },
+      {
+        "person_id": "person_116518541800470fba0e645b9c706e98",
+        "label": "米纳",
+        "evidence": [
+          {
+            "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+            "line_start": 29,
+            "line_end": 42
+          }
+        ]
+      },
+      {
+        "person_id": "person_48ccd5564a4c47feb43994ab349f9d4d",
+        "label": "维什戴尔",
+        "evidence": [
+          {
+            "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+            "line_start": 286,
+            "line_end": 320
+          },
+          {
+            "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+            "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText",
+            "parser_version": "json-pointer-v1"
+          },
+          {
+            "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+            "pointer": "/charWords/char_1035_wisdel_CN_011/voiceText",
+            "parser_version": "json-pointer-v1"
+          },
+          {
+            "file_id": "file_a8527c5eebdf5f7c3138198843728983eb318a2aa788f1015dc2a29f8ec76d22",
+            "pointer": "/charWords/char_113_cqbw_CN_011/voiceText",
+            "parser_version": "json-pointer-v1"
+          }
+        ]
+      },
+      {
+        "person_id": "person_c482efae8d9f458eb17354e84a3a6385",
+        "label": "博士",
+        "evidence": [
+          {
+            "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+            "line_start": 322,
+            "line_end": 328
+          },
+          {
+            "file_id": "file_415e01a404cafd05456e2dd7fe1dff57b7fe87b241cea89d72f51d8a2f8f01c7",
+            "line_start": 429,
+            "line_end": 441
+          }
+        ]
+      },
+      {
+        "person_id": "person_2522b8e84fd144d3bf526b41d5213876",
+        "label": "伊诺",
+        "evidence": [
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 166,
+            "line_end": 179
+          },
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 287,
+            "line_end": 303
+          },
+          {
+            "file_id": "file_7485a69944992127f960deb951c954296f811119ad58041e8eb8ad4de37fb17c",
+            "line_start": 273,
+            "line_end": 286
+          }
+        ]
+      },
+      {
+        "person_id": "person_04259a1be46645e8b4c9fc1ee2d34868",
+        "label": "萨沙",
+        "evidence": [
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 166,
+            "line_end": 179
+          },
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 287,
+            "line_end": 303
+          },
+          {
+            "file_id": "file_7485a69944992127f960deb951c954296f811119ad58041e8eb8ad4de37fb17c",
+            "line_start": 273,
+            "line_end": 286
+          }
+        ]
+      },
+      {
+        "person_id": "person_7238aed2405b43268b64450f3bc5631c",
+        "label": "阿米娅",
+        "evidence": [
+          {
+            "file_id": "file_5862befaced1cbded6ce0d092f77f5a9789467ccdbcd61b535a40ccf735ec7c9",
+            "line_start": 30,
+            "line_end": 30
+          },
+          {
+            "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+            "pointer": "/handbookDict/char_002_amiya/storyTextAudio/0/stories/0/storyText",
+            "parser_version": "json-pointer-v1"
+          }
+        ]
+      },
+      {
+        "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+        "label": "嘉维尔",
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 71,
+            "line_end": 74
+          },
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 90,
+            "line_end": 99
+          }
+        ]
+      },
+      {
+        "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+        "label": "刻俄柏",
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 71,
+            "line_end": 74
+          },
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 90,
+            "line_end": 99
+          }
+        ]
+      },
+      {
+        "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+        "label": "费斯特",
+        "evidence": [
+          {
+            "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+            "line_start": 185,
+            "line_end": 193
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias_id": "alias_dora_girl",
+        "file_id": "file_ff1b691c4639f92a4cb1a3e974998b8df996b5fce041f95aa16bc47e926d0a1f",
+        "start": 527,
+        "end": 533,
+        "name": "小女孩",
+        "person_id": "person_66d7ddc8e0264b7f95fc804652e568e9",
+        "evidence": [
+          {
+            "file_id": "file_ff1b691c4639f92a4cb1a3e974998b8df996b5fce041f95aa16bc47e926d0a1f",
+            "line_start": 527,
+            "line_end": 533
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_gianna_girl",
+        "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+        "start": 140,
+        "end": 146,
+        "name": "小女孩",
+        "person_id": "person_b80aff8308b144c38fd5033a3dbc3b21",
+        "evidence": [
+          {
+            "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+            "line_start": 140,
+            "line_end": 146
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_gianna_name",
+        "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+        "start": 42,
+        "end": 45,
+        "name": "吉安娜",
+        "person_id": "person_b80aff8308b144c38fd5033a3dbc3b21",
+        "evidence": [
+          {
+            "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+            "line_start": 40,
+            "line_end": 47
+          },
+          {
+            "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+            "line_start": 140,
+            "line_end": 146
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_mina_medic",
+        "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+        "start": 29,
+        "end": 42,
+        "name": "医疗干员",
+        "person_id": "person_116518541800470fba0e645b9c706e98",
+        "evidence": [
+          {
+            "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+            "line_start": 29,
+            "line_end": 42
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_w_old",
+        "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+        "start": 286,
+        "end": 310,
+        "name": "W",
+        "person_id": "person_48ccd5564a4c47feb43994ab349f9d4d",
+        "evidence": [
+          {
+            "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+            "line_start": 286,
+            "line_end": 320
+          },
+          {
+            "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+            "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText",
+            "parser_version": "json-pointer-v1"
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_w_new",
+        "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+        "start": 316,
+        "end": 320,
+        "name": "维什戴尔",
+        "person_id": "person_48ccd5564a4c47feb43994ab349f9d4d",
+        "evidence": [
+          {
+            "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+            "line_start": 286,
+            "line_end": 320
+          },
+          {
+            "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+            "pointer": "/handbookDict/char_1035_wisdel/storyTextAudio/2/stories/0/storyText",
+            "parser_version": "json-pointer-v1"
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_doctor_unknown",
+        "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+        "start": 325,
+        "end": 325,
+        "name": "？？？",
+        "person_id": "person_c482efae8d9f458eb17354e84a3a6385",
+        "evidence": [
+          {
+            "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+            "line_start": 322,
+            "line_end": 328
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_doctor_title",
+        "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+        "start": 326,
+        "end": 326,
+        "name": "博士",
+        "person_id": "person_c482efae8d9f458eb17354e84a3a6385",
+        "evidence": [
+          {
+            "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+            "line_start": 322,
+            "line_end": 328
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_doctor_later_title",
+        "file_id": "file_415e01a404cafd05456e2dd7fe1dff57b7fe87b241cea89d72f51d8a2f8f01c7",
+        "start": 438,
+        "end": 441,
+        "name": "博士",
+        "person_id": "person_c482efae8d9f458eb17354e84a3a6385",
+        "evidence": [
+          {
+            "file_id": "file_415e01a404cafd05456e2dd7fe1dff57b7fe87b241cea89d72f51d8a2f8f01c7",
+            "line_start": 429,
+            "line_end": 441
+          },
+          {
+            "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+            "line_start": 322,
+            "line_end": 328
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_eno_old",
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "start": 166,
+        "end": 179,
+        "name": "伊诺",
+        "person_id": "person_2522b8e84fd144d3bf526b41d5213876",
+        "evidence": [
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 166,
+            "line_end": 179
+          },
+          {
+            "file_id": "file_7485a69944992127f960deb951c954296f811119ad58041e8eb8ad4de37fb17c",
+            "line_start": 273,
+            "line_end": 286
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_eno_later",
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "start": 287,
+        "end": 303,
+        "name": "梅菲斯特",
+        "person_id": "person_2522b8e84fd144d3bf526b41d5213876",
+        "evidence": [
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 287,
+            "line_end": 303
+          },
+          {
+            "file_id": "file_7485a69944992127f960deb951c954296f811119ad58041e8eb8ad4de37fb17c",
+            "line_start": 273,
+            "line_end": 286
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_sasha_old",
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "start": 166,
+        "end": 179,
+        "name": "萨沙",
+        "person_id": "person_04259a1be46645e8b4c9fc1ee2d34868",
+        "evidence": [
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 166,
+            "line_end": 179
+          },
+          {
+            "file_id": "file_7485a69944992127f960deb951c954296f811119ad58041e8eb8ad4de37fb17c",
+            "line_start": 273,
+            "line_end": 286
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_sasha_later",
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "start": 287,
+        "end": 303,
+        "name": "浮士德",
+        "person_id": "person_04259a1be46645e8b4c9fc1ee2d34868",
+        "evidence": [
+          {
+            "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+            "line_start": 287,
+            "line_end": 303
+          },
+          {
+            "file_id": "file_7485a69944992127f960deb951c954296f811119ad58041e8eb8ad4de37fb17c",
+            "line_start": 273,
+            "line_end": 286
+          }
+        ]
+      },
+      {
+        "alias_id": "alias_amiya",
+        "file_id": "file_5862befaced1cbded6ce0d092f77f5a9789467ccdbcd61b535a40ccf735ec7c9",
+        "start": 30,
+        "end": 30,
+        "name": "阿米娅",
+        "person_id": "person_7238aed2405b43268b64450f3bc5631c",
+        "evidence": [
+          {
+            "file_id": "file_5862befaced1cbded6ce0d092f77f5a9789467ccdbcd61b535a40ccf735ec7c9",
+            "line_start": 30,
+            "line_end": 30
+          },
+          {
+            "file_id": "file_a3fb083b3ef99c08bb1cb8eac7c6388b84bdd754b6007643fe416d9d1731a374",
+            "pointer": "/handbookDict/char_002_amiya/storyTextAudio/0/stories/0/storyText",
+            "parser_version": "json-pointer-v1"
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-act12d0-gavial-anonymous",
+        "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+        "name": "？？？",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "start": 71,
+        "end": 71,
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 71,
+            "line_end": 74
+          },
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 90,
+            "line_end": 99
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-act12d0-gavial-named",
+        "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+        "name": "嘉维尔",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "start": 91,
+        "end": 99,
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 71,
+            "line_end": 74
+          },
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 90,
+            "line_end": 99
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-act12d0-gavial-choice",
+        "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+        "name": "嘉维尔",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "start": 112,
+        "end": 132,
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 111,
+            "line_end": 132
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-act12d0-ceobe-anonymous",
+        "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+        "name": "？？？",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "start": 72,
+        "end": 72,
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 71,
+            "line_end": 74
+          },
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 90,
+            "line_end": 99
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-act12d0-ceobe-named",
+        "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+        "name": "刻俄柏",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "start": 91,
+        "end": 99,
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 71,
+            "line_end": 74
+          },
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 90,
+            "line_end": 99
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-act12d0-ceobe-choice",
+        "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+        "name": "刻俄柏",
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "start": 112,
+        "end": 132,
+        "evidence": [
+          {
+            "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+            "line_start": 111,
+            "line_end": 132
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-main10-feist-anonymous",
+        "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+        "name": "？？？",
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "start": 64,
+        "end": 191,
+        "evidence": [
+          {
+            "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+            "line_start": 61,
+            "line_end": 70
+          },
+          {
+            "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+            "line_start": 121,
+            "line_end": 138
+          },
+          {
+            "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+            "line_start": 164,
+            "line_end": 193
+          }
+        ]
+      },
+      {
+        "alias_id": "expansion-main10-feist-named",
+        "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+        "name": "费斯特",
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "start": 193,
+        "end": 193,
+        "evidence": [
+          {
+            "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+            "line_start": 185,
+            "line_end": 193
+          }
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "file_id": "file_ff1b691c4639f92a4cb1a3e974998b8df996b5fce041f95aa16bc47e926d0a1f",
+        "line": 529
+      },
+      {
+        "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+        "line": 140
+      },
+      {
+        "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+        "line": 45
+      },
+      {
+        "file_id": "file_6dcb9aac2a5b7e2d9b990858d5bcdf9b99dc356d1ba783c5d45ae805d8ba143c",
+        "line": 16
+      },
+      {
+        "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+        "line": 34
+      },
+      {
+        "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+        "line": 310
+      },
+      {
+        "file_id": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+        "line": 316
+      },
+      {
+        "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+        "line": 325
+      },
+      {
+        "file_id": "file_606f46f183327b115cd05436bccdfe513cdcfb998b042553529e2537cdc85527",
+        "line": 326
+      },
+      {
+        "file_id": "file_415e01a404cafd05456e2dd7fe1dff57b7fe87b241cea89d72f51d8a2f8f01c7",
+        "line": 438
+      },
+      {
+        "file_id": "file_57bbc3c6d8ba4756347b3540eb199f3301e313ec2cd71fdc67e2e4758232c59e",
+        "line": 384
+      },
+      {
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "line": 174
+      },
+      {
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "line": 300
+      },
+      {
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "line": 179
+      },
+      {
+        "file_id": "file_b6b93f04cc13879289c53e8694685a178231c62a0f511910662764d164a2f4c1",
+        "line": 303
+      },
+      {
+        "file_id": "file_5862befaced1cbded6ce0d092f77f5a9789467ccdbcd61b535a40ccf735ec7c9",
+        "line": 30
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 58
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 60
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 71
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 72
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 91
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 92
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 114
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 116
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 119
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 123
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 126
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 129
+      },
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "line": 132
+      },
+      {
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "line": 64
+      },
+      {
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "line": 68
+      },
+      {
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "line": 185
+      },
+      {
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "line": 191
+      },
+      {
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "line": 193
+      },
+      {
+        "file_id": "file_36cdb0f3c1d19dc7ba8c0ec478973af1d9725e15e93349a60cbe566b7f1cb343",
+        "line": 109
+      },
+      {
+        "file_id": "file_36cdb0f3c1d19dc7ba8c0ec478973af1d9725e15e93349a60cbe566b7f1cb343",
+        "line": 123
+      },
+      {
+        "file_id": "file_36cdb0f3c1d19dc7ba8c0ec478973af1d9725e15e93349a60cbe566b7f1cb343",
+        "line": 451
+      },
+      {
+        "file_id": "file_36cdb0f3c1d19dc7ba8c0ec478973af1d9725e15e93349a60cbe566b7f1cb343",
+        "line": 457
+      }
+    ]
+  },
+  "source": {
+    "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "inventory_sha256": "2b206bd8ec79d26fb861dcf06e2cfacf509e1e5bbf44d819c16d25f29f518a53",
+    "files": [
+      {
+        "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+        "path": "zh_CN/gamedata/story/activities/act12d0/level_act12d0_01_beg.txt",
+        "sha256": "adbf2134531cb0709c16fee1b0e9f9d30c5bf4d26939b7111916b97a248580a6"
+      },
+      {
+        "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+        "path": "zh_CN/gamedata/story/obt/main/level_main_10-04_beg.txt",
+        "sha256": "6a95c1df4650e82c887de99a90c664c1666c8eb51d81ca740ceeeaee0129dbe8"
+      },
+      {
+        "file_id": "file_36cdb0f3c1d19dc7ba8c0ec478973af1d9725e15e93349a60cbe566b7f1cb343",
+        "path": "zh_CN/gamedata/story/activities/act27side/level_act27side_03_beg.txt",
+        "sha256": "8fb16b559269014ff7db97fc2310854636208439879668a55929d03b1d11dacc"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "same-label-adjacent-speakers",
+      "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+      "rationale": "第71–74行明确存在两个声音。醒来后两人接续同一话题，嘉维尔解释玩法，刻俄柏响应并要求参与。第58–60行仅凭呼唤、听感和时序不足以达到相同证据标准。",
+      "expected": [
+        {
+          "line": 58,
+          "raw_name": "？？？",
+          "person_id": null,
+          "reason": "generic"
+        },
+        {
+          "line": 60,
+          "raw_name": "？？？",
+          "person_id": null,
+          "reason": "generic"
+        },
+        {
+          "line": 71,
+          "raw_name": "？？？",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 72,
+          "raw_name": "？？？",
+          "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 91,
+          "raw_name": "刻俄柏",
+          "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 92,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        }
+      ],
+      "controls": [
+        {
+          "line": 56,
+          "kind": "condition",
+          "key": "references",
+          "value": "3;4;5;6"
+        },
+        {
+          "line": 75,
+          "kind": "choice",
+          "key": "values",
+          "value": "1;2"
+        },
+        {
+          "line": 76,
+          "kind": "condition",
+          "key": "references",
+          "value": "1"
+        },
+        {
+          "line": 79,
+          "kind": "condition",
+          "key": "references",
+          "value": "2"
+        },
+        {
+          "line": 80,
+          "kind": "condition",
+          "key": "references",
+          "value": "1;2"
+        }
+      ],
+      "evidence": [
+        {
+          "line_start": 56,
+          "line_end": 56,
+          "byte_start": 3635,
+          "byte_end": 3669,
+          "sha256": "ec3296a5b95604dbcc980c6f0943cf4a96743ed2ee11a14bd23c518c056ec143"
+        },
+        {
+          "line_start": 56,
+          "line_end": 61,
+          "byte_start": 3635,
+          "byte_end": 3905,
+          "sha256": "9b1a2b128d1a4985fddcf5beff48d8062cc643ec14c6c3cf5366343ecc05e6de"
+        },
+        {
+          "line_start": 58,
+          "line_end": 58,
+          "byte_start": 3727,
+          "byte_end": 3769,
+          "sha256": "da5142751b27845ef2ce63b38ef095aeac39bd5931e5699d651c37d96b07558d"
+        },
+        {
+          "line_start": 60,
+          "line_end": 60,
+          "byte_start": 3836,
+          "byte_end": 3896,
+          "sha256": "c045a537a65d02e4a7d0139aec2de8789bd4f239008f07582851f376810bf7f1"
+        },
+        {
+          "line_start": 71,
+          "line_end": 71,
+          "byte_start": 4473,
+          "byte_end": 4596,
+          "sha256": "e03c06f06a25b80d9d7b52c78d1a15578d38d98ea5d3fdb002d7e92eba6f4484"
+        },
+        {
+          "line_start": 71,
+          "line_end": 74,
+          "byte_start": 4473,
+          "byte_end": 4829,
+          "sha256": "b6a6d292618ee125b1dff9eff97bca861ac2209d83885805d7c7a0f5436e0119"
+        },
+        {
+          "line_start": 72,
+          "line_end": 72,
+          "byte_start": 4596,
+          "byte_end": 4656,
+          "sha256": "3e80ffd1a21b18fe2700cfddfeeee4c7bd3460150e6672b57a786b66d5921e94"
+        },
+        {
+          "line_start": 75,
+          "line_end": 75,
+          "byte_start": 4829,
+          "byte_end": 4899,
+          "sha256": "509652f651accbba120aeaa7250ae15b5f5d1d28c6a4bace43825ab38033eb2d"
+        },
+        {
+          "line_start": 76,
+          "line_end": 76,
+          "byte_start": 4899,
+          "byte_end": 4927,
+          "sha256": "6c5058c56f3c19a964d8305abe4164cff95d03f9aad14376787b3a1df5926fc6"
+        },
+        {
+          "line_start": 79,
+          "line_end": 79,
+          "byte_start": 5118,
+          "byte_end": 5146,
+          "sha256": "0bc16d177b3b3e9599838a9a17accf6defe75350e1b546a226a8d240dd8ff897"
+        },
+        {
+          "line_start": 80,
+          "line_end": 80,
+          "byte_start": 5146,
+          "byte_end": 5176,
+          "sha256": "ebb4808b1efe8f8fad8b100ec2083c8dc20475d3db949cf95ac5f250b3015ef4"
+        },
+        {
+          "line_start": 90,
+          "line_end": 99,
+          "byte_start": 5640,
+          "byte_end": 6360,
+          "sha256": "5656a6c8a20603e8326b87d60f50d7c147aabcef7e387821c879c210b4b2ff78"
+        },
+        {
+          "line_start": 91,
+          "line_end": 91,
+          "byte_start": 5656,
+          "byte_end": 5719,
+          "sha256": "1427e9a52a509fce0607726c2159725bba59d61926db98feff48aee4e3b069e6"
+        },
+        {
+          "line_start": 92,
+          "line_end": 92,
+          "byte_start": 5719,
+          "byte_end": 5833,
+          "sha256": "4efc0130d6586354ab1a606275700ff6e2eba28b83efaafc908db83e56dfc117"
+        }
+      ]
+    },
+    {
+      "case": "nested-choice-and-return",
+      "file_id": "file_382c0737240c75df2a9c47adde27d0ce912e894d93801a787c3d176aa401768d",
+      "rationale": "同一具名人物出现在互斥回复及汇合位置。按位置核对外层、内层与回到外层的原始控制行，并保留各条显示名。",
+      "expected": [
+        {
+          "line": 114,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 116,
+          "raw_name": "刻俄柏",
+          "person_id": "person_c0da9424c89b44c3af373a8ca1ba2193",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 119,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 123,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 126,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 129,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 132,
+          "raw_name": "嘉维尔",
+          "person_id": "person_72448e0a25a24f7b8b6b42eefe8ec72e",
+          "reason": "scoped_alias"
+        }
+      ],
+      "controls": [
+        {
+          "line": 111,
+          "kind": "choice",
+          "key": "values",
+          "value": "1;2;3"
+        },
+        {
+          "line": 112,
+          "kind": "condition",
+          "key": "references",
+          "value": "1"
+        },
+        {
+          "line": 117,
+          "kind": "condition",
+          "key": "references",
+          "value": "2"
+        },
+        {
+          "line": 120,
+          "kind": "choice",
+          "key": "values",
+          "value": "4;5"
+        },
+        {
+          "line": 121,
+          "kind": "condition",
+          "key": "references",
+          "value": "4"
+        },
+        {
+          "line": 124,
+          "kind": "condition",
+          "key": "references",
+          "value": "5"
+        },
+        {
+          "line": 127,
+          "kind": "condition",
+          "key": "references",
+          "value": "3"
+        },
+        {
+          "line": 130,
+          "kind": "condition",
+          "key": "references",
+          "value": "1;3;4;5"
+        }
+      ],
+      "evidence": [
+        {
+          "line_start": 111,
+          "line_end": 111,
+          "byte_start": 6819,
+          "byte_end": 6913,
+          "sha256": "c4db6804e86fb0281f1a9f877797f1042aaeff4573e492776377908e97088fa4"
+        },
+        {
+          "line_start": 111,
+          "line_end": 132,
+          "byte_start": 6819,
+          "byte_end": 7933,
+          "sha256": "c4e42fd5f9717a25f6ab57a1d132ee8bcd83fd5303e5fe6117aab16332467dc5"
+        },
+        {
+          "line_start": 112,
+          "line_end": 112,
+          "byte_start": 6913,
+          "byte_end": 6941,
+          "sha256": "6c5058c56f3c19a964d8305abe4164cff95d03f9aad14376787b3a1df5926fc6"
+        },
+        {
+          "line_start": 114,
+          "line_end": 114,
+          "byte_start": 7015,
+          "byte_end": 7072,
+          "sha256": "c625da199c0609b84a122721cdcabbeaf4659bb324f45a49c09034ddab484d9b"
+        },
+        {
+          "line_start": 116,
+          "line_end": 116,
+          "byte_start": 7146,
+          "byte_end": 7182,
+          "sha256": "a1425bc90ee19ceca040764adb5858e7eb2806389d77fc7b384bacf4efb678bd"
+        },
+        {
+          "line_start": 117,
+          "line_end": 117,
+          "byte_start": 7182,
+          "byte_end": 7210,
+          "sha256": "0bc16d177b3b3e9599838a9a17accf6defe75350e1b546a226a8d240dd8ff897"
+        },
+        {
+          "line_start": 119,
+          "line_end": 119,
+          "byte_start": 7250,
+          "byte_end": 7322,
+          "sha256": "26077b2f8b83d6227a35546a9c6d5c3692a3c6318585e92008c574a2d1ab217c"
+        },
+        {
+          "line_start": 120,
+          "line_end": 120,
+          "byte_start": 7322,
+          "byte_end": 7395,
+          "sha256": "996db81577575feb07a2eb2eca34b4e4b11fc3f89df3afc255680348ae98422a"
+        },
+        {
+          "line_start": 121,
+          "line_end": 121,
+          "byte_start": 7395,
+          "byte_end": 7423,
+          "sha256": "0fc092236e3b9ba8ccde21aad1ed49066e5f718d34309e54f2f0294e58c6f69d"
+        },
+        {
+          "line_start": 123,
+          "line_end": 123,
+          "byte_start": 7461,
+          "byte_end": 7521,
+          "sha256": "de236d43a3f647513ca53742a09537895e43875fd6bdcac13e0215b2daeadd01"
+        },
+        {
+          "line_start": 124,
+          "line_end": 124,
+          "byte_start": 7521,
+          "byte_end": 7549,
+          "sha256": "b65958b760d3a8d72d76c99c23c7c36c36c4ab89a846a07d2322b16d002298f8"
+        },
+        {
+          "line_start": 126,
+          "line_end": 126,
+          "byte_start": 7589,
+          "byte_end": 7652,
+          "sha256": "53b5837a734350f41876d2bd2686c6e132fd8122a1433c8c164d160b8e2ea156"
+        },
+        {
+          "line_start": 127,
+          "line_end": 127,
+          "byte_start": 7652,
+          "byte_end": 7680,
+          "sha256": "5e286c2b7e79f4d19950ac8908a86df826f1b2c17c0ccd2e339abca84940595d"
+        },
+        {
+          "line_start": 129,
+          "line_end": 129,
+          "byte_start": 7720,
+          "byte_end": 7750,
+          "sha256": "4df8bb3feb54cde224960b2e92b6033ef54c778e01cd7808ee6fcf725c1fc802"
+        },
+        {
+          "line_start": 130,
+          "line_end": 130,
+          "byte_start": 7750,
+          "byte_end": 7784,
+          "sha256": "cc012ed2a6826b45f3f555713dca99f5d0122171caf1265752ec594cd9a67dcd"
+        },
+        {
+          "line_start": 132,
+          "line_end": 132,
+          "byte_start": 7858,
+          "byte_end": 7933,
+          "sha256": "53047f0437540d933ca31cdf4389e043121c84aa35b3a6630d2cf885bc337524"
+        }
+      ]
+    },
+    {
+      "case": "alias-confirmed-by-introduction",
+      "file_id": "file_0dec16978f56866b8310e239b2a46ecd62e4d9e2b8aa244029d5236895ac748c",
+      "rationale": "匿名发言人先后与同一组谈话对象交换关于俘虏和无人机的信息，之后自报费斯特并介绍搭档洛洛，署名随即切换。",
+      "expected": [
+        {
+          "line": 64,
+          "raw_name": "？？？",
+          "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 68,
+          "raw_name": "？？？",
+          "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 185,
+          "raw_name": "？？？",
+          "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 191,
+          "raw_name": "？？？",
+          "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+          "reason": "scoped_alias"
+        },
+        {
+          "line": 193,
+          "raw_name": "费斯特",
+          "person_id": "person_1c80cde8e93e44a18410bfdc9abef5b1",
+          "reason": "scoped_alias"
+        }
+      ],
+      "controls": [
+        {
+          "line": 61,
+          "kind": "choice",
+          "key": "values",
+          "value": "1;2;3"
+        },
+        {
+          "line": 62,
+          "kind": "condition",
+          "key": "references",
+          "value": "1;2;3"
+        }
+      ],
+      "evidence": [
+        {
+          "line_start": 61,
+          "line_end": 61,
+          "byte_start": 3207,
+          "byte_end": 3306,
+          "sha256": "2005b212cc1a52eb5ce68b7895b8cd577edb16ba93dfdb82192be5173e964587"
+        },
+        {
+          "line_start": 61,
+          "line_end": 70,
+          "byte_start": 3207,
+          "byte_end": 3894,
+          "sha256": "80e1a6ea124493ea618aade4f6e8649307522038a47ae53f41012a652a04f557"
+        },
+        {
+          "line_start": 62,
+          "line_end": 62,
+          "byte_start": 3306,
+          "byte_end": 3338,
+          "sha256": "e9b3f55583451e0a5c185c8b010839c16745bf7c2c79281fe7032bfc38e64944"
+        },
+        {
+          "line_start": 64,
+          "line_end": 64,
+          "byte_start": 3376,
+          "byte_end": 3434,
+          "sha256": "c5525c901d9faa473e79df16cce5e12d61fa93b9d2abce9d73ac03d93da41556"
+        },
+        {
+          "line_start": 68,
+          "line_end": 68,
+          "byte_start": 3646,
+          "byte_end": 3788,
+          "sha256": "584260eff48f7ad304ce7c64477edf407a41b48d5d653bf20965f26c414d87e8"
+        },
+        {
+          "line_start": 121,
+          "line_end": 138,
+          "byte_start": 6525,
+          "byte_end": 7619,
+          "sha256": "d335da22b700741a2027c0364c37c0052aabaada5cd40a7537c020c85118b483"
+        },
+        {
+          "line_start": 164,
+          "line_end": 193,
+          "byte_start": 9438,
+          "byte_end": 11099,
+          "sha256": "0f467706c0c2e182befb50a525f33cbd151d9b15a7b109ac38789bf3f9b4a20c"
+        },
+        {
+          "line_start": 185,
+          "line_end": 185,
+          "byte_start": 10535,
+          "byte_end": 10716,
+          "sha256": "f1ebbbcf2cfd5c36d4a0e1d9222c6d897b461c39527216893b06ce0c47fa5a16"
+        },
+        {
+          "line_start": 185,
+          "line_end": 193,
+          "byte_start": 10535,
+          "byte_end": 11099,
+          "sha256": "e6427e7720598b3cc83eb6764ed3548d41f12901324d425dc224ba60a9514da4"
+        },
+        {
+          "line_start": 191,
+          "line_end": 191,
+          "byte_start": 10921,
+          "byte_end": 10991,
+          "sha256": "08b0093ab586cf580488114cc2ecabd851c62588875abba6767bf9d7e13fb763"
+        },
+        {
+          "line_start": 193,
+          "line_end": 193,
+          "byte_start": 11029,
+          "byte_end": 11099,
+          "sha256": "470b0d17e35daf6da1e3463511582c530ba44172889f4d16f2d09cf4494c2eff"
+        }
+      ]
+    },
+    {
+      "case": "generic-label-without-identity",
+      "file_id": "file_36cdb0f3c1d19dc7ba8c0ec478973af1d9725e15e93349a60cbe566b7f1cb343",
+      "rationale": "博物馆段的修饰性署名接续普通署名，谈话确认了亲属姓名。海边段再次使用同一普通称呼。样本证据只将这些称呼定位至各自场景，人物归属仍待定。",
+      "expected": [
+        {
+          "line": 109,
+          "raw_name": "小女孩",
+          "person_id": null,
+          "reason": "generic"
+        },
+        {
+          "line": 123,
+          "raw_name": "天真的小女孩",
+          "person_id": null,
+          "reason": "generic"
+        },
+        {
+          "line": 451,
+          "raw_name": "小女孩",
+          "person_id": null,
+          "reason": "generic"
+        },
+        {
+          "line": 457,
+          "raw_name": "小女孩",
+          "person_id": null,
+          "reason": "generic"
+        }
+      ],
+      "controls": [],
+      "evidence": [
+        {
+          "line_start": 107,
+          "line_end": 133,
+          "byte_start": 6725,
+          "byte_end": 8289,
+          "sha256": "968b0fa5ccb3d7a5bee9d6aaf54c438142d318a00f4e5d2ce0ba6e3a1dcdecd7"
+        },
+        {
+          "line_start": 109,
+          "line_end": 109,
+          "byte_start": 6824,
+          "byte_end": 6903,
+          "sha256": "39443fac68f8fa99949ed071614fad4d7ce8bb1af88f8eb1813dbb1856fb13c1"
+        },
+        {
+          "line_start": 123,
+          "line_end": 123,
+          "byte_start": 7565,
+          "byte_end": 7629,
+          "sha256": "bb07fd1274f1ecae3f493e84e8eea2ac5c8b53cbdbbdf2a726c92fc7e40a5041"
+        },
+        {
+          "line_start": 449,
+          "line_end": 461,
+          "byte_start": 28505,
+          "byte_end": 29461,
+          "sha256": "fc18afa3ef61deaf053913ef80e7f10f79d6c1f82f6b9e925021852dbc004ca4"
+        },
+        {
+          "line_start": 451,
+          "line_end": 451,
+          "byte_start": 28616,
+          "byte_end": 28674,
+          "sha256": "6c4b552bb06c8df98ae84254abcbff3b6f9f261a8837ff5ab1dfedeec2d0fe95"
+        },
+        {
+          "line_start": 457,
+          "line_end": 457,
+          "byte_start": 29059,
+          "byte_end": 29195,
+          "sha256": "1477913d2076801d4dfbf689e70998f56825b7c27193253606cc7cafe3a1e879"
+        }
+      ]
+    }
+  ]
+}

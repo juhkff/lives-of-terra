@@ -1,0 +1,103 @@
+{
+  "source_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "cases": [
+    {
+      "id": "A",
+      "path": "zh_CN/gamedata/story/activities/act15d5/level_act15d5_st03.txt",
+      "file_id": "file_ff1b691c4639f92a4cb1a3e974998b8df996b5fce041f95aa16bc47e926d0a1f",
+      "file_sha256": "f7699685a85d555389c61b6b290efce0fa78b57bb35a7e8db614fe3e6ea81d23",
+      "target_range": [
+        443,
+        455
+      ],
+      "target_line": 449,
+      "person": "朵拉",
+      "context_range": [
+        503,
+        533
+      ],
+      "context_evidence_lines": [
+        506,
+        513,
+        529
+      ],
+      "context_id": "K4"
+    },
+    {
+      "id": "B",
+      "path": "zh_CN/gamedata/story/obt/memory/story_shotst_1_1.txt",
+      "file_id": "file_77025db88260b0c6df62c4f3dc286a6284399bc7595215ed07801cb0436f435f",
+      "file_sha256": "762bad6dffbe778ce45f3934a29077e2aaedfb8c936739f5ec8827ca82d62303",
+      "target_range": [
+        148,
+        179
+      ],
+      "target_line": 163,
+      "person": "吉安娜",
+      "context_range": [
+        139,
+        146
+      ],
+      "context_evidence_lines": [
+        140,
+        146
+      ],
+      "context_id": "K2"
+    },
+    {
+      "id": "C",
+      "path": "zh_CN/gamedata/story/obt/memory/story_mgllan_1_1.txt",
+      "file_id": "file_6dcb9aac2a5b7e2d9b990858d5bcdf9b99dc356d1ba783c5d45ae805d8ba143c",
+      "file_sha256": "1093214583f177de0ed1404df8400d4aa8e98b0b8e63cf3b0f82c0fcd5684153",
+      "target_range": [
+        14,
+        19
+      ],
+      "target_line": 16,
+      "person": "麦哲伦",
+      "context_range": [
+        11,
+        13
+      ],
+      "context_evidence_lines": [
+        11,
+        13
+      ],
+      "context_id": "K3"
+    },
+    {
+      "id": "D",
+      "path": "zh_CN/gamedata/story/obt/memory/story_sqrrel_2_1.txt",
+      "file_id": "file_02840f245176833824464f491afcbadf609f808d2b5c1f8b8a16eb0154698b2a",
+      "file_sha256": "2f0906563615f1523991ecbf687707847cab5fa7882ed6257692f4ec80de5c39",
+      "target_range": [
+        373,
+        381
+      ],
+      "target_line": 377,
+      "person": "萌萌",
+      "context_range": [
+        382,
+        387
+      ],
+      "context_evidence_lines": [
+        383
+      ],
+      "context_id": "K1"
+    },
+    {
+      "id": "E",
+      "path": "zh_CN/gamedata/story/obt/memory/story_chnut_1_1.txt",
+      "file_id": "file_a6972e9346c4bbe4d85e059ca630a866deecd6755136377b3645432b261063de",
+      "file_sha256": "ed86a9539a64b7162ac2b6b80fc49022a979bb7f590edad778698b6c12962f51",
+      "target_range": [
+        646,
+        671
+      ],
+      "target_line": 671,
+      "person": null,
+      "context_range": null,
+      "context_evidence_lines": []
+    }
+  ]
+}

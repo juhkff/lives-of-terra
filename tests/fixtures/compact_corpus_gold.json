@@ -5,7 +5,7 @@
     "method": "先读 compact.py/当前计划确定保守契约；用原始前缀正则只定位候选；随后以 read 工具逐段读固定源原文，再人工指定预期。未调用 convert_story，未复写/生成全量转换。程序只填充来源、已读原文字节及手工指定的断言。",
     "candidate_sha256": "faa579ce7c6138067ea304cabad787319ad4309345330bc038fc0fe0fb0f18e2",
     "note": "人工先读固定原文指定预期；此文件仅精简证据冗余，未从转换结果生成预期。否定推论为人工验收边界，结构测试不代表语义准确率。",
-    "versioned_expectations": "story-04:642 和 story-06:296/298 的当前 cue/text 精确预期依据重新阅读的原文字面及独立 playback_gold 冻结边界；原 unknown 预期按旧 compact.py SHA256 b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39 保留用于历史回放。开发期转换标识保持 compact-sample-v1，不以版本号选择实现。其他断言不变，未放宽文本或属性匹配。"
+    "versioned_expectations": "story-04:642 和 story-06:296/298 的当前 cue/text 精确预期依据重新阅读的原文字面及独立 playback_gold 冻结边界；原 unknown 预期按旧 compact.py SHA256 b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39 保留用于历史回放。开发期转换标识保持 compact-sample-v1，不以版本号选择实现。其他断言不变，未放宽文本或属性匹配。 story-13 的五条 Sticker 正文直接按早期已核定原文的引号文字计算摘要，三个旧实现仍按代码哈希使用原预期。"
   },
   "cases": [
     {
@@ -345,7 +345,7 @@
     },
     {
       "id": "story-04",
-      "title": "相邻两次单项 Decision 与未支持音效 channel",
+      "title": "相邻两次单项 Decision 与音效频道字面属性",
       "source_type": "story_or_related_text",
       "coverage": [
         "multiple_decisions",
@@ -363,18 +363,84 @@
           "type": "segment_equals",
           "line": 633,
           "expected": {
-            "kind": "unknown",
-            "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
-            "rule": "unknown.preserve-line"
+            "kind": "cue",
+            "text": "〔立绘槽位设置：slot=l，name=avg_npc_896_1#2$1，posfrom=-300,0，posto=150,0，duration=0，isblock=true〕",
+            "attributes": {
+              "slot": "l",
+              "name": "avg_npc_896_1#2$1",
+              "posfrom": "-300,0",
+              "posto": "150,0",
+              "duration": "0",
+              "isblock": "true"
+            },
+            "rule": "cue.charslot-extended"
+          },
+          "historical_expected_by_code_sha256": {
+            "1eaf14d9dd3ccdb0e4d16f5b619dd9e1239d084e44c6cd3d0c8bf7278b85f21d": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "4640359fee34fa56ebeb7cb04a063303e7e76a5eed9ed5a03e3f5a6e5cc2bfe8": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"l\", name = \"avg_npc_896_1#2$1\", posfrom=\"-300,0\", posto=\"150,0\", duration=0, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
           "type": "segment_equals",
           "line": 637,
           "expected": {
-            "kind": "unknown",
-            "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
-            "rule": "unknown.preserve-line"
+            "kind": "cue",
+            "text": "〔停止音效：channel=rungeneral，fadetime=0.5〕",
+            "attributes": {
+              "channel": "rungeneral",
+              "fadetime": "0.5"
+            },
+            "rule": "cue.stopsound-extended"
+          },
+          "historical_expected_by_code_sha256": {
+            "1eaf14d9dd3ccdb0e4d16f5b619dd9e1239d084e44c6cd3d0c8bf7278b85f21d": {
+              "kind": "unknown",
+              "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
+              "rule": "unknown.preserve-line"
+            },
+            "4640359fee34fa56ebeb7cb04a063303e7e76a5eed9ed5a03e3f5a6e5cc2bfe8": {
+              "kind": "unknown",
+              "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
+              "rule": "unknown.preserve-line"
+            },
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[StopSound(channel=\"rungeneral\", fadetime=0.5)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
@@ -390,7 +456,11 @@
           "expected": {
             "kind": "cue",
             "text": "〔立绘槽位资源：slot=l，name=avg_npc_896_1#1$1，focus=l〕",
-            "attributes": {"slot": "l", "name": "avg_npc_896_1#1$1", "focus": "l"},
+            "attributes": {
+              "slot": "l",
+              "name": "avg_npc_896_1#1$1",
+              "focus": "l"
+            },
             "rule": "cue.charslot"
           }
         },
@@ -398,9 +468,42 @@
           "type": "segment_equals",
           "line": 652,
           "expected": {
-            "kind": "unknown",
-            "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
-            "rule": "unknown.preserve-line"
+            "kind": "cue",
+            "text": "〔立绘槽位设置：slot=m，name=char_003_kalts_1#1，duration=2，isblock=true〕",
+            "attributes": {
+              "slot": "m",
+              "name": "char_003_kalts_1#1",
+              "duration": "2",
+              "isblock": "true"
+            },
+            "rule": "cue.charslot-extended"
+          },
+          "historical_expected_by_code_sha256": {
+            "1eaf14d9dd3ccdb0e4d16f5b619dd9e1239d084e44c6cd3d0c8bf7278b85f21d": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "4640359fee34fa56ebeb7cb04a063303e7e76a5eed9ed5a03e3f5a6e5cc2bfe8": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[charslot(slot = \"m\", name = \"char_003_kalts_1#1\",duration=2, isblock=true)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
@@ -585,7 +688,15 @@
           "expected": {
             "kind": "text",
             "text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。",
-            "attributes": {"text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。", "x": "300", "y": "370", "alignment": "left", "size": "24", "delay": "0.04", "width": "700"},
+            "attributes": {
+              "text": "虽然姐姐不能下山来见你，但听到你健康安全的消息，姐姐心里就比什么都要高兴。",
+              "x": "300",
+              "y": "370",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
             "rule": "text.subtitle-literal"
           }
         },
@@ -611,7 +722,15 @@
           "expected": {
             "kind": "text",
             "text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……",
-            "attributes": {"text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……", "x": "300", "y": "370", "alignment": "left", "size": "24", "delay": "0.04", "width": "700"},
+            "attributes": {
+              "text": "要记得去向其他家的人问好，报告你平安的消息，早睡早起，也不要忘了每天两次向耶拉冈德的祷告，还有，不准爬山……",
+              "x": "300",
+              "y": "370",
+              "alignment": "left",
+              "size": "24",
+              "delay": "0.04",
+              "width": "700"
+            },
             "rule": "text.subtitle-literal"
           }
         },
@@ -990,27 +1109,78 @@
           "type": "segment_equals",
           "line": 10,
           "expected": {
-            "kind": "unknown",
-            "text": "[Sticker(id=\"st1\", text=\"<i>亲爱的K先生：</i>\", x=200,y=170, alignment=\"left\", size=24, delay=0.04, width=700)]",
-            "rule": "unknown.preserve-line"
+            "kind": "text",
+            "text_sha256": "e5bad501704d1803e777d48d1527e46e760089fc1a6bb057e8edefab2873ff45",
+            "rule": "text.sticker-literal"
+          },
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st1\", text=\"<i>亲爱的K先生：</i>\", x=200,y=170, alignment=\"left\", size=24, delay=0.04, width=700)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st1\", text=\"<i>亲爱的K先生：</i>\", x=200,y=170, alignment=\"left\", size=24, delay=0.04, width=700)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st1\", text=\"<i>亲爱的K先生：</i>\", x=200,y=170, alignment=\"left\", size=24, delay=0.04, width=700)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
           "type": "segment_equals",
           "line": 12,
           "expected": {
-            "kind": "unknown",
-            "text": "[Sticker(id=\"st2\", text=\"<i>祝您一切顺利。我在凌晨的曼斯菲尔德监狱里给您写信。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
-            "rule": "unknown.preserve-line"
+            "kind": "text",
+            "text_sha256": "19177e8a9abed0d34da2d231dcbea9a538dff93389f909c8890983a457c75070",
+            "rule": "text.sticker-literal"
+          },
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st2\", text=\"<i>祝您一切顺利。我在凌晨的曼斯菲尔德监狱里给您写信。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st2\", text=\"<i>祝您一切顺利。我在凌晨的曼斯菲尔德监狱里给您写信。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st2\", text=\"<i>祝您一切顺利。我在凌晨的曼斯菲尔德监狱里给您写信。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
           "type": "segment_equals",
           "line": 13,
           "expected": {
-            "kind": "unknown",
-            "text": "[Sticker(id=\"st3\", text=\"<i>这里的情况同我潜入时相比，没有多大变化。</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
-            "rule": "unknown.preserve-line"
+            "kind": "text",
+            "text_sha256": "ad2f849741eac843fe41487bab3f2ed8de82f137f145210d20154f7ed115806b",
+            "rule": "text.sticker-literal"
+          },
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st3\", text=\"<i>这里的情况同我潜入时相比，没有多大变化。</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st3\", text=\"<i>这里的情况同我潜入时相比，没有多大变化。</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st3\", text=\"<i>这里的情况同我潜入时相比，没有多大变化。</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
@@ -1026,18 +1196,52 @@
           "type": "segment_equals",
           "line": 16,
           "expected": {
-            "kind": "unknown",
-            "text": "[Sticker(id=\"st4\", text=\"<i>狱警们耀武扬威、无所事事，犯人们把过剩的精力发泄在打架斗殴之中。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
-            "rule": "unknown.preserve-line"
+            "kind": "text",
+            "text_sha256": "62c3f952e9a33d5948826d94df8562bbda65a5f46051444551995b33cf82c7df",
+            "rule": "text.sticker-literal"
+          },
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st4\", text=\"<i>狱警们耀武扬威、无所事事，犯人们把过剩的精力发泄在打架斗殴之中。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st4\", text=\"<i>狱警们耀武扬威、无所事事，犯人们把过剩的精力发泄在打架斗殴之中。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st4\", text=\"<i>狱警们耀武扬威、无所事事，犯人们把过剩的精力发泄在打架斗殴之中。</i>\", x=300,y=260, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {
           "type": "segment_equals",
           "line": 17,
           "expected": {
-            "kind": "unknown",
-            "text": "[Sticker(id=\"st5\", text=\"<i>至于我，犯人和狱警们待我很——</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
-            "rule": "unknown.preserve-line"
+            "kind": "text",
+            "text_sha256": "1f5d74cd96c6cc3f25750935a2324dfa6fe6ad5bcd88130f24a59ab87cb023c3",
+            "rule": "text.sticker-literal"
+          },
+          "historical_expected_by_code_sha256": {
+            "b99317f80bd75f2d672536aa31c292df19d43af37bb4d96f3dfd888604bb9e39": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st5\", text=\"<i>至于我，犯人和狱警们待我很——</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "3a160a2a2f52db7ff9806ca1ee7a251cdfea025485c736f681438033051dab05": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st5\", text=\"<i>至于我，犯人和狱警们待我很——</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            },
+            "ba1ca967ae8b1a134dacf324fcb3f4f690459effa03dad25b3e7e19e9342c3ca": {
+              "kind": "unknown",
+              "text": "[Sticker(id=\"st5\", text=\"<i>至于我，犯人和狱警们待我很——</i>\", x=300,y=340, alignment=\"left\", size=24, delay=0.04, width=900)]",
+              "rule": "unknown.preserve-line"
+            }
           }
         },
         {

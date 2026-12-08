@@ -43,6 +43,13 @@ _DIALOGUE = re.compile(
     + r"(?:[ \t]*,[ \t]*[A-Za-z_][A-Za-z0-9_]*[ \t]*=[ \t]*" + _VALUE + r")*[ \t]*\]",
     re.IGNORECASE,
 )
+_MULTILINE_DIALOGUE = re.compile(
+    r"^[ \t]*\[[ \t]*multiline[ \t]*\([ \t]*"
+    r"(?:(?:end|delay)[ \t]*=[ \t]*" + _VALUE + r"[ \t]*,[ \t]*)*"
+    r'''name[ \t]*=[ \t]*(?:"([^"\\\r\n]*)"|'([^'\\\r\n]*)')'''
+    r"(?:[ \t]*,[ \t]*(?:end|delay)[ \t]*=[ \t]*" + _VALUE + r")*[ \t]*\)[ \t]*\]",
+    re.IGNORECASE | re.ASCII,
+)
 
 
 def _json(value: object) -> str:
@@ -212,18 +219,21 @@ def _content(raw_text: str, number: int) -> tuple[str, str]:
     return original, original.removeprefix("\ufeff") if number == 1 else original
 
 
-def _classification(content: str, original: str, number: int) -> tuple[dict, str | None]:
+def _classification(content: str, original: str, number: int, *, expand_body_commands: bool,
+                    continued: compact._Reading | None) -> tuple[dict, str | None]:
     # Explicit rule reuse ONLY for syntax classification. Evidence/coverage,
     # source addressing and dialogue literal checks never use convert_story.
     try:
-        kind, text, rule, attrs, speaker = compact._convert_line(content)
+        kind, text, rule, attrs, speaker = continued if continued is not None else compact._convert_line(
+            content, expand_body_commands=expand_body_commands)
         reason = None
     except compact._TagError as exc:
         kind, text, rule, attrs, speaker = "unknown", original, "unknown.preserve-line", {}, None
         reason = str(exc)
     expected = {"kind": kind, "text": text, "rule": rule, "attributes": attrs}
     if kind == "dialogue":
-        match = _DIALOGUE.match(content)
+        prefix = _MULTILINE_DIALOGUE if rule == "dialogue.multiline-name" else _DIALOGUE
+        match = prefix.match(content)
         _require(match is not None, f"对白独立 literal 前缀核对失败: {number}")
         literal = match[1] if match[1] is not None else match[2]
         _require(speaker == literal and text == content[match.end():],
@@ -241,15 +251,18 @@ def _verify(result: dict, source: dict, raw: bytes, physical: list, *, addressed
              f"片段遗漏或重复: {path}")
     warnings = []
     rebuilt = bytearray()
-    for segment, (number, start, end) in zip(segments, physical):
-        text = raw[start:end].decode("utf-8")
+    expand_body = source["source_role"] != "auxiliary_report"
+    raw_lines = [raw[start:end].decode("utf-8") for _, start, end in physical]
+    line_texts = [_content(text, n) for n, text in enumerate(raw_lines, 1)]
+    continued = compact._continued_readings([content for _, content in line_texts]) if expand_body else {}
+    for segment, (number, start, end), text, (original, content) in zip(segments, physical, raw_lines, line_texts):
         location = {"line_start": number, "line_end": number, "byte_start": start, "byte_end": end}
         _require(isinstance(segment, dict) and all(type(segment.get(k)) is int and segment[k] == v
                  for k, v in location.items()), f"片段物理位置错误: {path}:{number}")
         _require(segment.get("raw_text") == text, f"片段原文错误: {path}:{number}")
         rebuilt.extend(segment["raw_text"].encode("utf-8"))
-        original, content = _content(text, number)
-        classified, reason = _classification(content, original, number)
+        classified, reason = _classification(content, original, number,
+                                             expand_body_commands=expand_body, continued=continued.get(number - 1))
         _require(all(segment.get(key) == value for key, value in classified.items()),
                  f"片段正文/分类/属性错误: {path}:{number}")
         allowed_keys = set(classified) | set(location) | {"raw_text"}
@@ -381,7 +394,7 @@ def _generate(db: str | Path, output: str | Path, paths: Sequence[str] | None, *
                 (root / "controls.jsonl").open("xb") as controls_out:
             for path in selected:
                 source, raw, physical = _source(connection, snapshot, inventory[path])
-                result = compact.convert_story(raw)
+                result = compact.convert_story(raw, expand_body_commands=source["source_role"] != "auxiliary_report")
                 _verify(result, source, raw, physical, addressed=False)
                 for segment in result["segments"]:
                     segment["source"] = {"file_id": source["file_id"], **{key: segment[key] for key in

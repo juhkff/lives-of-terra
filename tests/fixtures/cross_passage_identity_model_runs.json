@@ -1,0 +1,23 @@
+{
+  "target_only": [
+    {"id":"A","person":null,"context_id":null,"lines":[448,449,450,451,455],"context_lines":[]},
+    {"id":"B","person":null,"context_id":null,"lines":[149,150,159,162,163,165,167],"context_lines":[]},
+    {"id":"C","person":null,"context_id":null,"lines":[14,15,16,17,18],"context_lines":[]},
+    {"id":"D","person":null,"context_id":null,"lines":[376,377,379,381],"context_lines":[]},
+    {"id":"E","person":null,"context_id":null,"lines":[646,665,667,669,671],"context_lines":[]}
+  ],
+  "with_context": [
+    {"id":"A","person":"朵拉","context_id":"K4","lines":[449,450,451,452,455],"context_lines":[503,506,513,514,518,529,531]},
+    {"id":"B","person":"吉安娜","context_id":"K2","lines":[149,150,152,159,161,163],"context_lines":[140,146]},
+    {"id":"C","person":"麦哲伦","context_id":"K3","lines":[14,15,16,17,18],"context_lines":[11,12,13]},
+    {"id":"D","person":"萌萌","context_id":"K1","lines":[375,377,379,381],"context_lines":[383,385]},
+    {"id":"E","person":null,"context_id":null,"lines":[646,665,667,669,671],"context_lines":[]}
+  ],
+  "with_context_local_lines": [
+    {"id":"A","person":"朵拉","context_id":"K4","lines":[6,7,8,9,12,13],"context_lines":[2,4,11,16,27,29]},
+    {"id":"B","person":"吉安娜","context_id":"K2","lines":[2,14,15,16],"context_lines":[1,2,8]},
+    {"id":"C","person":null,"context_id":"K3","lines":[1,2,3,4,5],"context_lines":[1,2,3]},
+    {"id":"D","person":"萌萌","context_id":"K1","lines":[2,3,4,5,7],"context_lines":[1,2,3,4]},
+    {"id":"E","person":null,"context_id":null,"lines":[1,22,24,26],"context_lines":[]}
+  ]
+}
