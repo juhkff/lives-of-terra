@@ -31,6 +31,10 @@
 | [人物归属验收](plans/completed/2026-12-07-person-sample.md) | 独立金标、追加更正及重建结果 | 保留实际验证记录 |
 | [人物归属编辑验收](plans/completed/2026-12-07-person-editor.md) | 扩展样本、单条归属修订及浏览器验收 | 保留实际验证记录 |
 | [维什戴尔短传验收](plans/completed/2026-12-07-biography-sample.md) | 五句样稿、逐句证据与复查演练 | 保留实际验证记录 |
+| [列传写法](biography-writing.md) | 纪传体改编的选材、剪裁、场面化与引语规范 | 写法规范变化时 |
+| [全量列传验收](plans/completed/2026-12-09-w-full-biography.md) | 固定语料端到端覆盖、4,971 条候选复核与证据回放 | 保留实际验证记录 |
+| [纪传体重编验收](plans/completed/2026-12-09-w-biography-recompile.md) | 无题分段稿的逐句断言与阅读稿回放 | 保留实际验证记录 |
+| [场面化重编验收](plans/completed/2026-12-09-w-biography-scene.md) | 主线剪裁、锚点引语裁剪、收束段改写与重放、撤回隔离验证 | 保留实际验证记录 |
 | [维什戴尔事实抽取对照](w-fact-extraction.md) | 预设参考、独立模型输出与逐条评阅 | 保留实际验证记录 |
 | [阿米娅事实抽取对照](amiya-fact-extraction.md) | 档案句段引用、视角和两份临床档案复测 | 保留实际验证记录 |
 | [逐段认人与姓名检索对照](scene-person-retrieval.md) | 匿名署名、代称、转述和待确认归属 | 保留实际验证记录 |
