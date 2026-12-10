@@ -10,6 +10,8 @@
 
 [文档索引](docs/README.md) 说明各类文档的职责。`docs/archive/` 是历史材料，按需查阅；其中被新方案替代的结论不作为执行要求。
 
+人物列传的写作、修订和审阅使用 [方舟人物列传写作与审稿 Skill](.agents/skills/terra-biography-writing/SKILL.md)。
+
 ## 工作方式
 
 - 先检查仓库实际状态和已有修改，再动文件。保留用户或其他协作者未完成的变更。

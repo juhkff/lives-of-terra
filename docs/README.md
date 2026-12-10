@@ -32,9 +32,15 @@
 | [人物归属编辑验收](plans/completed/2026-12-07-person-editor.md) | 扩展样本、单条归属修订及浏览器验收 | 保留实际验证记录 |
 | [维什戴尔短传验收](plans/completed/2026-12-07-biography-sample.md) | 五句样稿、逐句证据与复查演练 | 保留实际验证记录 |
 | [列传写法](biography-writing.md) | 纪传体改编的选材、剪裁、场面化与引语规范 | 写法规范变化时 |
+| [列传写作与审稿 Skill](../.agents/skills/terra-biography-writing/SKILL.md) | 面向 AI 的材料复核、场景组织和独立审稿步骤 | 写作或审稿步骤变化时 |
 | [全量列传验收](plans/completed/2026-12-09-w-full-biography.md) | 固定语料端到端覆盖、4,971 条候选复核与证据回放 | 保留实际验证记录 |
 | [纪传体重编验收](plans/completed/2026-12-09-w-biography-recompile.md) | 无题分段稿的逐句断言与阅读稿回放 | 保留实际验证记录 |
 | [场面化重编验收](plans/completed/2026-12-09-w-biography-scene.md) | 主线剪裁、锚点引语裁剪、收束段改写与重放、撤回隔离验证 | 保留实际验证记录 |
+| [维什戴尔列传阅读性修订](plans/completed/2026-12-10-w-biography-reading-edit.md) | 从核心选择入笔，重排素材并验收新版句级证据 | 保留实际验证记录 |
+| [维什戴尔列传人物关系补写](plans/completed/2026-12-10-w-biography-relationships.md) | 人物出场、阵营与旧关系的补充依据 | 保留实际验证记录 |
+| [维什戴尔列传句式修订](plans/completed/2026-12-10-w-biography-prose.md) | 句长、人物指代与逐句出处复核 | 保留实际验证记录 |
+| [维什戴尔列传叙事衔接修订](plans/completed/2026-12-10-w-biography-continuity.md) | 场景前情、行动衔接与逐句证据复核 | 保留实际验证记录 |
+| [维什戴尔列传转场修订](plans/completed/2026-12-10-w-biography-transitions.md) | 核心城合作、飞空艇到告别、伦蒂尼姆撤军 | 保留实际验证记录 |
 | [维什戴尔事实抽取对照](w-fact-extraction.md) | 预设参考、独立模型输出与逐条评阅 | 保留实际验证记录 |
 | [阿米娅事实抽取对照](amiya-fact-extraction.md) | 档案句段引用、视角和两份临床档案复测 | 保留实际验证记录 |
 | [逐段认人与姓名检索对照](scene-person-retrieval.md) | 匿名署名、代称、转述和待确认归属 | 保留实际验证记录 |
