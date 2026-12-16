@@ -32,7 +32,17 @@
 | [人物归属编辑验收](plans/completed/2026-12-07-person-editor.md) | 扩展样本、单条归属修订及浏览器验收 | 保留实际验证记录 |
 | [维什戴尔短传验收](plans/completed/2026-12-07-biography-sample.md) | 五句样稿、逐句证据与复查演练 | 保留实际验证记录 |
 | [列传写法](biography-writing.md) | 纪传体改编的选材、剪裁、场面化与引语规范 | 写法规范变化时 |
-| [列传写作与审稿 Skill](../.agents/skills/terra-biography-writing/SKILL.md) | 面向 AI 的材料复核、场景组织和独立审稿步骤 | 写作或审稿步骤变化时 |
+| [列传写作与审稿 Skill](../.agents/skills/terra-biography-writing/SKILL.md) | 新写、续改与只读审稿，附[共用规则复测](plans/completed/2026-12-16-biography-review.md) | 写作或审稿步骤变化时 |
+| [列传主笔顾衡](../.agents/skills/terra-biography-writing/biographer.md) | 主笔的眼光、文气和交稿自审，附[两段试写记录](plans/completed/2026-12-15-biographer.md) | 主笔人设变化时 |
+| [列传写作与审稿 Skill 试审](plans/completed/2026-12-15-biography-skill.md) | 维什戴尔片段、引语反例和核查范围 | 保留实际验证记录 |
+| [维什戴尔列传重写](plans/completed/2026-12-15-w-name.md) | 名字与责任、逐句直接依据及阅读版交接 | 保留实际验证记录 |
+| [维什戴尔列传登船与转场补叙](plans/completed/2026-12-15-w-boarding.md) | 护送遇伏、获救与相遇、归队和登艇 | 保留实际验证记录 |
+| [维什戴尔列传人物冲突稿](plans/completed/2026-12-15-w-people.md) | 米莎、失联小队与领袖责任，试读及篇幅对照 | 保留实际验证记录 |
+| [维什戴尔列传时间线修订](plans/completed/2026-12-15-w-timeline.md) | 年月依据、相对时间、顺叙与错序修正 | 保留实际验证记录 |
+| [维什戴尔列传人物重写](plans/completed/2026-12-15-w-portrait.md) | 自由与责任、作者评断及立论依据 | 保留实际验证记录 |
+| [维什戴尔列传篇末短评](plans/completed/2026-12-15-w-coda.md) | 正文去夹评，篇末单列传曰 | 保留实际验证记录 |
+| [维什戴尔列传指挥塔修订](plans/completed/2026-12-16-w-tower.md) | 压缩米莎支线，交代 W 与塔露拉决裂的前因后果 | 保留实际验证记录 |
+| [维什戴尔列传精简事迹](plans/completed/2026-12-16-w-concise.md) | 指挥塔对峙六句、全篇试读及[无尾记版交接](plans/completed/2026-12-16-w-concise.md#无尾记版) | 保留实际验证记录 |
 | [全量列传验收](plans/completed/2026-12-09-w-full-biography.md) | 固定语料端到端覆盖、4,971 条候选复核与证据回放 | 保留实际验证记录 |
 | [纪传体重编验收](plans/completed/2026-12-09-w-biography-recompile.md) | 无题分段稿的逐句断言与阅读稿回放 | 保留实际验证记录 |
 | [场面化重编验收](plans/completed/2026-12-09-w-biography-scene.md) | 主线剪裁、锚点引语裁剪、收束段改写与重放、撤回隔离验证 | 保留实际验证记录 |
@@ -52,6 +62,7 @@
 | [人工校正账本决策](decisions/0003-human-correction-ledger.md) | 独立账本、适用性、修订与整组依赖登记的约定 | 决策被替代时关联新记录 |
 | [节点编辑交互决策](decisions/0004-node-editing-interface.md) | 正文优先、直接保存和内部写接口边界 | 决策被替代时关联新记录 |
 | [逐段识别存档决策](decisions/0005-scene-memory.md) | 任务清单、独立模型结果和增量依赖 | 决策被替代时关联新记录 |
+| [编纂者管理决策](decisions/0006-biographer-management.md) | 内部工作台全局主笔、人设试笔与作品版本追溯 | 决策被替代时关联新记录 |
 | [历史交接存档](archive/handoff-2026-11-30.md) | 原始讨论脉络、历史取数和体检信息 | 仅修正链接或明确的存档错误 |
 
 ## 目录约定
