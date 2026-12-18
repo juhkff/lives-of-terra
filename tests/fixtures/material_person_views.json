@@ -1,0 +1,89 @@
+{
+  "version": "material-person-views-v4",
+  "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+  "people": {"p01": "维娜", "p02": "摩根", "p03": "达格达", "p04": "因陀罗", "p05": "克洛维希娅"},
+  "events": {
+    "past": "因陀罗回忆加入格拉斯哥帮后的两天",
+    "stay": "讨论为何留下救人",
+    "ready": "分别时的接应答话",
+    "warning": "摩根劝阻达格达",
+    "surface": "决定去地面查看接应点",
+    "report": "谈起六队的遭遇"
+  },
+  "files": {
+    "past": "file_d104769afc385ec1281e63ef7e2eac5bca27f171053a6f39e994614f205692f7",
+    "stay": "file_f5f14bab4ba813e5e2cd0df7a9e1dbde0c08994a5e4382aafed34efcdff50c5f",
+    "ready": "file_8d287b1067f2577354c58ebd551bac34c1529422d276a0d9f91f7d1d97338980",
+    "warning": "file_353de3c1999a6a1d5350664b417c6e1decf1251435d9a45499e5c1ffbfee53ba",
+    "surface": "file_0ec0b72c3a89ef1e7dc89e8df8e718d9a1806a66132c33f4152bc700243df407",
+    "report": "file_d362d45c211b198d0feab25aa06ca708de4c9487460cca2697e5d3ad084d4bc0"
+  },
+  "decisions": {"ready": {"line": 244, "predicates": {"245": "选项一「我们该出发了。」", "248": "选项二", "251": "两项汇合"}}},
+  "reviewer": "第十章人物查阅样本对读",
+  "materials": {
+    "memory": {
+      "event": "past", "roles": {"p04": "本人", "p01": "被提及"},
+      "text": "因陀罗回忆，推进之王来到格拉斯哥帮后，第一天打赢了她，第二天两人并肩作战。",
+      "lines": [42, 46, 48], "speaker_line": 48, "unresolved_reason": null, "condition": null, "context_for": ["stay"],
+      "views": {
+        "p04": {"本人言行": "因陀罗讲述自己与推进之王的往事"},
+        "p01": {"他人提及": "由因陀罗回忆，保留讲述者视角", "关联经历": "可与维娜询问同伴当初为何认她做首领的对话对读"}
+      }
+    },
+    "leader": {
+      "event": "stay", "roles": {"p01": "本人", "p02": "回应对象", "p04": "回应对象"},
+      "text": "推进之王问摩根和因陀罗当初为何认她做首领。",
+      "lines": [100, 106, 110, 111], "speaker_line": 111, "unresolved_reason": null, "condition": null, "context_for": [],
+      "views": {
+        "p01": {"本人言行": "提出问题", "共同事件": "与两位同伴商议目标"},
+        "p02": {"共同事件": "摩根询问维娜的意见，随后被问及往事"},
+        "p04": {"共同事件": "因陀罗也是被问到的同伴"}
+      }
+    },
+    "hammer": {
+      "event": "stay", "roles": {"p01": "本人"},
+      "text": "推进之王说，假如自己能救下哪怕一名维多利亚人，她就没有理由不留下。",
+      "lines": [125], "speaker_line": 125, "unresolved_reason": null, "condition": null, "context_for": ["surface"],
+      "views": {"p01": {"本人言行": "陈述愿意留下的条件", "关联经历": "对读她后来为何坚持去地面"}}
+    },
+    "standby": {
+      "event": "ready", "roles": {"p01": "本人"},
+      "text": "推进之王答应随时准备接应。",
+      "lines": [247], "speaker_line": 247, "unresolved_reason": null, "condition": 245, "context_for": ["surface"],
+      "views": {"p01": {"本人言行": "选项一下的答话", "关联经历": "接应点失联前的一种答话，需保留分支"}}
+    },
+    "reminder": {
+      "event": "warning", "roles": {"p02": "本人", "p03": "回应对象", "p01": "被提及"},
+      "text": "摩根提醒达格达，维娜还在地下等她。",
+      "lines": [104, 106, 108], "speaker_line": 106, "unresolved_reason": null, "condition": null, "context_for": [],
+      "views": {
+        "p02": {"本人言行": "摩根出言劝阻", "共同事件": "回应达格达谈及战死的话"},
+        "p03": {"共同事件": "达格达听后喊出推进之王"},
+        "p01": {"他人提及": "摩根提起维娜，不能据此认定维娜在场或亲口承诺"}
+      }
+    },
+    "offer": {
+      "event": "surface", "roles": {"p04": "本人", "p01": "回应对象"},
+      "text": "因陀罗提议由自己上去查看，让维娜留下，有情况就往深处跑。",
+      "lines": [113, 119, 120], "speaker_line": 120, "unresolved_reason": null, "condition": null, "context_for": [],
+      "views": {"p04": {"本人言行": "主动提出代去"}, "p01": {"共同事件": "维娜要上去查看，因陀罗提出另一方案"}}
+    },
+    "together": {
+      "event": "surface", "roles": {"p01": "本人", "p04": "回应对象"},
+      "text": "推进之王请因陀罗随自己上去，一起确保战友能顺利回家。",
+      "lines": [144, 146, 148, 150, 152], "speaker_line": 152, "unresolved_reason": null, "condition": null, "context_for": ["report"],
+      "views": {
+        "p01": {"本人言行": "提出同行的目标", "共同事件": "双方商议由谁上去", "关联经历": "与她事后遗憾未能更早去地面的答话对读"},
+        "p04": {"共同事件": "被邀请同行，尚不能推断结果"}
+      }
+    },
+    "regret": {
+      "event": "report", "roles": {"p01": "本人", "p05": "回应对象"},
+      "text": "谈及六队遇害的情报，推进之王遗憾自己没有更早去地面确认情况。",
+      "lines": [125, 127, 129], "speaker_line": 127, "unresolved_reason": null, "condition": null, "context_for": [],
+      "views": {"p01": {"本人言行": "说出遗憾", "共同事件": "同指挥官对谈"}, "p05": {"共同事件": "指挥官回应早去的风险"}}
+    }
+  },
+  "changes": [],
+  "topics": []
+}

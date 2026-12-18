@@ -7,7 +7,19 @@
 | [设计方案](design.md) | 已确认的目标、原则、数据语义和验收要求 | 设计发生实质变化时 |
 | [项目进度](progress.md) | 当前完成情况、未完成项、下一步和待定事项 | 任务完成、暂停或状态改变时 |
 | [开发流程](development.md) | AI 和人如何计划、实施、验证、评审和交接 | 协作方式变化时 |
+| [跨工具入口](../.agents/README.md) · [数据恢复](workspace-recovery.md) | 工作预设、技能、提示词、换机与本地资料 | 工具入口或数据依赖变化时 |
+| [接手验证](plans/completed/2026-12-18-agent-portability.md) | 独立会话、历史输入对照、无数据副本与数据库恢复 | 保留演练结果 |
+| [多工具入口验证](plans/completed/2026-12-18-harness-adapters.md)和[项目角色验证](plans/completed/2026-12-18-project-roles.md) | 已移除的工具专属配置 | 仅供历史查阅 |
 | [任务模板](plans/TEMPLATE.md) | 任务目标、范围、步骤、验收和验证记录 | 模板需要改善时 |
+| [多人物共享材料与列传试写](plans/completed/2026-12-17-shared-biography-materials.md) | 陈与特蕾西娅试写、六组抽取对照、前情补抽与跨传撤回 | 保留首轮验证结果 |
+| [按事件和人物查阅材料](plans/completed/2026-12-18-material-views.md) | [决策 0007](decisions/0007-material-views.md)、多人分发、分支、前情和修订影响 | 保留第二轮验证结果 |
+| [长场景背景和身份复核](plans/completed/2026-12-18-material-context.md) | 费斯特辨认队友、阿米娅回应预言，必要背景及存疑署名 | 保留第三轮验证结果 |
+| [费斯特两份选材](plans/completed/2026-12-18-material-topics.md) | 复用同一次抽取、分开修改选材、共用材料更正 | 保留第四轮验证结果 |
+| [费斯特与机械磐蟹](plans/completed/2026-12-18-material-links.md) | 跨场景检索、同词反例、远处回应与选材遗漏 | 保留第五轮验证结果 |
+| [维娜为何要亲自去地面](plans/completed/2026-12-18-material-speakers.md) | 称呼与发言署名、分支回应、事后评价 | 保留第六轮验证结果 |
+| [人物材料的四种查阅方式](plans/completed/2026-12-18-person-views.md) | 查漏方法、归类理由、修订影响与样本查询 | 人物入口变化时复测 |
+| [同伴提起维娜](plans/completed/2026-12-18-material-mentions.md) | 发言者、受话者、被提及者与往事参与者 | 保留第七轮验证结果 |
+| [从完整文件找待核行](plans/completed/2026-12-18-role-targets.md) | 邻近对白、集体受话、引证和两版角色核查 | 保留第八轮验证结果 |
 | [语料恢复记录](plans/completed/2026-11-30-source-recovery.md) | 已完成的固定源恢复与校验依据 | 保留实际验证记录 |
 | [原文记录验收](plans/completed/2026-11-30-raw-records.md) | 剧情 txt 的版本、行号、显示名索引与全量核对记录 | 保留实际验证记录 |
 | [结构化原文验收](plans/completed/2026-11-30-structured-records.md) | 档案/语音字段地址、源结构体检、样本及全量核对记录 | 保留实际验证记录 |

@@ -1,0 +1,439 @@
+{
+  "version": "material-topics-v3",
+  "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+  "people": {
+    "person_c4988c7701764b58a66f5f57e41dbade": "费斯特",
+    "person_52cce9289b284d4491c21891060ad573": "洛洛",
+    "person_967b9e3b79a24919abca5b786a1785ab": "比尔",
+    "person_7238aed2405b43268b64450f3bc5631c": "阿米娅"
+  },
+  "events": {
+    "bill": "探望伤员与辨认队友"
+  },
+  "files": {
+    "bill": "file_3a0812d5e5d9e241501f991c421da76bf1429a5b1ec6c7a45f828a9365c6f966"
+  },
+  "decisions": {},
+  "reviewer": "第四轮主线 10-12 对话复核",
+  "materials": {
+    "resign": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特想找指挥官辞去队长一职。",
+      "lines": [
+        117
+      ],
+      "speaker_line": 117,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "belongings": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象",
+        "person_52cce9289b284d4491c21891060ad573": "本人"
+      },
+      "text": "洛洛说包裹里是强尼和加比的东西，留给家人的那份已经拣出来了。",
+      "lines": [
+        126,
+        128
+      ],
+      "speaker_line": 128,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "tools": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象",
+        "person_52cce9289b284d4491c21891060ad573": "本人"
+      },
+      "text": "洛洛提议，若是放不下他们，就挑些留下的工具或武器加工，让他们继续陪大家战斗。",
+      "lines": [
+        130
+      ],
+      "speaker_line": 130,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "joke": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特笑称副队长驳回了自己的辞职申请。",
+      "lines": [
+        134,
+        136
+      ],
+      "speaker_line": 136,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "visit": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特提议和洛洛一起去看比尔。",
+      "lines": [
+        136
+      ],
+      "speaker_line": 136,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "dissent": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "前情",
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅改口说眼前人不是比尔。",
+      "lines": [
+        191
+      ],
+      "speaker_line": 191,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "alarm": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特问阿米娅是不是要杀老比尔。",
+      "lines": [
+        273
+      ],
+      "speaker_line": 273,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "maybe": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特说眼前人可能真的不是老比尔。",
+      "lines": [
+        327
+      ],
+      "speaker_line": 327,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "gift": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特带来了准备送给老比尔的磐蟹。",
+      "lines": [
+        335
+      ],
+      "speaker_line": 335,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "reaction": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "背景"
+      },
+      "text": "对方问这东西什么时候爬到了自己身上。",
+      "lines": [
+        344
+      ],
+      "speaker_line": 344,
+      "unresolved_reason": "阿米娅已质疑身份，不能凭署名认人",
+      "condition": null,
+      "context_for": []
+    },
+    "promise": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "在费斯特看来，对方眼里只有阿米娅，完全没把约定放在心上。",
+      "lines": [
+        345
+      ],
+      "speaker_line": 345,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "brother": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象"
+      },
+      "text": "对方质疑费斯特判断草率，说两人是最好的兄弟。",
+      "lines": [
+        357
+      ],
+      "speaker_line": 357,
+      "unresolved_reason": "当事人自称兄弟，身份仍有争议",
+      "condition": null,
+      "context_for": []
+    },
+    "rash": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特承认自己这两天做了不少草率的决定。",
+      "lines": [
+        359
+      ],
+      "speaker_line": 359,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "miss": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特说老比尔要是还在，一定会狠狠笑话自己。他很想念老比尔。",
+      "lines": [
+        360
+      ],
+      "speaker_line": 360,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "pressure": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "背景",
+        "person_52cce9289b284d4491c21891060ad573": "本人"
+      },
+      "text": "洛洛觉得对方越来越不像比尔，比尔从不会逼迫他们。",
+      "lines": [
+        368,
+        370
+      ],
+      "speaker_line": 368,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "taunt": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象"
+      },
+      "text": "对方声称，假如自己真的不是比尔，费斯特的两个朋友就白死了。",
+      "lines": [
+        372,
+        373
+      ],
+      "speaker_line": 372,
+      "unresolved_reason": "借比尔的身份质问费斯特，真身未定",
+      "condition": null,
+      "context_for": []
+    },
+    "rebuke": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特斥责对方没有资格这样说。",
+      "lines": [
+        378
+      ],
+      "speaker_line": 378,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "grip": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象"
+      },
+      "text": "对方问费斯特为什么抓住自己。",
+      "lines": [
+        464
+      ],
+      "speaker_line": 464,
+      "unresolved_reason": "署名带问号",
+      "condition": null,
+      "context_for": []
+    },
+    "answer": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特提起对方说过他们是最好的兄弟，答说自己不想判断得太草率。",
+      "lines": [
+        466
+      ],
+      "speaker_line": 466,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": []
+    },
+    "last": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "背景"
+      },
+      "text": "对方转述老比尔希望两人都活下去。",
+      "lines": [
+        474
+      ],
+      "speaker_line": 474,
+      "unresolved_reason": "署名带问号，不能当作老比尔亲口说出",
+      "condition": null,
+      "context_for": []
+    }
+  },
+  "changes": [],
+  "topics": [
+    {
+      "topic_id": "identity",
+      "person_id": "person_c4988c7701764b58a66f5f57e41dbade",
+      "question": "费斯特凭什么怀疑眼前人的身份，又为什么抓住他？",
+      "picks": {
+        "dissent": {
+          "reason": "交代费斯特到场前的分歧",
+          "basis": "7bb2268930de2ee4604cc64b1e29eafb13569f9283f6388f5566d094631b1e91"
+        },
+        "alarm": {
+          "reason": "他起初仍称对方老比尔",
+          "basis": "d5d8f9f7f5d81ec054ea21bd95b9f605c73a72800f6d07076bcf1de69ec54b07"
+        },
+        "maybe": {
+          "reason": "还没有断言对方是谁",
+          "basis": "7be21a37d7fa587df086fb400339e30ad0b33da60aa2d6b75b3a2b36a9b7a725"
+        },
+        "gift": {
+          "reason": "解释用来辨认的东西",
+          "basis": "5a737bc703e66f8b95509108d702323a8c75b801c6b35bec92c61252a50f62d6"
+        },
+        "reaction": {
+          "reason": "对磐蟹的反应",
+          "basis": "006635aa5b7a9c9ebc907bd87e446dc50da02e81ac8c1dd0fd993d4a5b92459f"
+        },
+        "promise": {
+          "reason": "说明怀疑的依据",
+          "basis": "43856c612b0bf2fd5262020173fd012847d4141e6c96ce1e99bf5c740d206df4"
+        },
+        "brother": {
+          "reason": "解释费斯特稍后的答话",
+          "basis": "52814c4541ee1c1245bca4f73127848f1f3d3c73cff306b56a466ead6c8d8498"
+        },
+        "pressure": {
+          "reason": "另一名熟人的辨认依据",
+          "basis": "b21d4eaf6c0b121967935304b35d496efbe125b1d6425a9535c8291cb025fc6f"
+        },
+        "grip": {
+          "reason": "说明费斯特抓住对方",
+          "basis": "c351de20f02a40d7d811e0fad16a3aa9cee0148047896cab6fbd16f1a28b405b"
+        },
+        "answer": {
+          "reason": "回应先前的质问",
+          "basis": "73fb70bf9fb7d536b9b37f105e1e3653039ce041c482c8755d2d7cafd6340d01"
+        },
+        "last": {
+          "reason": "区分转述者和被转述者",
+          "basis": "0c25ee1c566a2949d93fa71454bd4ac05b83e69d5728eef7cb1e77d562a96b09"
+        },
+        "miss": {
+          "reason": "他设想真正的老比尔会怎样回应",
+          "basis": "d96f40ddfb32563c86d9db20e01647095fd52b946fae2a49f1591a4cc9e51835"
+        },
+        "rash": {
+          "reason": "接住对方对他草率的指责",
+          "basis": "247c408d7dc723a2a4fd71ef5983bd3e09fdc060fbc1166e335c24d983e22e1f"
+        }
+      },
+      "author": "第四轮主线 10-12 对话复核",
+      "reason": "按问题复核原文与上下文",
+      "supersedes": null
+    },
+    {
+      "topic_id": "loss",
+      "person_id": "person_c4988c7701764b58a66f5f57e41dbade",
+      "question": "费斯特如何面对队友的死和对老比尔的思念？洛洛怎样回应他？",
+      "picks": {
+        "resign": {
+          "reason": "交代洛洛拿出包裹前他说了什么",
+          "basis": "dd1795632f80cc65143e320b116dfa512ac6b5c02562752bb1c257ad69570f0e"
+        },
+        "belongings": {
+          "reason": "说明留下东西的人和家人的那份",
+          "basis": "a3ed7b5e04b323eead9cf7481c0688cc94671a7029a77b2ae77872fcca7fba17"
+        },
+        "tools": {
+          "reason": "洛洛让他考虑怎样带着队友的遗物继续战斗",
+          "basis": "300cf453090c5c5bcd027ead9765460964101ee92f7851082d8e6ff6fb0fc395"
+        },
+        "joke": {
+          "reason": "保留他的玩笑口吻",
+          "basis": "503701106ada08feabf2f654ec93d8ac9f8301904c17a901a3669a4487439ae0"
+        },
+        "visit": {
+          "reason": "交代他接下来的行动",
+          "basis": "ca5f2c3c184e455d67535afcd5da67d581bffcdd10c8d21ab918c79c91827fff"
+        },
+        "maybe": {
+          "reason": "交代费斯特为何当着对方说想念老比尔",
+          "basis": "7be21a37d7fa587df086fb400339e30ad0b33da60aa2d6b75b3a2b36a9b7a725"
+        },
+        "brother": {
+          "reason": "引出对草率的自省",
+          "basis": "52814c4541ee1c1245bca4f73127848f1f3d3c73cff306b56a466ead6c8d8498"
+        },
+        "rash": {
+          "reason": "交代他想象老比尔会笑话自己的缘由",
+          "basis": "247c408d7dc723a2a4fd71ef5983bd3e09fdc060fbc1166e335c24d983e22e1f"
+        },
+        "miss": {
+          "reason": "直接说出思念",
+          "basis": "d96f40ddfb32563c86d9db20e01647095fd52b946fae2a49f1591a4cc9e51835"
+        },
+        "taunt": {
+          "reason": "交代对方拿两位朋友的死刺激他的条件",
+          "basis": "88486a1a219f01091aaa4cc2247357ec3127bff61a3f093805e50dbf95123207"
+        },
+        "rebuke": {
+          "reason": "说明他如何反驳",
+          "basis": "17230d598ef91be3c4f5f65d23a83fbd0aed0784c42eacd3cdf28d86e6a887cb"
+        },
+        "grip": {
+          "reason": "保留身份存疑者的发问",
+          "basis": "c351de20f02a40d7d811e0fad16a3aa9cee0148047896cab6fbd16f1a28b405b"
+        },
+        "answer": {
+          "reason": "回扣兄弟情分和草率的指责",
+          "basis": "73fb70bf9fb7d536b9b37f105e1e3653039ce041c482c8755d2d7cafd6340d01"
+        },
+        "last": {
+          "reason": "保留对方转述的愿望",
+          "basis": "0c25ee1c566a2949d93fa71454bd4ac05b83e69d5728eef7cb1e77d562a96b09"
+        }
+      },
+      "author": "第四轮主线 10-12 对话复核",
+      "reason": "按问题复核原文与上下文",
+      "supersedes": null
+    }
+  ]
+}

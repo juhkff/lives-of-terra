@@ -1,0 +1,534 @@
+{
+  "version": "material-context-v2",
+  "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+  "people": {
+    "person_c4988c7701764b58a66f5f57e41dbade": "费斯特",
+    "person_52cce9289b284d4491c21891060ad573": "洛洛",
+    "person_967b9e3b79a24919abca5b786a1785ab": "比尔",
+    "person_7238aed2405b43268b64450f3bc5631c": "阿米娅",
+    "person_3b20226eaea04ae9a76ddac84dad86a3": "特蕾西娅",
+    "person_1779c6353b1c4935be4ec79e73c28721": "Logos"
+  },
+  "events": {
+    "bill": "费斯特辨认队友",
+    "dream": "梦中预言与醒后的回答"
+  },
+  "files": {
+    "bill": "file_3a0812d5e5d9e241501f991c421da76bf1429a5b1ec6c7a45f828a9365c6f966",
+    "dream": "file_1097207767197e9702b5532ca761492ab1a0e0f2bd50e03535d53a9b6c0922b8"
+  },
+  "questions": {
+    "person_c4988c7701764b58a66f5f57e41dbade": "费斯特如何判断眼前人的身份，怎样对待对方？",
+    "person_7238aed2405b43268b64450f3bc5631c": "阿米娅如何回答预言？"
+  },
+  "decisions": {},
+  "reviewer": "第三轮原文对读样本",
+  "materials": {
+    "resign": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特想找指挥官辞去队长一职。",
+      "lines": [
+        117
+      ],
+      "speaker_line": 117,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "扩展",
+          "reason": "辞职另有缘由"
+        }
+      }
+    },
+    "dissent": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "前情",
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅改口说眼前人不是比尔。",
+      "lines": [
+        191
+      ],
+      "speaker_line": 191,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "交代费斯特到场前的分歧"
+        },
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "扩展",
+          "reason": "另一场争执，未讨论预言"
+        }
+      }
+    },
+    "alarm": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特问阿米娅是不是要杀老比尔。",
+      "lines": [
+        273
+      ],
+      "speaker_line": 273,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "他起初仍称对方老比尔"
+        }
+      }
+    },
+    "maybe": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特说眼前人可能真的不是老比尔。",
+      "lines": [
+        327
+      ],
+      "speaker_line": 327,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "还没有断言对方是谁"
+        }
+      }
+    },
+    "gift": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特带来了准备送给老比尔的磐蟹。",
+      "lines": [
+        335
+      ],
+      "speaker_line": 335,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "解释用来辨认的东西"
+        }
+      }
+    },
+    "reaction": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "背景"
+      },
+      "text": "对方问这东西什么时候爬到了自己身上。",
+      "lines": [
+        344
+      ],
+      "speaker_line": 344,
+      "unresolved_reason": "阿米娅已质疑身份，不能凭署名认人",
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "对磐蟹的反应"
+        }
+      }
+    },
+    "promise": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "在费斯特看来，对方眼里只有阿米娅，完全没把约定放在心上。",
+      "lines": [
+        345
+      ],
+      "speaker_line": 345,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "说明怀疑的依据"
+        }
+      }
+    },
+    "brother": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象"
+      },
+      "text": "对方质疑费斯特判断草率，说两人是最好的兄弟。",
+      "lines": [
+        357
+      ],
+      "speaker_line": 357,
+      "unresolved_reason": "当事人自称兄弟，身份仍有争议",
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "解释费斯特稍后的答话"
+        }
+      }
+    },
+    "pressure": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "背景",
+        "person_52cce9289b284d4491c21891060ad573": "本人"
+      },
+      "text": "洛洛觉得对方越来越不像比尔，比尔从不会逼迫他们。",
+      "lines": [
+        368,
+        370
+      ],
+      "speaker_line": 368,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "另一名熟人的辨认依据"
+        }
+      }
+    },
+    "grip": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "回应对象"
+      },
+      "text": "对方问费斯特为什么抓住自己。",
+      "lines": [
+        464
+      ],
+      "speaker_line": 464,
+      "unresolved_reason": "署名带问号",
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "说明费斯特抓住对方"
+        }
+      }
+    },
+    "answer": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "本人"
+      },
+      "text": "费斯特提起对方说过他们是最好的兄弟，答说自己不想判断得太草率。",
+      "lines": [
+        466
+      ],
+      "speaker_line": 466,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "回应先前的质问"
+        }
+      }
+    },
+    "last": {
+      "event": "bill",
+      "roles": {
+        "person_c4988c7701764b58a66f5f57e41dbade": "背景"
+      },
+      "text": "对方转述老比尔希望两人都活下去。",
+      "lines": [
+        474
+      ],
+      "speaker_line": 474,
+      "unresolved_reason": "署名带问号，不能当作老比尔亲口说出",
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_c4988c7701764b58a66f5f57e41dbade": {
+          "tier": "必要",
+          "reason": "区分转述者和被转述者"
+        }
+      }
+    },
+    "name": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "梦中阿米娅问对方叫什么名字。",
+      "lines": [
+        110
+      ],
+      "speaker_line": 110,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "扩展",
+          "reason": "询问姓名不影响回答预言"
+        }
+      }
+    },
+    "submission": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "背景"
+      },
+      "text": "梦中署名特蕾西娅的声音称众魂的结论不能违抗。",
+      "lines": [
+        198,
+        554
+      ],
+      "speaker_line": 198,
+      "unresolved_reason": "梦中所闻，无法据此认定现实中的发言者",
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "说明阿米娅面对的要求"
+        }
+      }
+    },
+    "prediction": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "背景"
+      },
+      "text": "梦中署名阿米娅？的声音预告魔王会奴役所有种群。",
+      "lines": [
+        330,
+        554
+      ],
+      "speaker_line": 330,
+      "unresolved_reason": "梦中疑问署名",
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "交代她拒绝的预言"
+        }
+      }
+    },
+    "refusal": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "梦中阿米娅说哪怕对方就是自己，她也会杀死对方。",
+      "lines": [
+        375,
+        376,
+        554
+      ],
+      "speaker_line": 375,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "保留假设"
+        }
+      }
+    },
+    "challenge": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅说自己还没有走过所谓注定的道路，决定向他们挑战。",
+      "lines": [
+        390,
+        391,
+        394,
+        395,
+        554
+      ],
+      "speaker_line": 390,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "指出挑战的理由"
+        }
+      }
+    },
+    "crown": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅认为特蕾西娅不相信那样的未来，才把王冠交给她。",
+      "lines": [
+        411,
+        412,
+        554
+      ],
+      "speaker_line": 411,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "交冠动机是阿米娅的理解"
+        }
+      }
+    },
+    "choice": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅说正因为戴起黑冠才要挥剑，人们可以自己选定结局。",
+      "lines": [
+        433,
+        442,
+        554
+      ],
+      "speaker_line": 433,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "她对预言的回答"
+        }
+      }
+    },
+    "awake": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅说在梦里那些声音又向她宣告了预言。",
+      "lines": [
+        554
+      ],
+      "speaker_line": 554,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "说明所见属于梦境"
+        }
+      }
+    },
+    "arts": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "背景",
+        "person_1779c6353b1c4935be4ec79e73c28721": "本人"
+      },
+      "text": "Logos认定那些声音都是赦罪师的把戏。",
+      "lines": [
+        560,
+        561
+      ],
+      "speaker_line": 560,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "交代阿米娅不接受的解释"
+        }
+      }
+    },
+    "doubt": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅仍在考虑赦罪师、众魂和自己一直记着预言这几种可能。",
+      "lines": [
+        563,
+        564,
+        565
+      ],
+      "speaker_line": 563,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "保留声音来源的不确定性"
+        }
+      }
+    },
+    "reject": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "text": "阿米娅说自己又一次拒绝了他们的邀请。",
+      "lines": [
+        567,
+        568
+      ],
+      "speaker_line": 567,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "必要",
+          "reason": "醒后确认选择"
+        }
+      }
+    },
+    "attack": {
+      "event": "dream",
+      "roles": {
+        "person_7238aed2405b43268b64450f3bc5631c": "背景",
+        "person_1779c6353b1c4935be4ec79e73c28721": "本人"
+      },
+      "text": "Logos说安全屋遭袭，夜莺被带走。",
+      "lines": [
+        597
+      ],
+      "speaker_line": 597,
+      "unresolved_reason": null,
+      "condition": null,
+      "context_for": [],
+      "selection": {
+        "person_7238aed2405b43268b64450f3bc5631c": {
+          "tier": "扩展",
+          "reason": "后续战况"
+        }
+      }
+    }
+  },
+  "changes": []
+}

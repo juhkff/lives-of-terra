@@ -10,6 +10,7 @@
 |---|---|
 | 了解全部文档 | [文档索引](docs/README.md) |
 | 让 AI 接手工作 | [AI 协作约定](AGENTS.md) |
+| 更换 AI 工具或电脑 | [任务预设和接手指令](.agents/README.md) · [数据恢复](docs/workspace-recovery.md) |
 | 查看已确认的设计与约束 | [设计方案](docs/design.md) |
 | 查看实际进度和下一步 | [项目进度](docs/progress.md) |
 | 了解计划、实现、验证和交接方式 | [开发流程](docs/development.md) |
@@ -31,6 +32,9 @@
 在仓库根目录运行，使用 Python 标准库与 Git，无第三方依赖。源校验命令不会下载或修改源文件；原始数据须先按任务计划获取。
 
 ```bash
+# 只读检查协作文件、可用工具与本地数据。加 --require-raw 要求找到固定快照
+PYTHONPATH=pipeline python3 -B -m lot.workspace check
+
 # 本地测试，不联网；源缺失跳过真实语料样本，缺少 Node 跳过编辑器 JS 行为测试
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=pipeline python3 -m unittest discover -s tests -v
 
@@ -99,6 +103,49 @@ PYTHONPATH=pipeline python3 -m lot.compact_corpus audit --db data/records/raw.sq
 ```
 
 省略 `--path` 时须覆盖库存全部 5,893 份 txt。产物包含逐文件/未知语法/分支标记清单、带原始位置的逐篇 JSON 及最后发布的完成清单。两份辅助分析报告单独标记；未知语法原样保留，自动底稿未叠加展示校正，未执行分支，不表示已审核事实或可直接进行可靠语义抽取。质量边界、难例与完整命令见 [剧情转换说明](docs/corpus-reading.md)。
+
+按人物或事件查阅[共享材料样本](docs/plans/completed/2026-12-18-material-views.md)。两种查询共用原文和修订记录，返回 JSON。`--list` 可列出样本编号与名称，`--history hatred` 可查看指定材料的历史和影响范围。
+
+```bash
+PYTHONPATH=pipeline python3 -m lot.materials --db data/records/raw.sqlite3 --sample tests/fixtures/material_views.json --person 陈
+PYTHONPATH=pipeline python3 -m lot.materials --db data/records/raw.sqlite3 --sample tests/fixtures/material_views.json --event naming
+```
+
+[长场景对话样本](docs/plans/completed/2026-12-18-material-context.md)支持按费斯特、阿米娅的预设问题查阅。去掉 `--focus` 可查看扩展材料。原署名和身份存疑原因随材料返回。
+
+```bash
+PYTHONPATH=pipeline python3 -m lot.materials --db data/records/raw.sqlite3 --sample tests/fixtures/material_context.json --person 费斯特 --focus
+```
+
+[费斯特的两份选材](docs/plans/completed/2026-12-18-material-topics.md)共用一份对话材料。`identity` 查辨认队友的经过，`loss` 查如何面对失去队友。更正或撤回后需重新核对的记录列在 `pending`。
+
+```bash
+PYTHONPATH=pipeline python3 -m lot.materials --db data/records/raw.sqlite3 --sample tests/fixtures/material_topics.json --topic loss
+```
+
+[维娜的材料样本](tests/fixtures/material_person_views.json)支持按人物筛选。`--view` 可选 `本人言行`、`他人提及`、`共同事件`、`关联经历`。省略它会列出该人物的全部材料，每条只出现一次。`view_counts` 统计各入口的材料数，`view_reasons` 说明归类理由。旧版样本仍用原有查询。
+
+```bash
+PYTHONPATH=pipeline python3 -B -m lot.materials --db data/records/raw.sqlite3 --sample tests/fixtures/material_person_views.json --person 维娜 --view 他人提及
+```
+
+[角色核查](docs/plans/completed/2026-12-18-material-mentions.md)用于区分当前说话的人和回忆中的参与者。下例把已确认的称呼、目标行号和原文片段组装成模型输入。命令在本机运行，不调用模型。回复检查见[材料技能](.agents/skills/terra-material-trial/SKILL.md)。
+
+```bash
+echo '{"person":"乙","targets":[8],"source":"6 [name=\"甲\"]说起乙……\n8 [name=\"甲\"]她赢了。"}' | PYTHONPATH=pipeline python3 -B -m lot.workspace render roles
+```
+
+[从完整文件找待核行](docs/plans/completed/2026-12-18-role-targets.md)限定第十章 `level_main_10-*`。下例用本场已核称呼命中署名或对白，前后各扩 4 条署名对白，保留整篇上下文。去掉 `--payload` 和管道后可查文件版本、命中词和候选行。无命中时 `--payload` 报错，仍需查找未点名的经历。
+
+```bash
+PYTHONPATH=pipeline python3 -B -m lot.role_targets --db data/records/raw.sqlite3 --stage 01_beg --name 维娜 --name 推进之王 --radius 4 --payload | PYTHONPATH=pipeline python3 -B -m lot.workspace render roles-v2
+```
+
+[跨场景检索试验](docs/plans/completed/2026-12-18-material-links.md)限定主线第十章 28 个文件。下例查找「磐蟹」及前后各 25 行，在命中文件内补查「老比尔」。可加 `--near-only`，只展示两词曾相距不超过 25 行的文件中的片段，仍保留这些文件里较远的回应。命令返回带文件版本、行号的原文片段，未判定人物身份或情节关联。
+
+```bash
+PYTHONPATH=pipeline python3 -B -m lot.material_windows --db data/records/raw.sqlite3 --term 磐蟹 --radius 25 --follow 老比尔
+```
 
 人工校正的正常入口是深色对话节点页：按篇章平铺阅读，点选一段后展开修改、原文与历史；生效人工校正用提示色标出，恢复原文后取消。启动本机编辑服务后，打开命令输出的地址：
 

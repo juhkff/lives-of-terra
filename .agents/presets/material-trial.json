@@ -1,0 +1,22 @@
+{
+  "reference": {
+    "client": "codex-cli 0.172.0",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium",
+    "timeout_seconds": 480,
+    "sandbox": "read-only"
+  },
+  "run": {
+    "client": null,
+    "model": null,
+    "parameters": {},
+    "tools": false,
+    "source_commit": null,
+    "source_addresses": [],
+    "template": null,
+    "input_sha256": null,
+    "response_path": null,
+    "usage": null,
+    "elapsed_seconds": null
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "version": "material-views-v1",
+  "snapshot_id": "snapshot_d902a7fb4b2a415704f1b9b68170cb6082070c98b868bc4c87a62dc015a9ac66",
+  "people": {
+    "person_7339b1e6898645019fd0cfd7c4a1f7b3": "陈",
+    "person_91acf7dcccb74be896435f2384f64f43": "塔露拉",
+    "person_7238aed2405b43268b64450f3bc5631c": "阿米娅",
+    "person_48ccd5564a4c47feb43994ab349f9d4d": "维什戴尔",
+    "person_3b20226eaea04ae9a76ddac84dad86a3": "特蕾西娅",
+    "person_dfa46782a3ea45aca3f22567229d08fa": "凯尔希",
+    "person_c482efae8d9f458eb17354e84a3a6385": "博士"
+  },
+  "events": {
+    "arrest": "陈宣布要逮捕塔露拉",
+    "promise": "初谈名字",
+    "naming": "维什戴尔授名",
+    "deck": "甲板上的三种观察"
+  },
+  "files": {
+    "arrest": "file_05559217b78358eb6ce41a91157fb7e1962691b48ba1c76ea60e6570fcac744e",
+    "promise": "file_a4f68700dd97003163b6221cae024fe067a855002c1cea957822d324f8125cfa",
+    "naming": "file_ce1aacc44e592b517dd5ebfc322770e83e7db487cc37174f22c0f9abda8c7933",
+    "deck": "file_2edf6561eaf786ed34133b4047d557c916054c08c44c2b9bbebafd6921ccf84a"
+  },
+  "decisions": {
+    "deck": {
+      "line": 168,
+      "predicates": {
+        "169": "选项 1 · W",
+        "173": "选项 2 · 凯尔希",
+        "176": "选项 3 · 阿米娅",
+        "179": "选项 1、2、3 汇合"
+      }
+    }
+  },
+  "reviewer": "2026-12-18 编审模型按固定原文核对",
+  "materials": {
+    "hatred": {
+      "event": "arrest",
+      "text": "塔露拉对科西切说，自己的仇恨已经杀了太多人。",
+      "lines": [
+        155,
+        158
+      ],
+      "roles": {
+        "person_91acf7dcccb74be896435f2384f64f43": "本人",
+        "person_7339b1e6898645019fd0cfd7c4a1f7b3": "前情"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "doubt": {
+      "event": "arrest",
+      "text": "陈说还不能确定塔露拉是否真心后悔，仍担心这是老蛇的诡计。",
+      "lines": [
+        212,
+        216,
+        217
+      ],
+      "roles": {
+        "person_7339b1e6898645019fd0cfd7c4a1f7b3": "本人",
+        "person_91acf7dcccb74be896435f2384f64f43": "背景",
+        "person_7238aed2405b43268b64450f3bc5631c": "背景"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "arrest-order": {
+      "event": "arrest",
+      "text": "陈对塔露拉说要先逮捕她。",
+      "lines": [
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "roles": {
+        "person_7339b1e6898645019fd0cfd7c4a1f7b3": "本人",
+        "person_91acf7dcccb74be896435f2384f64f43": "回应对象"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "thanks": {
+      "event": "arrest",
+      "text": "塔露拉向陈道谢。",
+      "lines": [
+        503,
+        504
+      ],
+      "roles": {
+        "person_91acf7dcccb74be896435f2384f64f43": "本人",
+        "person_7339b1e6898645019fd0cfd7c4a1f7b3": "回应对象",
+        "person_7238aed2405b43268b64450f3bc5631c": "背景"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "credit": {
+      "event": "arrest",
+      "text": "陈让塔露拉感谢阿米娅和并肩作战的感染者，说真正救了塔露拉的是阿米娅。",
+      "lines": [
+        504,
+        505,
+        506
+      ],
+      "roles": {
+        "person_7339b1e6898645019fd0cfd7c4a1f7b3": "本人",
+        "person_91acf7dcccb74be896435f2384f64f43": "回应对象",
+        "person_7238aed2405b43268b64450f3bc5631c": "背景"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "mercenary": {
+      "event": "promise",
+      "text": "特蕾西娅说，W 只代表一个雇佣兵，自己的名字才能代表自己。",
+      "lines": [
+        279,
+        281,
+        283
+      ],
+      "roles": {
+        "person_3b20226eaea04ae9a76ddac84dad86a3": "本人",
+        "person_48ccd5564a4c47feb43994ab349f9d4d": "回应对象"
+      },
+      "condition": null,
+      "context_for": [
+        "naming"
+      ]
+    },
+    "possibility": {
+      "event": "promise",
+      "text": "特蕾西娅对 W 说，等卡兹戴尔命运已定、对方不再用 W 这个代号，若两人还能这样交谈，或许就能给对方换个更合适的名字。",
+      "lines": [
+        295,
+        296
+      ],
+      "roles": {
+        "person_3b20226eaea04ae9a76ddac84dad86a3": "本人",
+        "person_48ccd5564a4c47feb43994ab349f9d4d": "回应对象"
+      },
+      "condition": null,
+      "context_for": [
+        "naming"
+      ]
+    },
+    "timing": {
+      "event": "naming",
+      "text": "特蕾西娅说自己原想等卡兹戴尔命运已定再赠名，却恐怕见不到那一天了。",
+      "lines": [
+        278,
+        286
+      ],
+      "roles": {
+        "person_3b20226eaea04ae9a76ddac84dad86a3": "本人",
+        "person_48ccd5564a4c47feb43994ab349f9d4d": "回应对象"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "gift": {
+      "event": "naming",
+      "text": "特蕾西娅给 W 取名维什戴尔。",
+      "lines": [
+        278,
+        288,
+        292,
+        294
+      ],
+      "roles": {
+        "person_3b20226eaea04ae9a76ddac84dad86a3": "本人",
+        "person_48ccd5564a4c47feb43994ab349f9d4d": "回应对象"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "announcement": {
+      "event": "naming",
+      "text": "维什戴尔告诉凯尔希、阿米娅和戴兜帽的人，自己以后就叫维什戴尔。",
+      "lines": [
+        316,
+        322
+      ],
+      "roles": {
+        "person_48ccd5564a4c47feb43994ab349f9d4d": "本人",
+        "person_dfa46782a3ea45aca3f22567229d08fa": "回应对象",
+        "person_7238aed2405b43268b64450f3bc5631c": "回应对象",
+        "person_3b20226eaea04ae9a76ddac84dad86a3": "背景"
+      },
+      "condition": null,
+      "context_for": []
+    },
+    "weapon": {
+      "event": "deck",
+      "text": "博士看到 W 攥紧炮铳，盯着死魂灵的残影。",
+      "lines": [
+        170,
+        171,
+        172
+      ],
+      "roles": {
+        "person_c482efae8d9f458eb17354e84a3a6385": "观察者",
+        "person_48ccd5564a4c47feb43994ab349f9d4d": "本人"
+      },
+      "condition": 169,
+      "context_for": []
+    },
+    "gaze": {
+      "event": "deck",
+      "text": "博士看到凯尔希也在看自己，眼神比平时多了一分悲伤。",
+      "lines": [
+        174,
+        175
+      ],
+      "roles": {
+        "person_c482efae8d9f458eb17354e84a3a6385": "观察者",
+        "person_dfa46782a3ea45aca3f22567229d08fa": "本人"
+      },
+      "condition": 173,
+      "context_for": []
+    },
+    "reach": {
+      "event": "deck",
+      "text": "博士看到阿米娅伸手想抓住什么，却只触到一片虚无。",
+      "lines": [
+        177,
+        178
+      ],
+      "roles": {
+        "person_c482efae8d9f458eb17354e84a3a6385": "观察者",
+        "person_7238aed2405b43268b64450f3bc5631c": "本人"
+      },
+      "condition": 176,
+      "context_for": []
+    },
+    "protect": {
+      "event": "deck",
+      "text": "凯尔希请博士冷静，站到她和 Mon3tr 身后。",
+      "lines": [
+        181
+      ],
+      "roles": {
+        "person_dfa46782a3ea45aca3f22567229d08fa": "本人",
+        "person_c482efae8d9f458eb17354e84a3a6385": "回应对象"
+      },
+      "condition": 179,
+      "context_for": []
+    }
+  },
+  "changes": []
+}
